@@ -1,4 +1,4 @@
-# 실내농장 상대습도 예측구간 비교
+# Multi-Horizon Conformal Prediction for Indoor Farm Relative Humidity Forecasting: A Comparative Empirical Analysis of Temporal Miscalibration, Directional Miscoverage, and Interval Adaptivity under Abrupt Humidity Transitions
 
 [![Mendeley Data 원본 데이터](assets/dataset.svg)](https://doi.org/10.17632/rmvgvkg8vn.1) [![예측구간 비교 코드](assets/intervals.svg)](run_intervals.py) [![실험 결과 CSV](assets/results.svg)](results/interval_summary.csv)
 
