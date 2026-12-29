@@ -53,10 +53,6 @@ def export(fig, name):
         if fmt == "pdf":
             number = int(name[3:5])
             caption = f"Fig. {number}. {CAPTIONS[number]}"
-            if name == "fig02_humidity":
-                caption = f"Fig. 2(a). {CAPTIONS[2]}"
-            elif name == "fig02b_validation":
-                caption = "Fig. 2(b). Two-hour SVR forecasts and observations by validation fold"
             fig.canvas.draw()
             box = fig.get_tightbbox(fig.canvas.get_renderer())
             width, height = fig.get_size_inches()
@@ -98,94 +94,8 @@ def climate():
     export(fig, "fig02_humidity")
 
 
-def validation_timeline():
-    """Replay each SVR validation fold and align forecasts to the observation time."""
-    from predict_svr import svr_model
-
+def validation_sensitivity():
     valid = pd.read_csv("data/validation.csv")
-    ref = valid[valid.model == "SVR"].set_index(["run", "day", "L", "h"])
-    fig, axes = plt.subplots(4, 2, figsize=(13.4, 8.5), sharex=True, sharey=True)
-    fig.subplots_adjust(left=.08, right=.98, bottom=.09, top=.87, wspace=.07, hspace=.19)
-    rows = []
-    red, black = "#bd3027", "#142531"
-    for i in range(4):
-        run = f"T{i+1}"
-        data = pd.read_csv(f"data/windows/{run}_train.csv", parse_dates=["origin","target_time_12"])
-        start = data.origin.min().normalize()
-        rh = pd.read_csv(f"data/{run}_10min.csv", index_col="end", parse_dates=True).hum_upper
-        daily = rh.loc[(rh.index>start) & (rh.index<=start+pd.Timedelta(days=4))].to_numpy().reshape(4,144)
-        for col, day in enumerate([3,4]):
-            cut = start + pd.Timedelta(days=day-1)
-            train = data[data.target_time_12 <= cut]
-            val = data[(data.origin > cut) & (data.target_time_12 <= cut+pd.Timedelta(days=1))]
-            assert len(train) == (265,409)[col] and len(val)==132
-            for lookback in STEPS:
-                features = [f"rh_lag{j}" for j in range(lookback)]
-                for h in STEPS:
-                    target = f"target_rh_{h}"
-                    model = svr_model().fit(train[features], train[target])
-                    pred = model.predict(val[features])
-                    actual = val[target].to_numpy()
-                    err = actual-pred
-                    expected = ref.loc[(i+1, day, lookback, h)]
-                    np.testing.assert_allclose([abs(err).mean(), (err**2).mean()],
-                                               [expected.mae, expected.mse], atol=1e-6)
-                    times = val.origin + pd.Timedelta(minutes=10*h)
-                    np.testing.assert_allclose(actual, rh.loc[times].to_numpy())
-                    case = pd.DataFrame(dict(run=run,fold=col+1,lookback_minutes=10*lookback,
-                                             horizon_minutes=10*h,origin=val.origin,target_time=times,
-                                             observed=actual,forecast=pred,residual=err))
-                    rows.append(case)
-                    if (lookback,h)==(6,12):
-                        shown = case
-            ax = axes[i,col]
-            x = np.arange(1,145)/6
-            earlier = daily[:day-1]
-            ax.fill_between(x,earlier.min(0),earlier.max(0),color="#e1e4e7",lw=0)
-            for series in earlier:
-                ax.plot(x,series,lw=.85,color="#909aa3")
-            t = ((shown.target_time-cut)/pd.Timedelta(hours=1)).to_numpy()
-            j = np.abs(shown.residual.to_numpy()).argmax()
-            end = t[j]
-            ax.axvspan(end-3,end-2,ymax=.79,color="#9ecbf5",alpha=.8,lw=0,zorder=2)
-            ax.axvspan(end-2,end,ymax=.79,color="#ffe0ac",alpha=.7,lw=0,zorder=2)
-            ax.axvspan(end-1/6,end,ymax=.79,color="#e18b15",lw=0,zorder=2)
-            ax.plot(x,daily[day-1],lw=1.45,color=black,zorder=3)
-            ax.plot(t,shown.forecast,lw=1.6,ls=(0,(3,1.6)),color=red,zorder=4)
-            pair = shown.iloc[j]
-            ax.plot([end,end],[pair.observed,pair.forecast],color=red,lw=1.1,zorder=5)
-            ax.scatter([end,end],[pair.observed,pair.forecast],color=[black,red],
-                       edgecolors="white",linewidth=.6,s=30,zorder=6)
-            for pos, label, color in [
-                (.014, f"{pair.target_time:%H:%M}", black),
-                (.155, f"Forecast {pair.forecast:.2f}%", red),
-                (.455, f"Observed {pair.observed:.2f}%", black),
-                (.775, f"Gap {abs(pair.residual):.2f} pp", MUTED),
-            ]:
-                ax.text(pos,.94,label,transform=ax.transAxes,va="top",color=color,fontsize=10)
-            ax.set(xlim=(0,24),ylim=(40,84),yticks=[45,55,65,75])
-            ax.set_xticks(range(0,25,4),[f"{h:02d}" for h in range(0,25,4)])
-            ax.grid(axis="both",lw=.5)
-            ax.tick_params(labelsize=10)
-            if col==0:
-                ax.set_ylabel(run,rotation=0,labelpad=15,va="center",weight="bold",color=INK)
-            if i==0:
-                ax.set_title(["Fold 1     Train on days 1–2   /   Validate on day 3",
-                              "Fold 2     Train on days 1–3   /   Validate on day 4"][col],size=12)
-    fig.text(.01,.48,"Relative humidity (%)",rotation=90,va="center",color=MUTED)
-    fig.text(.53,.02,"Observation time (hour of day)",ha="center",color=MUTED)
-    line, patch = mpl.lines.Line2D, mpl.patches.Patch
-    fig.legend(handles=[patch(color="#cbd1d7",label="Training days"),
-                        line([],[],color=black,label="Observed"),
-                        line([],[],ls="--",color=red,label="SVR forecast"),
-                        patch(color="#9ecbf5",label="Input (1 h)"),
-                        patch(color="#ffe0ac",label="Lead time (2 h)"),
-                        patch(color="#e18b15",label="Target (10 min)")],
-               loc="upper center",bbox_to_anchor=(.525,.998),frameon=False,ncol=6,fontsize=11,
-               columnspacing=1.55,handlelength=1.9,handletextpad=.55)
-    table(pd.concat(rows,ignore_index=True), "validation_timeline")
-    export(fig, "fig02b_validation")
-
     # Re-aggregate existing validation errors, omitting one cycle at a time.
     checks = []
     for omit in [0,1,2,3,4]:
@@ -380,7 +290,7 @@ if __name__ == "__main__":
     rows["square"] = rows.residual**2
     test = rows[rows.split=="test"]
     climate()
-    validation_timeline()
+    validation_sensitivity()
     validation()
     heatmaps(rows)
     distribution(test)

@@ -44,9 +44,9 @@ The sensors recorded relative humidity approximately every 10 seconds, yielding 
 
 ![Relative Humidity by Crop Cycle](figures/fig02_humidity.svg)
 
-**Fig. 2(a). Relative Humidity by Crop Cycle** &nbsp; <a href="figures/fig02_humidity.pdf"><img align="middle" src="assets/pdf.svg" alt="Figure 2(a) PDF"></a>
+**Fig. 2. Relative Humidity by Crop Cycle** &nbsp; <a href="figures/fig02_humidity.pdf"><img align="middle" src="assets/pdf.svg" alt="Figure 2 PDF"></a>
 
-Figure 2(a) shows how relative humidity varied over eight days in each crop cycle. We used the first four days for training, the next two for calibration, and the final two for testing.
+Figure 2 shows how relative humidity varied over eight days in each crop cycle. We used the first four days for training, the next two for calibration, and the final two for testing.
 
 > All four cycles show sharp drops in relative humidity over short periods. Even if the cause of these drops is known, they may account for a large share of the total forecast error if the model fails to capture their timing and magnitude. Their potential effects on crop growth also warrant investigation.
 >
@@ -78,23 +78,9 @@ The longest lookback window covers two hours and requires twelve 10-minute means
 
 Table 3은 Table 2의 재배 주기별 학습 표본 553개가 각 검증에서 어떻게 사용됐는지 보여줍니다. 1차 검증에서는 265개로 학습하고 3일차의 132개로 검증했습니다. 2차 검증에서는 3일차까지 포함한 409개로 학습하고 4일차의 132개로 검증했습니다.
 
-두 검증 모두 학습 기간의 마지막 12개 시점은 2시간 뒤의 관측값이 검증일에 속해 제외했습니다. 1차 검증에서는 4일차에 관측값을 확인하는 144개도 사용하지 않았습니다.
+각 검증에서도 Table 2와 같은 기준을 적용했습니다. 검증일 전날 22시 10분부터 자정까지 10분 간격으로 나눈 12개 시점은 2시간 뒤의 관측값이 검증일에 속하므로 해당 검증의 학습 표본에서 제외했습니다. 이 12개는 Table 2의 학습 표본 553개에 포함되며, 최종 학습에는 모두 사용했습니다. 1차 검증에서는 4일차에 관측값을 확인하는 144개도 사용하지 않았습니다.
 
 각 검증일의 132개는 00시 10분부터 22시까지 10분 간격으로 예측한 횟수입니다. 인접한 예측은 입력 자료나 예측 대상 기간이 겹칠 수 있어 서로 독립적인 132개 사례로 보기는 어렵습니다.
-
-![재배 주기별 학습일과 검증일의 상대습도 및 SVR 예측값](figures/fig02b_validation.svg)
-
-**Fig. 2(b). 검증일의 상대습도 관측값과 2시간 전 SVR 예측값** &nbsp; <a href="figures/fig02b_validation.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 2(b) PDF"></a> <a href="results/validation_timeline.csv"><img align="middle" src="assets/csv.svg" alt="SVR 검증 예측값과 관측값 CSV"></a>
-
-그림 2(b)는 16개 조합 중 최근 1시간의 상대습도로 2시간 뒤를 예측한 사례입니다. 학습일의 상대습도를 같은 시각에 맞춰 회색으로 표시했습니다. 검은 실선은 검증일의 관측값이며 빨간 점선은 각 시각보다 2시간 앞서 내놓은 SVR 예측값 132개를 연결한 선입니다. CSV에는 16개 조합의 예측값과 관측값을 모두 수록했습니다.
-
-각 그래프에서 절대오차가 가장 큰 예측 한 건에 대해 입력에 사용한 1시간을 파란색으로, 예측 시점부터 관측값을 확인하기까지의 2시간을 연한 주황색으로 표시했습니다. 진한 주황색은 예측 대상인 마지막 10분입니다. 그래프 상단에는 해당 예측의 관측 시각과 예측값, 관측값, 두 값의 차이를 표시했습니다.
-
-> T1의 1차 검증에서 밤 9시부터 11시까지 상대습도는 첫날 14.30%p, 둘째 날 14.85%p, 셋째 날 14.60%p 하락했습니다. 학습일과 비슷한 하락이 반복됐지만 셋째 날 밤 11시의 예측값은 58.98%, 관측값은 44.73%로 14.26%p 차이가 났습니다.
->
-> T3에서는 오전 10시 50분부터 낮 12시 50분까지 첫날과 둘째 날에 각각 0.08%p, 0.22%p 상승했지만 셋째 날에는 16.95%p 하락했습니다. 이때 예측값은 65.05%, 관측값은 48.39%였습니다.
->
-> 이 조합에서는 네 재배 주기의 두 검증일 모두 밤 10시 30분부터 11시 사이에 절대오차가 가장 컸습니다. T2의 1차 검증에서 밤 10시 50분의 예측값은 59.85%, 관측값은 45.97%로 13.88%p 차이가 났습니다.
 
 ![검증 기간별 다섯 모델의 예측 오차](figures/fig03_models.svg)
 
@@ -378,7 +364,7 @@ ResCP의 밤 11시대 포함률은 T1에서 0%, T2에서 1.25%, T3에서 9.17%, 
 
 ### 1. 상대습도 변화 방향과 크기에 따른 포함률
 
-그림 2(a)와 5에서 본 습도 변화와 오차 방향을 연결했습니다. 공통 측정 시점에서 30분 전보다 5%p 이상 내려간 시점은 27개, 그만큼 올라간 시점은 21개였습니다. 연속된 시점이 포함돼 있습니다.
+그림 2와 5에서 본 습도 변화와 오차 방향을 연결했습니다. 공통 측정 시점에서 30분 전보다 5%p 이상 내려간 시점은 27개, 그만큼 올라간 시점은 21개였습니다. 연속된 시점이 포함돼 있습니다.
 
 ![‘최근 30분간 습도 변화에 따른 포함률’ 비교 그림](figures/fig12_changes.svg)
 
@@ -442,7 +428,7 @@ ResCP의 평균 폭은 입력을 10분에서 2시간으로 늘리면 4.23에서 
 
 #### 상대습도 하락 확인 후 구간 폭의 변화
 
-그림 2(a)의 질문으로 돌아가 네 주기의 첫 평가일 밤을 봤습니다. 밤 9시 이후 처음으로 30분 전보다 5%p 이상 낮아진 순간을 0분으로 잡았습니다. 다음 두 시간까지 추적할 수 있는 첫날만 사용했습니다.
+그림 2의 질문으로 돌아가 네 주기의 첫 평가일 밤을 봤습니다. 밤 9시 이후 처음으로 30분 전보다 5%p 이상 낮아진 순간을 0분으로 잡았습니다. 다음 두 시간까지 추적할 수 있는 첫날만 사용했습니다.
 
 ![‘하락을 확인한 시각을 기준으로 새로 낸 2시간 뒤 예측구간의 폭’ 비교 그림](figures/fig14_response.svg)
 
@@ -641,7 +627,7 @@ python plot_workflow.py
 python make_tables.py
 ```
 
-`figures/`에는 그림이, `tables/`에는 표가 저장됩니다. 세부 수치는 `results/`의 CSV 파일에서 확인할 수 있습니다. 표의 한글 SVG를 다시 만들려면 맑은 고딕이나 Noto Sans KR 같은 한글 글꼴이 필요합니다. 그림 아래와 표 위의 PDF 아이콘을 누르면 번호와 영문 제목이 포함된 파일을 열 수 있습니다. 그림 2(a)의 원본 시계열은 전처리 후 `data/` 폴더의 주기별 10분 평균 파일에서 확인할 수 있습니다.
+`figures/`에는 그림이, `tables/`에는 표가 저장됩니다. 세부 수치는 `results/`의 CSV 파일에서 확인할 수 있습니다. 표의 한글 SVG를 다시 만들려면 맑은 고딕이나 Noto Sans KR 같은 한글 글꼴이 필요합니다. 그림 아래와 표 위의 PDF 아이콘을 누르면 번호와 영문 제목이 포함된 파일을 열 수 있습니다. 그림 2의 원본 시계열은 전처리 후 `data/` 폴더의 주기별 10분 평균 파일에서 확인할 수 있습니다.
 
 <details>
 <summary>결과 파일 안내</summary>

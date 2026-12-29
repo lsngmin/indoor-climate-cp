@@ -157,7 +157,7 @@ def setup():
           "Sample use~표본 구성|Fold 1|Fold 2|Final fit~최종 학습", [
               ["Training~학습", f"Days 1–2: {a[0]}~1–2일차 {a[0]}", f"Days 1–3: {b[0]}~1–3일차 {b[0]}", f"Days 1–4: {n}~1–4일차 {n}"],
               ["Validation~검증", f"Day 3: {a[1]}~3일차 {a[1]}", f"Day 4: {b[1]}~4일차 {b[1]}", 0],
-              ["Across the split~학습과 검증 경계 제외", a[2], b[2], 0],
+              ["Excluded boundary samples~검증일과 겹쳐 제외한 표본", a[2], b[2], 0],
               ["After validation~검증일 이후에 관측", a[3], b[3], 0],
               ["Total per cycle (Table 2)~주기별 합계 Table 2", n, n, n],
               ["Total across four cycles~네 주기 합계", n*4, n*4, n*4],
