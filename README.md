@@ -66,45 +66,43 @@ The longest lookback window covers two hours and requires twelve 10-minute means
 
 ## Experimental Setup
 
-### SVR 선정 근거
+### Rationale for Selecting SVR
 
-재배 주기별로 학습에 사용할 수 있는 데이터가 4일분으로 제한되어 있어, 이 기간 안에 학습과 검증을 수행할 수 있는 Ridge, KNN, SVR, ExtraTrees, LightGBM을 후보 모델로 선정했습니다. 모델 선정에는 이 4일간의 데이터만 사용했습니다. 다섯 모델 모두 처음 이틀로 학습해 3일차를 예측하고, 학습 기간을 사흘로 늘려 4일차를 예측했습니다. 각 모델의 매개변수는 두 차례 검증에서 그대로 유지했습니다.
+With only four days of training data per crop cycle, we chose five models that we could train and validate within that period. The candidates were ridge regression, k-nearest neighbors (KNN), support vector regression (SVR), ExtraTrees, and LightGBM. We used only these four days for model selection. In the first fold, we trained each model on days 1 and 2 and validated it on day 3. In the second fold, we extended training through day 3 and validated each model on day 4. We kept each model’s hyperparameters fixed across both folds.
 
-다섯 모델의 예측 성능을 평균 절대오차 MAE와 평균제곱오차의 제곱근 RMSE로 평가했습니다. RMSE는 오차를 제곱한 뒤 평균을 구하므로 일부 시점의 큰 오차가 모델 순위에 미치는 영향이 큽니다. 본 연구에서는 전체 검증 시점에서 습도 예측이 평균적으로 얼마나 빗나갔는지를 기준으로 모델을 선정하고자 MAE를 사용했습니다. 습도가 급격히 변할 때는 각 보정 기법이 예측구간을 어떻게 조정하는지 살펴봤습니다.
+We evaluated all five models using mean absolute error (MAE) and root mean squared error (RMSE). Because RMSE squares errors before averaging, a few large errors can have a greater influence on model rankings. We selected the model with the lowest MAE to prioritize average forecast accuracy across all validation times. We subsequently examined how each calibration method adjusted prediction intervals during abrupt changes in relative humidity.
 
-**Table 3. 재배 주기별 학습 및 검증 표본 구성** &nbsp; <a href="tables/table03_validation.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 3 PDF"></a> <a href="tables/table03_validation.csv"><img align="middle" src="assets/csv.svg" alt="Table 3 CSV"></a>
+**Table 3. Training and Validation Samples per Crop Cycle** &nbsp; <a href="tables/table03_validation.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 3 PDF"></a> <a href="tables/table03_validation.csv"><img align="middle" src="assets/csv.svg" alt="Table 3 CSV"></a>
 
-![재배 주기별 학습 및 검증 표본 구성](tables/table03_validation.svg)
+![Training and Validation Samples per Crop Cycle](tables/table03_validation.svg)
 
-Table 3은 Table 2의 재배 주기별 학습 표본 553개가 각 검증에서 어떻게 사용됐는지 보여줍니다. 1차 검증에서는 265개로 학습하고 3일차의 132개로 검증했습니다. 2차 검증에서는 3일차까지 포함한 409개로 학습하고 4일차의 132개로 검증했습니다.
+Table 3 shows how we allocated the 553 training samples per crop cycle reported in Table 2. Fold 1 used 265 samples for training and 132 for validation on day 3. Fold 2 used 409 samples for training and 132 for validation on day 4.
 
-각 검증에서도 Table 2와 같은 기준을 적용했습니다. 검증일 전날 22시 10분부터 자정까지 10분 간격으로 나눈 12개 시점은 2시간 뒤의 관측값이 검증일에 속하므로 해당 검증의 학습 표본에서 제외했습니다. 이 12개는 Table 2의 학습 표본 553개에 포함되며, 최종 학습에는 모두 사용했습니다. 1차 검증에서는 4일차에 관측값을 확인하는 144개도 사용하지 않았습니다.
+We applied the same cutoff rule as in Table 2. In each fold, we excluded the 12 forecast times from 22:10 through midnight immediately before the validation day because their two-hour targets fell on the validation day. These samples remained part of the 553 used for the final fit. Fold 1 also excluded the 144 samples whose two-hour targets fell on day 4.
 
-각 검증일의 132개는 00시 10분부터 22시까지 10분 간격으로 예측한 횟수입니다. 인접한 예측은 입력 자료나 예측 대상 기간이 겹칠 수 있어 서로 독립적인 132개 사례로 보기는 어렵습니다.
+On each validation day, we issued 132 forecasts at 10-minute intervals from 00:10 to 22:00.
 
-![검증 기간별 다섯 모델의 예측 오차](figures/fig03_models.svg)
+![Forecast Errors by Validation Fold](figures/fig03_models.svg)
 
-**Fig. 3. 검증 기간별 다섯 모델의 예측 오차** &nbsp; <a href="figures/fig03_models.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 3 PDF"></a> <a href="results/model_selection.csv"><img align="middle" src="assets/csv.svg" alt="그림 3 수치 CSV"></a>
+**Fig. 3. Forecast Errors by Validation Fold** &nbsp; <a href="figures/fig03_models.pdf"><img align="middle" src="assets/pdf.svg" alt="Figure 3 PDF"></a> <a href="results/model_selection.csv"><img align="middle" src="assets/csv.svg" alt="Figure 3 CSV"></a>
 
-그림 3(a)는 3일차, 그림 3(b)는 4일차의 예측 오차를 보여줍니다. 초록색 마름모는 각 지표에서 오차가 가장 작은 모델을 나타냅니다. 가로축의 범위는 그래프마다 다르며 단위는 퍼센트포인트입니다.
+Figures 3(a) and 3(b) show MAE and RMSE for the five candidates in folds 1 and 2, respectively. Green diamonds mark the lowest error for each metric. The horizontal axes use different scales, all in percentage points.
 
-**두 차례의 검증 모두 SVR의 MAE가 가장 낮았습니다.** RMSE는 3일차에 KNN이, 4일차에 SVR이 가장 낮았습니다.
+SVR had the lowest MAE in both folds. KNN had the lowest RMSE in fold 1, and SVR had the lowest RMSE in fold 2.
 
-두 검증 기간을 합산한 결과, 64개 조건 중 48개에서 SVR의 MAE가 가장 낮았습니다. 10분 뒤 예측에서는 Ridge의 평균 MAE가 가장 낮았으며, 전체 검증 데이터의 RMSE는 LightGBM이 가장 낮았습니다.
+Across both folds, SVR had the lowest MAE in 48 of the 64 combinations of crop cycle, lookback window, and forecast horizon. Ridge regression had the lowest mean MAE for 10-minute forecasts, while LightGBM had the lowest RMSE across all validation forecasts.
 
-> 특정 재배 주기가 모델 선정에 미친 영향을 확인하기 위해 [재배 주기를 하나씩 제외하고 MAE를 다시 계산했습니다](results/validation_sensitivity.csv). 두 검증 기간을 합치면 네 경우 모두 SVR의 MAE가 가장 낮았습니다. 다만 3일차만 비교하면 T1 또는 T4를 제외했을 때 KNN의 MAE가 가장 낮았습니다.
+SVR had the lowest mean MAE in T1, T2, and T4, but **the highest mean MAE of all five models in T3**.
 
-재배 주기별로 보면 결과가 달라집니다. T1, T2, T4에서는 SVR의 평균 MAE가 가장 낮았지만 **T3에서는 다섯 모델 중 가장 높았습니다.**
+> To assess how individual crop cycles influenced model selection, we [recalculated MAE after omitting one cycle at a time](results/validation_sensitivity.csv). In fold 1, KNN had the lowest MAE when we omitted either T1 or T4. Across both folds, SVR had the lowest MAE in all four comparisons.
 
-> T3에서 세 방법의 구간 폭을 해석할 때는 공통으로 쓰는 SVR의 오차가 얼마나 컸는지도 함께 볼 필요가 있습니다.
-
-두 차례의 검증에서 전체 평균 MAE가 가장 낮았던 SVR을 기본 예측 모델로 선정했습니다. 세 가지 등각예측 기법이 같은 예측값을 바탕으로 산출한 예측구간을 비교할 수 있도록 모든 실험 조건에서 SVR을 사용했습니다.
-
-재배 주기별로 입력 길이와 예측 시간의 각 조합에 대해 처음 4일의 학습 표본 553개 전체로 SVR을 다시 학습했습니다. 입력값은 학습 데이터의 평균과 표준편차로 표준화했습니다. SVR에는 RBF 커널을 사용하고 `C=10`, `epsilon=0.1`, `gamma="scale"`로 설정했습니다.
-
-최종 평가에서는 각 재배 주기의 마지막 이틀 동안 276개 예측 시점에서 SVR의 예측 성능과 세 보정 기법의 예측구간 성능을 평가했습니다. 나머지 네 후보 모델은 학습과 검증에만 사용했으며 최종 평가에는 포함하지 않았습니다.
+We selected SVR as the point forecasting model because it had the lowest overall MAE. Although other models performed better under some conditions, we used SVR throughout so that all three calibration methods operated on the same point forecasts.
 
 ### 실험 조건과 평가 지표
+
+선정된 SVR은 각 재배 주기의 학습 표본 553개를 모두 사용하여 입력 길이와 예측 시간의 조합별로 다시 학습했습니다. 입력 데이터는 학습 데이터의 평균과 표준편차를 이용하여 표준화했습니다. SVR에는 RBF 커널을 사용하고 `C=10`, `epsilon=0.1`, `gamma="scale"`로 설정했습니다.
+
+최종 평가에서는 각 재배 주기의 평가 표본 276개를 사용하여 SVR의 예측 성능과 세 가지 등각예측 기법의 예측구간 성능을 평가했습니다. 나머지 네 가지 후보 모델은 학습 및 검증에만 사용했습니다.
 
 **Table 4. 상대습도 예측 실험 설정** &nbsp; <a href="tables/table04_settings.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 4 PDF"></a> <a href="tables/table04_settings.csv"><img align="middle" src="assets/csv.svg" alt="Table 4 CSV"></a>
 
