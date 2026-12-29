@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="146" height="26" role="img" aria-label="Mendeley Data v1">
+  <title>Mendeley Data v1</title>
+  <rect width="146" height="26" rx="5" fill="#087f73"/>
+  <path d="M5 0H111V26H5Q0 26 0 21V5Q0 0 5 0Z" fill="#293747"/>
+  <g fill="white" font-family="Verdana,Arial,sans-serif" font-size="12" text-anchor="middle">
+    <text x="55.5" y="17">Mendeley Data</text>
+    <text x="128.5" y="17">v1</text>
+  </g>
+</svg>

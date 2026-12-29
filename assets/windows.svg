@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="167" height="26" role="img" aria-label="02 Forecast Windows">
+  <title>02 Forecast Windows</title>
+  <rect width="167" height="26" rx="5" fill="#22678a"/>
+  <path d="M5 0H34V26H5Q0 26 0 21V5Q0 0 5 0Z" fill="#293747"/>
+  <g fill="white" font-family="Verdana,Arial,sans-serif" font-size="12" text-anchor="middle">
+    <text x="17.0" y="17">02</text>
+    <text x="100.5" y="17">Forecast Windows</text>
+  </g>
+</svg>
