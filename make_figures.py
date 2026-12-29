@@ -60,7 +60,7 @@ def climate():
         axes[0].text(x, 1.13, label, transform=axes[0].transAxes, ha="center", color=color, weight="bold")
     axes[-1].set_xlabel("Elapsed time (days)")
     fig.text(.002, .5, "Relative humidity (%)", rotation=90, va="center", color=MUTED)
-    export(fig, "fig01_humidity")
+    export(fig, "fig02_humidity")
 
 
 def validation():
@@ -80,7 +80,7 @@ def validation():
         ax.set(xlim=(0, limit), title=key.upper()+" (pp)")
         ax.grid(axis="x")
     axes[0].invert_yaxis()
-    export(fig, "fig02_models")
+    export(fig, "fig03_models")
 
 
 def heatmaps(rows):
@@ -108,7 +108,7 @@ def heatmaps(rows):
         ax.spines["bottom"].set_visible(False)
     axes[0].set_ylabel("Lookback")
     fig.subplots_adjust(wspace=.25)
-    export(fig, "fig03_errors")
+    export(fig, "fig04_errors")
 
 
 def distribution(test):
@@ -140,7 +140,7 @@ def distribution(test):
     left.invert_yaxis()
     for ax in (left, right):
         ax.grid(axis="x")
-    export(fig, "fig04_distribution")
+    export(fig, "fig05_distribution")
 
 
 def autocorrelation(test):
@@ -174,7 +174,7 @@ def autocorrelation(test):
     fig.text(.51,.012,"Time lag (hours)",ha="center",color=MUTED)
     fig.legend(*axes[0,0].get_legend_handles_labels(), loc="lower center",
                bbox_to_anchor=(.5,.966),frameon=False,ncols=3)
-    export(fig, "fig05_acf")
+    export(fig, "fig06_acf")
 
 
 def hourly_errors(test):
@@ -205,7 +205,7 @@ def hourly_errors(test):
         ax.grid(axis="y")
     fig.text(.04,.5,"Mean absolute error (pp)", rotation=90, va="center",color=MUTED)
     fig.text(.51,.01,"Hour of observation (logger time)",ha="center",color=MUTED)
-    export(fig, "fig06_hourly")
+    export(fig, "fig07_hourly")
 
 
 if __name__ == "__main__":

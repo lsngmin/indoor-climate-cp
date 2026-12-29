@@ -25,7 +25,7 @@ def changes():
     ax.set(ylim=(0,110),ylabel="Coverage (%)",xlabel="Change in observed humidity over 30 minutes")
     ax.axhline(90,ls="--",lw=1,color=MUTED)
     ax.legend(ncols=3,loc="lower center",bbox_to_anchor=(.5,1.02),frameon=False)
-    export(fig,"fig11_changes")
+    export(fig,"fig12_changes")
 
 
 def switches():
@@ -50,7 +50,7 @@ def switches():
     for ax in (a,b):
         ax.legend(loc="upper center",bbox_to_anchor=(.5,-.10),ncols=2,frameon=False,fontsize=11)
     fig.subplots_adjust(wspace=.22)
-    export(fig,"fig12_switch")
+    export(fig,"fig13_switch")
 
 
 def response():
@@ -73,7 +73,7 @@ def response():
     handles.append(Line2D([],[],ls="--",color=MUTED))
     fig.legend(handles,labels+["6 h earlier"],loc="lower center",bbox_to_anchor=(.5,.97),
                frameon=False,ncols=4)
-    export(fig,"fig13_response")
+    export(fig,"fig14_response")
 
 
 def phase():
@@ -91,7 +91,7 @@ def phase():
                title=title,xlim=(-6.6,6.6),ylim=(2.6,-.5))
     fig.subplots_adjust(wspace=.04)
     fig.text(.51,-.04,"Mean lower and upper limits relative to the SVR forecast (pp)",ha="center",color=MUTED)
-    export(fig,"fig14_rebound")
+    export(fig,"fig15_rebound")
 
 
 def variants():
@@ -113,7 +113,7 @@ def variants():
         ax.grid(axis="x")
     axes[0].set_yticks(range(len(a)),labels,fontsize=11)
     axes[0].invert_yaxis()
-    export(fig,"fig15_replay")
+    export(fig,"fig16_replay")
 
 
 if __name__=="__main__":

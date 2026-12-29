@@ -142,7 +142,7 @@ def read():
 
 
 def example(f):
-    # Same first-night T2 example as Figure 10. Publish diagnostics, not the raw series.
+    # Same first-night T2 example as Figure 11. Publish diagnostics, not the raw series.
     sub = f[(f.run=="T2") & (f.horizon==12) & (f.lookback==6) & (f.seed<=0)]
     rows = []
     query = sub[sub.method=="ResCP"].sort_values("origin").reset_index(drop=True)
