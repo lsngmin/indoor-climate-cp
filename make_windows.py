@@ -1,4 +1,4 @@
-"""Prepare matched forecast origins for three history lengths. No imputation."""
+"""Prepare matched forecast origins for four lookbacks and four horizons. No imputation."""
 from pathlib import Path
 import pandas as pd
 
@@ -16,16 +16,22 @@ for i in range(1, 5):
             break
     else:
         raise ValueError(f"No complete 8-day window for {run}")
-    x = pd.DataFrame({f"rh_lag{k}": y.shift(k) for k in range(6)})
-    x["target_time"] = y.index + pd.Timedelta(minutes=30)
-    x["target_rh"] = y.shift(-3)
-    for split, lo, hi, count in [("train",0,576,568),("cal",576,864,285),("test",864,1152,285)]:
-        # Past inputs may precede the split. Labels must stay inside it.
-        a = x.iloc[max(lo,5):hi-3]
+    steps = (1, 3, 6, 12)
+    x = pd.DataFrame({f"rh_lag{k}": y.shift(k) for k in range(max(steps))})
+    for h in steps:
+        x[f"target_time_{h}"] = y.index + pd.Timedelta(minutes=10*h)
+        x[f"target_rh_{h}"] = y.shift(-h)
+    for split, lo, hi, count in [("train",0,576,553),("cal",576,864,276),("test",864,1152,276)]:
+        # Match origins across all horizons without crossing split boundaries.
+        a = x.iloc[max(lo,max(steps)-1):hi-max(steps)]
         assert len(a)==count and not a.isna().any().any()
-        assert a.target_time.max() == y.index[hi-1]
+        for h in steps:
+            times = a[f"target_time_{h}"]
+            assert times.max() <= y.index[hi-1]
+            assert (times - a.index == pd.Timedelta(minutes=10*h)).all()
+            assert (a[f"target_rh_{h}"].to_numpy()==s.loc[times].to_numpy()).all()
         a.to_csv(out/f"{run}_{split}.csv",index_label="origin")
         summary.append(dict(run=run,start=start.date(),split=split,samples=len(a),
                             first_origin=a.index[0],last_origin=a.index[-1],
-                            last_target=a.target_time.max()))
+                            last_target=a.target_time_12.max()))
 pd.DataFrame(summary).to_csv("reports/windows.csv",index=False)
