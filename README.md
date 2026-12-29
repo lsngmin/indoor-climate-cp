@@ -304,35 +304,37 @@ For each lookback window, we averaged the autocorrelations across the four crop 
 >
 > These results suggest that Rolling CP and ResCP may struggle to track recent changes in error magnitude at longer horizons, even when they incorporate each error as soon as it becomes available.
 
-### 시간대별 예측 오차
+### Forecast Errors by Hour of Day
 
-앞서 예측 시간이 길어질수록 예측 당시 확인할 수 있는 가장 최근의 절대오차와 이번 예측의 절대오차 사이에 연관성이 약해지는 것을 확인했습니다. 이번에는 하루 중 비슷한 시간대에 큰 오차가 반복되는지 살펴봤습니다.
+As the forecast horizon increased, the absolute error of a new forecast became less strongly correlated with the most recent absolute error available at forecast time. We next examined whether large errors recurred at similar times of day.
 
-![재배 주기 및 예측 시간에 따른 시간대별 평균 절대오차](figures/fig07_hourly.svg)
+![Hourly mean absolute error by crop cycle and forecast horizon](figures/fig07_hourly.svg)
 
-**Fig. 7. 재배 주기 및 예측 시간에 따른 시간대별 평균 절대오차** &nbsp; <a href="figures/fig07_hourly.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 7 PDF"></a> <a href="results/hourly_errors.csv"><img align="middle" src="assets/csv.svg" alt="그림 7 수치 CSV"></a>
+**Fig. 7. Hourly mean absolute error by crop cycle and forecast horizon** &nbsp; <a href="figures/fig07_hourly.pdf"><img align="middle" src="assets/pdf.svg" alt="Figure 7 PDF"></a> <a href="results/hourly_errors.csv"><img align="middle" src="assets/csv.svg" alt="Figure 7 data CSV"></a>
 
-그림 7의 가로축은 기록 장치에 저장된 상대습도 측정 시각입니다. 예를 들어 2시간 뒤 예측에서 밤 11시대의 막대는 밤 9시대에 예측한 상대습도와 밤 11시대에 관측한 상대습도 사이의 평균 절대오차를 나타냅니다.
+The horizontal axis in Figure 7 shows the hour of observation according to the data logger. For example, in the two-hour forecast panels, the bar at 23 shows the mean absolute error of forecasts issued between 21:00 and 21:59 for relative humidity observed between 23:00 and 23:59.
 
-각 측정 시점에서 네 가지 입력 길이로 예측한 절대오차를 평균한 뒤, 재배 주기별로 평가 기간 이틀 동안의 시간대별 MAE를 구했습니다. 주황색 막대는 MAE가 가장 높은 시간대이며, 위에 표시한 숫자는 해당 시간대와 MAE입니다.
+At each observation time, we averaged the absolute errors across the four lookback windows. We then grouped these averages by hour of day over the two test days in each crop cycle. The orange bar marks the hour with the highest MAE. The numbers at the top of each panel give the hour and its MAE in percentage points.
 
-10분 뒤 예측에서 MAE가 가장 높은 시간대는 T1에서 자정 직후인 0시대, T2에서 오후 1시대, T3에서 밤 11시대, T4에서 밤 10시대였습니다.
+For 10-minute forecasts, MAE peaked in the hour beginning at 00:00 in T1, 13:00 in T2, 23:00 in T3 and 22:00 in T4.
 
-**30분, 1시간, 2시간 뒤 예측에서는 T1, T2, T3 모두 밤 11시대에, T4는 밤 10시대에 MAE가 가장 높았습니다.** 다만 T4의 2시간 뒤 예측에서 밤 10시대와 11시대의 MAE는 각각 6.611%p와 6.574%p로 차이는 0.037%p에 불과했습니다.
+**For forecasts made 30 minutes, one hour and two hours ahead, MAE peaked between 23:00 and 23:59 in T1, T2 and T3 and between 22:00 and 22:59 in T4.** In T4, however, the two-hour forecasts had nearly identical MAEs in those two hours. MAE was 6.611 percentage points for the hour beginning at 22:00 and 6.574 for the hour beginning at 23:00, a difference of just 0.037 percentage points.
 
-네 재배 주기를 합산한 결과, 2시간 뒤 예측의 MAE는 밤 11시대에 **7.823%p**, 나머지 시간대에 **1.065%p**였습니다. 밤 11시대의 측정 시점 48개 중 39개에서는 네 가지 입력 길이로 예측한 결과가 모두 2시간 뒤 예측 전체에서 절대오차가 큰 상위 10%에 들었습니다.
+Across all four crop cycles, two-hour forecasts had an MAE of **7.823 percentage points** between 23:00 and 23:59 and **1.065 percentage points** across all other hours. At 39 of the 48 observation times between 23:00 and 23:59, forecasts from all four lookback windows ranked among the 10% of two-hour forecasts with the largest absolute errors.
 
-> 최근에 확인한 오차와의 연관성이 약하더라도 하루 중 비슷한 시간대에 큰 오차가 반복될 수 있습니다. 특히 재배 주기와 입력 길이가 달라지더라도 밤 10시부터 자정 사이에 큰 오차가 집중되는 경향을 보였습니다.
+> Large errors can recur at similar times of day even when the correlation with the most recent available error is weak. Across crop cycles and lookback windows, large errors tended to cluster between 22:00 and midnight.
 >
-> 2시간 뒤 예측에서 밤 11시대는 전체 평가 시점 1,104개 중 48개입니다. 이 48개 시점에서 실제 관측값이 모두 예측구간을 벗어나더라도 나머지 시점에서 모두 포함되면 전체 포함률은 **95.7%**입니다.
+> For two-hour forecasts, only 48 of the 1,104 test observations fell between 23:00 and 23:59. If the prediction intervals missed all 48 observations but covered every other observation, overall coverage would still be **95.7%**.
 >
-> **이는 전체 포함률이 목표 포함률을 충족하더라도 예측 오차가 집중되는 특정 시간대에서는 예측구간의 신뢰성이 낮아질 수 있음을 시사합니다.**
+> **Even when overall coverage meets the target, prediction intervals may be less reliable during the hours when large forecast errors are concentrated.**
 
-밤 11시대는 각 재배 주기의 평가 결과를 살펴본 뒤 선정했습니다. 평가 기간이 주기별로 이틀이므로 다른 기간에도 같은 시간대에 오차가 집중되는지는 추가로 확인할 필요가 있습니다.
+We selected the 23:00–23:59 period after examining the test results for each crop cycle. With only two test days per cycle, further evaluation is needed to determine whether large errors also cluster in this hour during other periods.
 
-## 예측구간 비교 결과
+## Comparison of Prediction Intervals
 
-입력 길이와 예측 시간을 바꿔 가며 같은 SVR 예측값에 세 방법을 적용했습니다. 총 192개 조건입니다. ResCP는 조건마다 초기화를 다섯 번 바꿔 각각 점수를 계산한 뒤 평균을 냈습니다. 각 방법의 전체 결과는 64개 조건을 같은 비중으로 평균한 값입니다.
+SVR tended to overpredict relative humidity when forecast errors were large. As the forecast horizon increased, the absolute error of a new forecast became less strongly correlated with the most recent absolute error available at forecast time. Across crop cycles and lookback windows, large errors tended to cluster between 22:00 and midnight.
+
+We examined how these error patterns affected the prediction intervals produced by the three conformal prediction methods. In particular, we assessed at which forecast horizon differences in performance first emerged and whether each method maintained the target coverage during hours when large errors clustered and during abrupt changes in relative humidity.
 
 ### 예측 시간별 보정 기법의 성능
 
