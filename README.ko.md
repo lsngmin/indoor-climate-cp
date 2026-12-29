@@ -336,37 +336,35 @@ Rolling CP와 ResCP는 과거의 예측 오차를 활용하여 예측구간을 �
 
 이러한 예측 오차의 특성이 세 가지 등각예측 기법의 예측구간 형성에 어떠한 영향을 미치는지 살펴봤습니다. 특히 예측 시간이 길어짐에 따라 각 기법의 성능 차이가 언제부터 나타나는지, 예측 오차가 집중되는 시간대와 상대습도가 급격히 변화하는 상황에서도 목표 포함률을 유지하는지 확인했습니다.
 
-### 예측 시간별 보정 기법의 성능
+### 입력 길이와 예측 시간에 따른 보정 기법의 성능
 
-![예측 시간에 따른 포함률, 평균 구간 폭과 Winkler 점수](figures/fig08_horizons.svg)
+![입력 길이와 예측 시간에 따른 포함률, 평균 구간 폭과 Winkler 점수](figures/fig08_grid.svg)
 
-**Fig. 8. 예측 시간에 따른 포함률, 평균 구간 폭과 Winkler 점수** &nbsp; <a href="figures/fig08_horizons.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 8 PDF"></a> <a href="results/interval_horizons.csv"><img align="middle" src="assets/csv.svg" alt="그림 8 수치 CSV"></a>
+**Fig. 8. 입력 길이와 예측 시간에 따른 등각예측 기법별 성능 비교** &nbsp; <a href="figures/fig08_grid.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 8 PDF"></a> <a href="results/interval_grid.csv"><img align="middle" src="assets/csv.svg" alt="그림 8 수치 CSV"></a>
 
-전체 포함률은 Rolling CP가 90.13%로 목표에 가장 가까웠고, Split CP는 89.78%, ResCP는 86.47%였습니다. 평균 구간 폭은 각각 5.403%p, 5.408%p, 3.891%p였습니다.
+그림 8은 SVR에 입력한 과거 상대습도 기록의 길이에 따라 세 기법의 성능을 비교한 결과입니다. 각 그래프의 가로축은 몇 분 또는 몇 시간 뒤의 상대습도를 예측했는지 나타냅니다. 각 점은 네 재배 주기의 평균이며, 포함률 그래프의 회색 점선은 목표 포함률 90%를 나타냅니다.
 
-**Winkler 점수의 순서는 예측 시간에 따라 달라졌습니다.** 10분 뒤와 30분 뒤에는 ResCP의 평균 점수가 가장 낮았습니다. 1시간 뒤에는 Split CP와 ResCP가 각각 13.82와 13.83으로 비슷했습니다. 2시간 뒤에는 ResCP가 17.47로 Split CP의 15.89와 Rolling CP의 16.01보다 높았습니다. 점수는 낮을수록 좋습니다.
+**포함률**은 입력 길이와 예측 시간에 따른 16개 조합에서 Split CP가 88.68–90.85%, Rolling CP가 89.49–90.67%였습니다. ResCP는 85.62–86.99%로 16개 조합 모두 목표 포함률에 미치지 못했습니다. 다만 재배 주기별로 나누어 보면 64개 조건 중 9개에서 90% 이상을 기록했습니다.
 
-> 전체 평균만 보면 세 방법의 Winkler 점수는 11.77에서 11.91 사이입니다. 10분 뒤와 2시간 뒤를 따로 보면, 구간을 좁혀서 얻은 이점이 언제부터 구간 밖으로 벗어난 오차보다 작아지는지 살펴볼 수 있습니다.
+일부 그래프에서는 두 기법의 값이 비슷해 점이 겹쳐 보입니다. 이 중 Split CP와 Rolling CP의 포함률이 실제로 같은 경우는 두 가지였습니다. 10분의 데이터를 입력해 1시간 뒤를 예측했을 때는 두 기법 모두 89.86%, 1시간의 데이터를 입력해 2시간 뒤를 예측했을 때는 모두 90.49%였습니다.
 
-### 입력 길이와 예측 시간에 따른 포함률
+> **포함률이 같아도 실제 관측값을 놓친 시점은 달랐습니다.** 10분의 데이터로 1시간 뒤를 예측한 경우 두 기법 모두 1,104개 시점 중 992개에서 실제 관측값을 포함했습니다. 이 중 984개 시점에서는 두 기법 모두 관측값을 포함했고, Split CP만 포함한 시점과 Rolling CP만 포함한 시점이 각각 8개였습니다. 1시간의 데이터로 2시간 뒤를 예측한 경우에도 [한 기법만 관측값을 포함한 시점](results/paired_coverage.csv)이 각각 10개였습니다.
 
-![과거 기록의 길이와 예측 시간에 따른 세 방법의 성능](figures/fig09_grid.svg)
+**평균 예측구간 폭**은 세 기법 모두 예측 시간이 길어질수록 넓어졌습니다. Split CP는 각 조건의 보정 기간에 정한 폭을 평가 기간 동안 유지합니다. 입력 길이나 예측 시간이 달라지면 보정에 사용하는 SVR의 예측 오차도 달라지므로 조건에 따라 구간 폭이 달라집니다.
 
-**Fig. 9. 과거 기록의 길이와 예측 시간에 따른 세 방법의 성능** &nbsp; <a href="figures/fig09_grid.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 9 PDF"></a> <a href="results/interval_grid.csv"><img align="middle" src="assets/csv.svg" alt="그림 9 수치 CSV"></a>
+ResCP는 16개 조합 모두에서 예측구간이 가장 좁았습니다. 예를 들어 1시간의 데이터로 2시간 뒤를 예측했을 때 평균 구간 폭은 Split CP가 8.60%p, Rolling CP가 8.14%p, ResCP가 6.33%p였습니다. 같은 조건에서 포함률은 Split CP와 Rolling CP가 90.49%, ResCP가 85.62%였습니다.
 
-각 칸은 네 재배 주기의 평균입니다. 세로축은 과거 기록의 길이, 가로축은 예측 시간입니다. 맨 위 줄은 포함률이 90%에 가까울수록 흰색이고, 낮으면 주황색, 높으면 파란색입니다. 나머지 두 줄에서는 같은 지표 안에서 값이 클수록 색이 진합니다.
+**Winkler 점수**는 10분과 30분 뒤 예측에서 입력 길이에 관계없이 ResCP가 가장 낮았습니다. 1시간 뒤 예측에서는 2시간의 데이터를 입력한 경우에만 ResCP가 가장 낮았으며, 나머지 세 경우에는 Split CP가 가장 낮았습니다. 2시간 뒤 예측에서는 네 가지 입력 길이 모두 Split CP가 가장 낮았습니다.
 
-**ResCP는 16가지 조합 모두에서 평균 포함률이 90%에 미치지 못했습니다.** 재배 주기까지 나눠 보면 64개 조건 중 9개에서 목표에 도달했습니다. 초기화를 다섯 번 바꿨을 때 전체 포함률은 86.31%에서 86.61% 사이였습니다.
-
-같은 재배 주기, 입력 길이, 예측 시간에서 두 방법을 짝지어 비교했습니다. **64개 조건 모두 ResCP가 Rolling CP보다 구간이 좁았고 포함률도 낮았습니다.** Winkler 점수는 ResCP가 31개 조건에서, Rolling CP가 33개 조건에서 더 낮았습니다.
-
-> 과거 습도를 2시간까지 늘려도 ResCP의 평균 포함률은 목표에 닿지 않았습니다. 다음에는 SVR이 참고한 습도 기록과 별개로, ResCP가 구간을 정할 때 어떤 과거 오차를 주로 참고했는지 살펴볼 필요가 있습니다.
+> ResCP는 목표 포함률에 미치지 못했는데도 10분과 30분 뒤 예측에서 Winkler 점수가 가장 낮았습니다. Winkler 점수에는 구간 폭과 함께 실제 관측값이 구간을 얼마나 멀리 벗어났는지도 반영됩니다. 10분과 30분 뒤 예측에서는 이탈 거리에 따른 벌점을 더해도 구간 폭이 좁은 ResCP가 유리했습니다. 반면 2시간 뒤 예측에서는 ResCP의 구간이 가장 좁았지만 Winkler 점수는 세 기법 중 가장 높았습니다.
+>
+> 그림 6에서 예측 시간이 길어질수록 가장 최근에 확인한 절대오차와 이번 예측의 절대오차 사이의 자기상관이 낮아졌습니다. 오차를 늦게 확인하는 것이 각 기법의 성능에 얼마나 영향을 미쳤는지 알아보려면 예측값을 그대로 두고 오차를 반영하는 시점만 바꿔 비교할 필요가 있습니다.
 
 ### 밤 11시대의 예측구간 이탈 방향
 
-![밤 11시대의 포함률과 실제 습도가 예측구간을 벗어난 방향](figures/fig10_night.svg)
+![밤 11시대의 포함률과 실제 습도가 예측구간을 벗어난 방향](figures/fig09_night.svg)
 
-**Fig. 10. 밤 11시대의 포함률과 실제 습도가 예측구간을 벗어난 방향** &nbsp; <a href="figures/fig10_night.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 10 PDF"></a> <a href="results/interval_by_time.csv"><img align="middle" src="assets/csv.svg" alt="그림 10 수치 CSV"></a>
+**Fig. 9. 밤 11시대의 포함률과 실제 습도가 예측구간을 벗어난 방향** &nbsp; <a href="figures/fig09_night.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 9 PDF"></a> <a href="results/interval_by_time.csv"><img align="middle" src="assets/csv.svg" alt="그림 9 수치 CSV"></a>
 
 왼쪽은 네 가지 예측 시간에서 **같은 측정 시점 24개**만 골라 비교했습니다. 오른쪽은 2시간 뒤 예측에서 사용할 수 있는 **48개 시점 전체**를 보여줍니다. 그래서 2시간 뒤 ResCP의 포함률은 왼쪽에서 1.46%, 오른쪽에서 3.44%입니다. 입력 길이와 초기화를 바꿔도 실제 측정 시점 수는 같습니다.
 
@@ -378,9 +376,9 @@ Rolling CP와 ResCP는 과거의 예측 오차를 활용하여 예측구간을 �
 
 ### 상대습도 하락과 반등 전후의 예측구간
 
-![네 재배 주기의 첫 평가일 밤에 관측한 습도와 2시간 전 예측구간](figures/fig11_examples.svg)
+![네 재배 주기의 첫 평가일 밤에 관측한 습도와 2시간 전 예측구간](figures/fig10_examples.svg)
 
-**Fig. 11. 네 재배 주기의 첫 평가일 밤에 관측한 습도와 2시간 전 예측구간** &nbsp; <a href="figures/fig11_examples.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 11 PDF"></a>
+**Fig. 10. 네 재배 주기의 첫 평가일 밤에 관측한 습도와 2시간 전 예측구간** &nbsp; <a href="figures/fig10_examples.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 10 PDF"></a>
 
 네 주기 모두 최근 1시간의 습도를 입력한 경우입니다. 가로축은 실제 측정 시각이고 각 행은 첫 평가일 밤 9시부터 다음 날 새벽 1시까지입니다. 짙은 선은 실제 습도, 색을 채운 띠는 예측구간입니다. 붉은 점은 구간을 벗어난 측정값이고, 옅은 노란색 배경은 밤 11시대입니다. ResCP는 다섯 번의 실행 중 첫 번째인 시드 0의 결과를 그렸습니다.
 
@@ -424,9 +422,9 @@ ResCP의 밤 11시대 포함률은 T1에서 0%, T2에서 1.25%, T3에서 9.17%, 
 
 그림 2와 5에서 본 습도 변화와 오차 방향을 연결했습니다. 공통 측정 시점에서 30분 전보다 5%p 이상 내려간 시점은 27개, 그만큼 올라간 시점은 21개였습니다. 연속된 시점이 포함돼 있습니다.
 
-![‘최근 30분간 습도 변화에 따른 포함률’ 비교 그림](figures/fig12_changes.svg)
+![‘최근 30분간 습도 변화에 따른 포함률’ 비교 그림](figures/fig11_changes.svg)
 
-**Fig. 12. 최근 30분간 습도 변화에 따른 포함률** &nbsp; <a href="figures/fig12_changes.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 12 PDF"></a> <a href="results/diagnostics/direction.csv"><img align="middle" src="assets/csv.svg" alt="최근 30분간 습도 변화에 따른 포함률 CSV"></a>
+**Fig. 11. 최근 30분간 습도 변화에 따른 포함률** &nbsp; <a href="figures/fig11_changes.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 11 PDF"></a> <a href="results/diagnostics/direction.csv"><img align="middle" src="assets/csv.svg" alt="최근 30분간 습도 변화에 따른 포함률 CSV"></a>
 
 **Table 10. 30분간 상대습도 변화에 따른 포함률** &nbsp; <a href="tables/table10_changes.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 10 PDF"></a> <a href="tables/table10_changes.csv"><img align="middle" src="assets/csv.svg" alt="Table 10 CSV"></a>
 
@@ -440,9 +438,9 @@ ResCP의 밤 11시대 포함률은 T1에서 0%, T2에서 1.25%, T3에서 9.17%, 
 
 그림 3에서 모델을 고를 때 SVR이 부진했던 T3가 평가 기간에도 가장 어려웠는지 확인했습니다. [평가 기간의 SVR 평균 절대오차](results/diagnostics/trials.csv)는 T1부터 0.87, 0.99, 0.94, 0.93으로 T2가 가장 컸습니다. 그런데 Split CP의 포함률은 T2에서 가장 높았습니다.
 
-![‘Split CP에서 Rolling CP로 바꿨을 때 새로 포함하거나 놓친 예측’ 비교 그림](figures/fig13_switch.svg)
+![‘Split CP에서 Rolling CP로 바꿨을 때 새로 포함하거나 놓친 예측’ 비교 그림](figures/fig12_switch.svg)
 
-**Fig. 13. Split CP에서 Rolling CP로 바꿨을 때 새로 포함하거나 놓친 예측** &nbsp; <a href="figures/fig13_switch.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 13 PDF"></a> <a href="results/diagnostics/rolling_switch.csv"><img align="middle" src="assets/csv.svg" alt="Split CP에서 Rolling CP로 바꿨을 때 새로 포함하거나 놓친 예측 CSV"></a>
+**Fig. 12. Split CP에서 Rolling CP로 바꿨을 때 새로 포함하거나 놓친 예측** &nbsp; <a href="figures/fig12_switch.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 12 PDF"></a> <a href="results/diagnostics/rolling_switch.csv"><img align="middle" src="assets/csv.svg" alt="Split CP에서 Rolling CP로 바꿨을 때 새로 포함하거나 놓친 예측 CSV"></a>
 
 **Table 11. 재배 주기별 절대오차와 보정 기법별 포함률** &nbsp; <a href="tables/table11_cycles.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 11 PDF"></a> <a href="tables/table11_cycles.csv"><img align="middle" src="assets/csv.svg" alt="Table 11 CSV"></a>
 
@@ -456,13 +454,13 @@ ResCP의 밤 11시대 포함률은 T1에서 0%, T2에서 1.25%, T3에서 9.17%, 
 
 ### 3. 입력 길이와 예측 시간에 따른 성능 변화
 
-그림 4와 9에서 다룬 입력 길이는 SVR이 참고하는 습도 기록입니다. 구간을 만들 때 쓰는 오차 수는 276개로 같습니다. [공통 시각에서 본 포함률](results/diagnostics/matched_lookback.csv)은 다음과 같습니다.
+그림 4와 8에서 다룬 입력 길이는 SVR이 참고하는 습도 기록입니다. 구간을 만들 때 쓰는 오차 수는 276개로 같습니다. [공통 시각에서 본 포함률](results/diagnostics/matched_lookback.csv)은 다음과 같습니다.
 
 **Table 12. 과거 입력 길이에 따른 포함률** &nbsp; <a href="tables/table12_lookback.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 12 PDF"></a> <a href="tables/table12_lookback.csv"><img align="middle" src="assets/csv.svg" alt="Table 12 CSV"></a>
 
 ![과거 입력 길이에 따른 포함률](tables/table12_lookback.ko.svg)
 
-ResCP의 평균 폭은 입력을 10분에서 2시간으로 늘리면 4.23에서 3.70으로 줄었지만 포함률은 여전히 90% 아래였습니다. 그림 8의 [원래 결과](results/interval_horizons.csv)와 비교할 수 있도록 [같은 습도 측정 시점의 포함률과 Winkler 점수](results/diagnostics/matched_horizon.csv)도 계산했습니다.
+ResCP의 평균 폭은 입력을 10분에서 2시간으로 늘리면 4.23에서 3.70으로 줄었지만 포함률은 여전히 90% 아래였습니다. 그림 8에서 [네 가지 입력 길이를 평균한 결과](results/interval_horizons.csv)와 비교할 수 있도록 [같은 습도 측정 시점의 포함률과 Winkler 점수](results/diagnostics/matched_horizon.csv)도 계산했습니다.
 
 **Table 13. 예측 시간별 포함률과 최저 Winkler 점수** &nbsp; <a href="tables/table13_horizons.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 13 PDF"></a> <a href="tables/table13_horizons.csv"><img align="middle" src="assets/csv.svg" alt="Table 13 CSV"></a>
 
@@ -488,9 +486,9 @@ ResCP의 평균 폭은 입력을 10분에서 2시간으로 늘리면 4.23에서 
 
 그림 2의 질문으로 돌아가 네 주기의 첫 평가일 밤을 봤습니다. 밤 9시 이후 처음으로 30분 전보다 5%p 이상 낮아진 순간을 0분으로 잡았습니다. 다음 두 시간까지 추적할 수 있는 첫날만 사용했습니다.
 
-![‘하락을 확인한 시각을 기준으로 새로 낸 2시간 뒤 예측구간의 폭’ 비교 그림](figures/fig14_response.svg)
+![‘하락을 확인한 시각을 기준으로 새로 낸 2시간 뒤 예측구간의 폭’ 비교 그림](figures/fig13_response.svg)
 
-**Fig. 14. 하락을 확인한 시각을 기준으로 새로 낸 2시간 뒤 예측구간의 폭** &nbsp; <a href="figures/fig14_response.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 14 PDF"></a> <a href="results/diagnostics/response.csv"><img align="middle" src="assets/csv.svg" alt="하락을 확인한 시각을 기준으로 새로 낸 2시간 뒤 예측구간의 폭 CSV"></a>
+**Fig. 13. 하락을 확인한 시각을 기준으로 새로 낸 2시간 뒤 예측구간의 폭** &nbsp; <a href="figures/fig13_response.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 13 PDF"></a> <a href="results/diagnostics/response.csv"><img align="middle" src="assets/csv.svg" alt="하락을 확인한 시각을 기준으로 새로 낸 2시간 뒤 예측구간의 폭 CSV"></a>
 
 **Table 15. 습도 하락 확인 전후에 산출한 2시간 뒤 예측구간의 폭** &nbsp; <a href="tables/table15_response.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 15 PDF"></a> <a href="tables/table15_response.csv"><img align="middle" src="assets/csv.svg" alt="Table 15 CSV"></a>
 
@@ -502,13 +500,13 @@ ResCP의 평균 폭은 입력을 10분에서 2시간으로 늘리면 4.23에서 
 
 ### 5. 반등 전후 세 기법의 구간 이탈률
 
-그림 10과 11에서 살펴본 밤 11시대를 두 평가일에 걸쳐 비교했습니다. 2시간 뒤 예측에서 밤 11시대는 전체의 4.35%였지만 [전체 Winkler 점수 합계에서 차지한 비중](results/diagnostics/night_share.csv)은 Split CP 24.55%, Rolling CP 26.02%, ResCP 30.96%였습니다.
+그림 9와 10에서 살펴본 밤 11시대를 두 평가일에 걸쳐 비교했습니다. 2시간 뒤 예측에서 밤 11시대는 전체의 4.35%였지만 [전체 Winkler 점수 합계에서 차지한 비중](results/diagnostics/night_share.csv)은 Split CP 24.55%, Rolling CP 26.02%, ResCP 30.96%였습니다.
 
 하락이 시작된 뒤 그때까지의 최저 습도보다 5%p 이상 오른 첫 시각부터 그날 밤 11시 50분까지를 반등 후로 표시했습니다. 반등 전에는 낮은 상태로 머물던 시간도 포함됩니다.
 
-![‘반등 전후의 포함률과 SVR 예측값에서 상하한까지의 거리’ 비교 그림](figures/fig15_rebound.svg)
+![‘반등 전후의 포함률과 SVR 예측값에서 상하한까지의 거리’ 비교 그림](figures/fig14_rebound.svg)
 
-**Fig. 15. 반등 전후의 포함률과 SVR 예측값에서 상하한까지의 거리** &nbsp; <a href="figures/fig15_rebound.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 15 PDF"></a> <a href="results/diagnostics/phase.csv"><img align="middle" src="assets/csv.svg" alt="반등 전후의 포함률과 SVR 예측값에서 상하한까지의 거리 CSV"></a>
+**Fig. 14. 반등 전후의 포함률과 SVR 예측값에서 상하한까지의 거리** &nbsp; <a href="figures/fig14_rebound.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 14 PDF"></a> <a href="results/diagnostics/phase.csv"><img align="middle" src="assets/csv.svg" alt="반등 전후의 포함률과 SVR 예측값에서 상하한까지의 거리 CSV"></a>
 
 **Table 16. 습도 반등 전후의 포함률과 상하한 이탈률** &nbsp; <a href="tables/table16_rebound.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 16 PDF"></a> <a href="tables/table16_rebound.csv"><img align="middle" src="assets/csv.svg" alt="Table 16 CSV"></a>
 
@@ -526,7 +524,7 @@ Split CP와 Rolling CP에서 현재 절대오차가 구간 안에 들려면 과�
 
 ResCP에서는 반등 전 실제 잔차만큼 낮거나 더 낮은 잔차에 배정된 가중치 합이 평균 2.00%였습니다. 반등 후 실제 잔차만큼 높거나 더 높은 쪽에는 평균 10.15%가 배정됐습니다. 이 값은 과거 오차를 다시 뽑기 전의 비중입니다. 실제 구간은 다시 뽑은 표본에서 정하므로 이 비중만으로 포함 여부를 판정할 수 없습니다.
 
-그림 7에서 궁금했던 전날 같은 시각도 확인했습니다. ResCP가 밤 11시대에 참고한 960건의 [가중치 기록](results/diagnostics/weights.csv)에는 모두 전날 같은 시각이 있었습니다. 그 한 시점의 평균 비중은 0.41%였습니다. 전날 같은 시각 전후 30분을 합치면 반등 전 2.78%, 반등 후 2.68%였습니다. 이 범위에 가장 큰 가중치가 배정된 경우는 없었습니다. 시간대 전체 평균은 2.73%로 최근 기록에만 더 큰 비중을 줄 때 2.64%, 균등하게 줄 때 2.45%였습니다.
+그림 7에서 밤 11시대에 큰 오차가 집중되어 ResCP가 전날 같은 시각의 오차에 부여한 가중치를 확인했습니다. ResCP가 밤 11시대에 참고한 960건의 [가중치 기록](results/diagnostics/weights.csv)에는 모두 전날 같은 시각이 있었습니다. 그 한 시점의 평균 비중은 0.41%였습니다. 전날 같은 시각 전후 30분을 합치면 반등 전 2.78%, 반등 후 2.68%였습니다. 이 범위에 가장 큰 가중치가 배정된 경우는 없었습니다. 시간대 전체 평균은 2.73%로 최근 기록에만 더 큰 비중을 줄 때 2.64%, 균등하게 줄 때 2.45%였습니다.
 
 [전날 해당 시간대를 후보에서 빼면](results/diagnostics/remove_day.csv) 밤 11시대 포함률은 Split CP 18.75% → 18.75%, Rolling CP 26.56% → 20.83%, ResCP 3.44% → 1.67%였습니다. 두 기본 방법은 남은 표본 수로 순위를 다시 정했고 ResCP는 상태를 유지한 채 남은 후보의 가중치 합을 1로 맞췄습니다.
 
@@ -546,9 +544,9 @@ T2 첫 평가일에 최근 1시간을 입력했습니다. ResCP는 초기값 0�
 
 앞에서 확인한 Split CP와 Rolling CP의 차이는 과거 기록을 교체한 결과입니다. ResCP는 기록에 가중치를 주고, 오차를 다시 뽑고, 위아래 여유도 다르게 정합니다. 저장한 320회 실행의 상하한을 재현한 뒤 [계산 과정 일부를 바꿔](replay_components.py) 차이를 확인했습니다.
 
-![‘같은 반등 시점에서 구간 계산 방식을 바꾼 결과’ 비교 그림](figures/fig16_replay.svg)
+![‘같은 반등 시점에서 구간 계산 방식을 바꾼 결과’ 비교 그림](figures/fig15_replay.svg)
 
-**Fig. 16. 같은 반등 시점에서 구간 계산 방식을 바꾼 결과** &nbsp; <a href="figures/fig16_replay.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 16 PDF"></a> <a href="results/diagnostics/component.csv"><img align="middle" src="assets/csv.svg" alt="같은 반등 시점에서 구간 계산 방식을 바꾼 결과 CSV"></a>
+**Fig. 15. 같은 반등 시점에서 구간 계산 방식을 바꾼 결과** &nbsp; <a href="figures/fig15_replay.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 15 PDF"></a> <a href="results/diagnostics/component.csv"><img align="middle" src="assets/csv.svg" alt="같은 반등 시점에서 구간 계산 방식을 바꾼 결과 CSV"></a>
 
 **Table 18. ResCP 계산 방식에 따른 반등 후 예측 성능** &nbsp; <a href="tables/table18_variants.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 18 PDF"></a> <a href="tables/table18_variants.csv"><img align="middle" src="assets/csv.svg" alt="Table 18 CSV"></a>
 
@@ -586,7 +584,7 @@ T2 첫 평가일에 최근 1시간을 입력했습니다. ResCP는 초기값 0�
 
 [온실 미기후의 확률 예측 연구](https://doi.org/10.3390/agriculture15232461)는 온도, 상대습도, 이산화탄소 농도를 예측하고 90% 예측구간의 포함률을 평가했습니다. [Bhatnagar 등의 ICML 연구](https://proceedings.mlr.press/v202/bhatnagar23a.html)는 전체 기간과 짧은 구간에서 예측 성능이 달라질 수 있다는 문제를 다뤘습니다.
 
-그림 12에서는 세 방법 모두 습도가 30분 사이에 5%p 이상 떨어진 시점에서 포함률이 10%에도 못 미쳤습니다. 여기서 하락 시점은 **실제 습도를 확인한 뒤** 골랐습니다. 미리 정한 시간 구간의 성능을 평가하거나 전체 포함률을 검증하는 것과는 평가 대상이 다릅니다.
+그림 11에서는 세 방법 모두 습도가 30분 사이에 5%p 이상 떨어진 시점에서 포함률이 10%에도 못 미쳤습니다. 여기서 하락 시점은 **실제 습도를 확인한 뒤** 골랐습니다. 미리 정한 시간 구간의 성능을 평가하거나 전체 포함률을 검증하는 것과는 평가 대상이 다릅니다.
 
 > 실내농장에서 습도가 크게 변할 때 구간을 얼마나 믿을 수 있는지 알려면 하루 평균과 함께 그 순간에 얼마나 자주, 얼마나 크게 벗어났는지도 봐야 합니다.
 
@@ -598,7 +596,7 @@ T2 첫 평가일에 최근 1시간을 입력했습니다. ResCP는 초기값 0�
 
 ### 오차 확인 시점과 예측구간 조정 시점
 
-[Wang과 Hyndman의 다단계 예측 연구](https://arxiv.org/abs/2410.13115)는 예측한 시간이 지나야 오차를 알 수 있다는 점과 여러 시점의 오차가 서로 연관된다는 점을 함께 다룹니다. 그림 14에서 ResCP는 하락을 확인한 뒤 새로 내놓는 구간을 빠르게 넓혔습니다. 이미 두 시간 전에 내놓은 구간은 그대로였습니다.
+[Wang과 Hyndman의 다단계 예측 연구](https://arxiv.org/abs/2410.13115)는 예측한 시간이 지나야 오차를 알 수 있다는 점과 여러 시점의 오차가 서로 연관된다는 점을 함께 다룹니다. 그림 13에서 ResCP는 하락을 확인한 뒤 새로 내놓는 구간을 빠르게 넓혔습니다. 이미 두 시간 전에 내놓은 구간은 그대로였습니다.
 
 > 오차를 확인한 뒤 얼마나 빨리 구간을 넓혔는지와 하락이 일어난 순간을 미리 포함했는지는 서로 다른 질문입니다.
 
@@ -606,7 +604,7 @@ T2 첫 평가일에 최근 1시간을 입력했습니다. ResCP는 초기값 0�
 
 [Cuonzo와 Deliu의 연구](https://arxiv.org/abs/2606.18199)는 하한 아래와 상한 위로 벗어날 확률을 따로 조정합니다. [Jin 등의 연구](https://arxiv.org/abs/2608.10553)는 유사한 과거 오차를 골라 비대칭 구간을 만든 뒤 남은 오차를 보정합니다. 과거 기록의 선택과 구간을 정하는 방식을 따로 살펴볼 근거가 됩니다.
 
-그림 15에서 반등 후 하한 이탈률은 세 방법 모두 8.70%였지만 상한 이탈률은 35.87%에서 84.13%까지 달랐습니다. 그림 16에서 ResCP의 폭을 유지하고 중심만 옮겨도 포함률이 20.44%p 올랐습니다. 이 결과는 해당 시점의 구간 위치가 영향을 줬다는 뜻입니다. 위 논문들의 방법을 이 데이터에 적용해 검증한 결과는 아닙니다.
+그림 14에서 반등 후 하한 이탈률은 세 방법 모두 8.70%였지만 상한 이탈률은 35.87%에서 84.13%까지 달랐습니다. 그림 15에서 ResCP의 폭을 유지하고 중심만 옮겨도 포함률이 20.44%p 올랐습니다. 이 결과는 해당 시점의 구간 위치가 영향을 줬다는 뜻입니다. 위 논문들의 방법을 이 데이터에 적용해 검증한 결과는 아닙니다.
 
 위 비교는 온실 습도 예측과 시계열 등각예측을 다룬 논문을 중심으로 정리했습니다. arXiv 링크는 공개 원고를 기준으로 했습니다. 검토한 논문에서 이번 실내농장과 같은 조건으로 세 방법의 하락과 반등을 비교한 결과까지 확인하지는 못했습니다.
 
@@ -671,7 +669,7 @@ python check_intervals.py
 
 검증 코드는 미래의 실제값을 바꿔도 이전 예측구간이 달라지지 않는지 확인합니다. 저장된 가중치와 오차를 사용해 구간을 다시 계산하고, 각 방법의 성능 지표도 대조합니다.
 
-기존 예측 기록을 이용해 세 방법의 차이를 분석하고, 추가 기간의 예측과 그림 16개, 표 23개를 다시 만들 수 있습니다.
+기존 예측 기록을 이용해 세 방법의 차이를 분석하고, 추가 기간의 예측과 그림 15개, 표 23개를 다시 만들 수 있습니다.
 
 ```sh
 python -m pip install matplotlib==3.11.2

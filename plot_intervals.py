@@ -1,9 +1,8 @@
 """Stage 9. Run after run_intervals.py. All time labels refer to the observation."""
 from make_figures import (np, pd, plt, INK, TEAL, BLUE, ORANGE, MUTED, STEPS,
-                          LABELS, LinearSegmentedColormap, export, table)
+                          LABELS, export, table)
 from matplotlib.patches import Patch
 from matplotlib.lines import Line2D
-from matplotlib.colors import TwoSlopeNorm, Normalize
 
 METHODS = ["Split CP", "Rolling CP", "ResCP"]
 COLORS = [BLUE, TEAL, ORANGE]
@@ -52,57 +51,54 @@ def read_results():
     return df, conditions
 
 
-def horizons(c):
-    fig, axes = plt.subplots(1, 3, figsize=(12, 3.8))
-    avg = c.groupby(["method", "horizon"])[METRICS].mean()
-    for ax, key, title in zip(axes, METRICS, LABEL):
-        ax.grid(axis="y")
-        for method, color, marker in zip(METHODS, COLORS, MARKS):
-            series = avg.loc[method, key].loc[STEPS]
-            ax.plot(range(4), series, color=color, marker=marker, ms=7, lw=2.1,
-                    markeredgecolor="white", markeredgewidth=.7, label=method)
-        ax.set_xticks(range(4), LABELS, fontsize=11)
-        ax.set(title=title, xlim=(-.25, 3.25))
-    axes[0].set(ylim=(84.8,91.2), yticks=[85,86,87,88,89,90,91])
-    axes[0].axhline(90, color=MUTED, ls="--", lw=1.4, zorder=1, label="90% target")
-    axes[1].set(ylim=(0,9),yticks=range(0,9,2))
-    axes[2].set(ylim=(4,19),yticks=range(5,19,3))
-    fig.subplots_adjust(wspace=.24)
-    fig.legend(*axes[0].get_legend_handles_labels(), ncols=4, loc="lower center",
-               bbox_to_anchor=(.5,1.03), frameon=False)
-    fig.text(.51,-.065,"Forecast horizon",ha="center",color=MUTED)
-    export(fig, "fig08_horizons")
+def paired_coverage(df):
+    # Pair forecasts within each crop cycle, lookback and horizon.
+    keys = ["lookback", "horizon"]
+    hits = df[df.method.isin(METHODS[:2])].pivot(
+        index=keys + ["run", "target_time"], columns="method", values="picp_pct")
+    assert hits.isin([0, 100]).all().all()
+    split, rolling = (hits[m].eq(100) for m in METHODS[:2])
+    counts = pd.DataFrame(dict(both=split & rolling, split_only=split & ~rolling,
+                               rolling_only=~split & rolling, neither=~split & ~rolling))
+    counts = counts.groupby(level=keys).sum()
+    assert len(counts) == 16 and counts.sum(axis=1).eq(1104).all()
+    counts.index = counts.index.set_names(["lookback_min", "horizon_min"])
+    out = counts.reset_index()
+    out[["lookback_min", "horizon_min"]] *= 10
+    table(out, "paired_coverage")
 
 
 def grid(c):
     avg = c.groupby(["method", "lookback", "horizon"])[METRICS].mean()
     table(avg.reset_index(), "interval_grid")
-    fig, axes = plt.subplots(3,3,figsize=(12,9.2), sharex=True, sharey=True)
-    heat = LinearSegmentedColormap.from_list("sea", ["#eff6f8","#a8dcd6","#337e89","#173857"])
-    diverge = LinearSegmentedColormap.from_list("target", ["#a13e12","#f9c893","#fbfbf6","#7cb4cc","#195386"])
-    for i, (key, label) in enumerate(zip(METRICS, LABEL)):
-        norm = TwoSlopeNorm(vmin=85, vcenter=90, vmax=95) if i==0 else Normalize(avg[key].min(),avg[key].max())
-        cmap = diverge if i==0 else heat
-        for j, method in enumerate(METHODS):
-            ax = axes[i,j]
-            values = avg.loc[method, key].unstack().loc[STEPS,STEPS].to_numpy()
-            ax.pcolormesh(values,cmap=cmap,norm=norm,edgecolors="white",linewidth=1.5)
-            for (y,x),v in np.ndenumerate(values):
-                lum = np.dot(cmap(norm(v))[:3], [.2126,.7152,.0722])
-                ax.text(x+.5,y+.5,format(v,".1f" if i==0 else ".2f"),
-                        color=INK if lum>.56 else "white",ha="center",va="center",fontsize=12)
-            ax.set_xticks(np.arange(4)+.5,LABELS,fontsize=11)
-            ax.set_yticks(np.arange(4)+.5,LABELS,fontsize=11)
-            ax.set(ylim=(4,0))
-            ax.spines["bottom"].set_visible(False)
-            if not i:
-                ax.set_title(method, color=COLORS[j])
-            if not j:
-                ax.set_ylabel(label, weight="bold",labelpad=12,color=INK)
-    fig.subplots_adjust(wspace=.07,hspace=.15)
-    fig.text(.513,.041,"Forecast horizon",ha="center",color=MUTED)
-    fig.text(.003,.5,"Lookback",rotation=90,ha="center",va="center",color=MUTED)
-    export(fig, "fig09_grid")
+    fig, axes = plt.subplots(3, 4, figsize=(13.4, 8.4), sharex=True, sharey="row")
+    fig.subplots_adjust(top=.852, left=.077, right=.99, bottom=.115, hspace=.19, wspace=.09)
+    limits = [(85, 91.4), (.7, 9.1), (4, 19)]
+    ticks = [[86, 88, 90], [2, 4, 6, 8], [5, 9, 13, 17]]
+    styles = ["-", (0, (4, 2)), (0, (6, 2, 1.5, 2))]
+    for i, key in enumerate(METRICS):
+        for j, look in enumerate(STEPS):
+            ax = axes[i, j]
+            ax.set(xlim=(-.32, 3.32), ylim=limits[i], yticks=ticks[i])
+            ax.set_xticks(range(4), LABELS, fontsize=11)
+            ax.tick_params(pad=6)
+            ax.grid(axis="y", lw=.8)
+            if i == 0:
+                ax.set_title(LABELS[j]+" lookback", fontsize=15, pad=11)
+                ax.axhline(90, color="#667889", lw=1.6, ls=(0, (2, 2)), label="90% target", zorder=1)
+            if j == 0:
+                ax.set_ylabel(LABEL[i], fontsize=13, weight="bold", color=INK)
+            # Nested markers keep coincident values on the same horizon tick.
+            for k, method in enumerate(METHODS):
+                series = avg.loc[(method, look), key].loc[STEPS]
+                ax.plot(range(4), series, color=COLORS[k], lw=[2.5, 1.9, 1.9][k],
+                        ls=styles[k], label=method, marker=MARKS[k], ms=[11, 6.6, 5][k],
+                        mfc=["white", "white", ORANGE][k], mec=COLORS[k], mew=[1.8, 1.6, 1.2][k])
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    fig.legend(handles[1:]+handles[:1], labels[1:]+labels[:1], loc="upper center",
+               ncols=4, fontsize=14, frameon=False, handlelength=3)
+    fig.text(.535, .028, "Forecast horizon", ha="center", fontsize=14, color=INK)
+    export(fig, "fig08_grid")
 
 
 def night(df):
@@ -148,7 +144,7 @@ def night(df):
               title="2 h ahead  /  48 times at 23:00–23:59")
     right.legend(loc="upper center",bbox_to_anchor=(.5,-.27),ncols=3,frameon=False)
     fig.subplots_adjust(wspace=.36)
-    export(fig,"fig10_night")
+    export(fig,"fig09_night")
 
 
 def examples(df):
@@ -186,12 +182,12 @@ def examples(df):
                 loc="lower center",bbox_to_anchor=(.51,.937),ncols=4,frameon=False)
     fig.text(-.011,.5,"Relative humidity (%)",rotation=90,va="center",color=MUTED)
     fig.text(.51,.035,"Observation time  /  First test night, 2022",ha="center",color=MUTED)
-    export(fig,"fig11_examples")
+    export(fig,"fig10_examples")
 
 
 if __name__ == "__main__":
     rows, conditions = read_results()
-    horizons(conditions)
+    paired_coverage(rows)
     grid(conditions)
     night(rows)
     examples(rows)

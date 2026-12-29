@@ -35,15 +35,14 @@ CAPTIONS = {
     5: "Residual and absolute error distributions by lookback window and forecast horizon",
     6: "Forecast error autocorrelation by lookback window and forecast horizon",
     7: "Hourly mean absolute error by crop cycle and forecast horizon",
-    8: "Coverage, mean interval width and Winkler score by forecast horizon",
-    9: "Calibration performance by lookback window and forecast horizon",
-    10: "Coverage and direction of interval misses from 23:00 to 23:59",
-    11: "Observed humidity and two-hour prediction intervals on the first test night of each crop cycle",
-    12: "Coverage by direction of humidity change over 30 minutes",
-    13: "Coverage gains and losses when switching from Split CP to Rolling CP",
-    14: "Width of two-hour prediction intervals before and after a humidity drop",
-    15: "Coverage and distances from the SVR forecast to the interval bounds before and after rebound",
-    16: "Post-rebound performance under alternative interval calibration settings",
+    8: "Calibration performance by lookback window and forecast horizon",
+    9: "Coverage and direction of interval misses from 23:00 to 23:59",
+    10: "Observed humidity and two-hour prediction intervals on the first test night of each crop cycle",
+    11: "Coverage by direction of humidity change over 30 minutes",
+    12: "Coverage gains and losses when switching from Split CP to Rolling CP",
+    13: "Width of two-hour prediction intervals before and after a humidity drop",
+    14: "Coverage and distances from the SVR forecast to the interval bounds before and after rebound",
+    15: "Post-rebound performance under alternative interval calibration settings",
 }
 
 
