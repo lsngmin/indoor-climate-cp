@@ -72,15 +72,21 @@ Rolling CP는 ResCP와 달리 최근에 확인된 예측 오차에 동일한 가
 
 다섯 모델의 예측 성능을 평균 절대오차 MAE와 평균제곱오차의 제곱근 RMSE로 평가했습니다. RMSE는 오차를 제곱한 뒤 평균을 구하므로 일부 시점의 큰 오차가 모델 순위에 미치는 영향이 큽니다. 본 연구에서는 전체 검증 시점에서 습도 예측이 평균적으로 얼마나 빗나갔는지를 기준으로 모델을 선정하고자 MAE를 사용했습니다. 습도가 급격히 변할 때는 각 보정 기법이 예측구간을 어떻게 조정하는지 살펴봤습니다.
 
-**Table 3. 재배 주기별 학습 및 검증 표본 구성** &nbsp; <a href="tables/table03_validation.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 3 PDF"></a> <a href="tables/table03_validation.csv"><img align="middle" src="assets/csv.svg" alt="Table 3 CSV"></a>
+**Table 3(a). 재배 주기별 학습 및 검증 표본 구성** &nbsp; <a href="tables/table03_validation.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 3(a) PDF"></a> <a href="tables/table03_validation.csv"><img align="middle" src="assets/csv.svg" alt="Table 3(a) CSV"></a>
 
 ![재배 주기별 학습 및 검증 표본 구성](tables/table03_validation.ko.svg)
 
-Table 3은 Table 2의 재배 주기별 학습 표본 553개가 각 검증에서 어떻게 사용됐는지 보여줍니다. 1차 검증에서는 265개로 학습하고 3일차의 132개로 검증했습니다. 2차 검증에서는 3일차까지 포함한 409개로 학습하고 4일차의 132개로 검증했습니다.
+Table 3(a)은 Table 2의 재배 주기별 학습 표본 553개가 각 검증에서 어떻게 사용됐는지 보여줍니다. 1차 검증에서는 265개로 학습하고 3일차의 132개로 검증했습니다. 2차 검증에서는 3일차까지 포함한 409개로 학습하고 4일차의 132개로 검증했습니다.
 
 각 검증에서도 Table 2와 같은 기준을 적용했습니다. 검증일 전날 22시 10분부터 자정까지 10분 간격으로 나눈 12개 시점은 2시간 뒤의 관측값이 검증일에 속하므로 해당 검증의 학습 표본에서 제외했습니다. 이 12개는 Table 2의 학습 표본 553개에 포함되며, 최종 학습에는 모두 사용했습니다. 1차 검증에서는 4일차에 관측값을 확인하는 144개도 사용하지 않았습니다.
 
 각 검증일에는 00시 10분부터 22시까지 10분 간격으로 총 132회 예측했습니다.
+
+**Table 3(b). 후보 모델별 주요 하이퍼파라미터와 입력 데이터 표준화 여부** &nbsp; <a href="tables/table03_hyperparameters.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 3(b) PDF"></a> <a href="tables/table03_hyperparameters.csv"><img align="middle" src="assets/csv.svg" alt="Table 3(b) CSV"></a>
+
+![후보 모델별 주요 하이퍼파라미터와 입력 데이터 표준화 여부](tables/table03_hyperparameters.ko.svg)
+
+Ridge와 SVR은 각 검증에서 학습에 사용한 데이터의 평균과 표준편차로 학습 및 검증 데이터를 표준화했습니다. SVR은 학습률이나 에폭 수를 지정하지 않으며, 반복 횟수에 상한을 두지 않고 수렴 허용 오차를 0.001로 설정했습니다.
 
 ![검증 기간별 다섯 모델의 예측 오차](figures/fig03_models.svg)
 
@@ -611,7 +617,7 @@ python check_intervals.py
 
 검증 코드는 미래의 실제값을 바꿔도 이전 예측구간이 달라지지 않는지 확인합니다. 저장된 가중치와 오차를 사용해 구간을 다시 계산하고, 각 방법의 성능 지표도 대조합니다.
 
-기존 예측 기록을 이용해 세 방법의 차이를 분석하고, 추가 기간의 예측과 그림 16개, 표 21개를 다시 만들 수 있습니다.
+기존 예측 기록을 이용해 세 방법의 차이를 분석하고, 추가 기간의 예측과 그림 16개, 표 22개를 다시 만들 수 있습니다.
 
 ```sh
 python -m pip install matplotlib==3.11.2

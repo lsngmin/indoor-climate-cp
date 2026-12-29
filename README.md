@@ -72,15 +72,21 @@ With only four days of training data per crop cycle, we chose five models that w
 
 We evaluated all five models using mean absolute error (MAE) and root mean squared error (RMSE). Because RMSE squares errors before averaging, a few large errors can have a greater influence on model rankings. We selected the model with the lowest MAE to prioritize average forecast accuracy across all validation times. We subsequently examined how each calibration method adjusted prediction intervals during abrupt changes in relative humidity.
 
-**Table 3. Training and Validation Samples per Crop Cycle** &nbsp; <a href="tables/table03_validation.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 3 PDF"></a> <a href="tables/table03_validation.csv"><img align="middle" src="assets/csv.svg" alt="Table 3 CSV"></a>
+**Table 3(a). Training and Validation Samples per Crop Cycle** &nbsp; <a href="tables/table03_validation.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 3(a) PDF"></a> <a href="tables/table03_validation.csv"><img align="middle" src="assets/csv.svg" alt="Table 3(a) CSV"></a>
 
 ![Training and Validation Samples per Crop Cycle](tables/table03_validation.svg)
 
-Table 3 shows how we allocated the 553 training samples per crop cycle reported in Table 2. Fold 1 used 265 samples for training and 132 for validation on day 3. Fold 2 used 409 samples for training and 132 for validation on day 4.
+Table 3(a) shows how we allocated the 553 training samples per crop cycle reported in Table 2. Fold 1 used 265 samples for training and 132 for validation on day 3. Fold 2 used 409 samples for training and 132 for validation on day 4.
 
 We applied the same cutoff rule as in Table 2. In each fold, we excluded the 12 forecast times from 22:10 through midnight immediately before the validation day because their two-hour targets fell on the validation day. These samples remained part of the 553 used for the final fit. Fold 1 also excluded the 144 samples whose two-hour targets fell on day 4.
 
 On each validation day, we issued 132 forecasts at 10-minute intervals from 00:10 to 22:00.
+
+**Table 3(b). Candidate Model Hyperparameters and Input Standardization** &nbsp; <a href="tables/table03_hyperparameters.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 3(b) PDF"></a> <a href="tables/table03_hyperparameters.csv"><img align="middle" src="assets/csv.svg" alt="Table 3(b) CSV"></a>
+
+![Candidate Model Hyperparameters and Input Standardization](tables/table03_hyperparameters.svg)
+
+For ridge regression and SVR, we standardized both training and validation inputs using the mean and standard deviation of each feature in the training fold. The SVR solver uses a convergence tolerance of 0.001 with no iteration limit. It has no learning rate or epoch setting.
 
 ![Forecast Errors by Validation Fold](figures/fig03_models.svg)
 
@@ -611,7 +617,7 @@ python check_intervals.py
 
 검증 코드는 미래의 실제값을 바꿔도 이전 예측구간이 달라지지 않는지 확인합니다. 저장된 가중치와 오차를 사용해 구간을 다시 계산하고, 각 방법의 성능 지표도 대조합니다.
 
-기존 예측 기록을 이용해 세 방법의 차이를 분석하고, 추가 기간의 예측과 그림 16개, 표 21개를 다시 만들 수 있습니다.
+기존 예측 기록을 이용해 세 방법의 차이를 분석하고, 추가 기간의 예측과 그림 16개, 표 22개를 다시 만들 수 있습니다.
 
 ```sh
 python -m pip install matplotlib==3.11.2

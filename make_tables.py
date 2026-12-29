@@ -79,7 +79,7 @@ def draw(path, grid, widths, right, bold, caption="", ko=False):
     fig = Figure(figsize=(WIDTH/72, h/72), facecolor="white")
     if caption:
         for x, text, weight in [(14, caption.split(". ", 1)[0]+".", "bold"),
-                                (71, caption.split(". ", 1)[1], "normal")]:
+                                (86 if "(" in caption.split(". ", 1)[0] else 71, caption.split(". ", 1)[1], "normal")]:
             fig.text(x/WIDTH, 1-16/h, text, va="center", family="STIXGeneral",
                      weight=weight, size=13, color=INK)
     for y, stroke in rules:
@@ -95,11 +95,12 @@ def draw(path, grid, widths, right, bold, caption="", ko=False):
         path.write_bytes("".join(x.rstrip()+"\n" for x in svg.splitlines()).encode())
 
 
-def table(n, slug, title, labels, rows, widths, right=(), bold=(), csv=False):
+def table(n, slug, title, labels, rows, widths, right=(), bold=(), csv=False, part=""):
     name = f"table{n:02d}_{slug}"
+    number = f"{n}({part})" if part else str(n)
     assert sum(widths) == WIDTH-28, name
     grid = [labels.split("|"), *rows]
-    draw(OUT/(name+".pdf"), grid, widths, right, bold, f"Table {n}. {title}")
+    draw(OUT/(name+".pdf"), grid, widths, right, bold, f"Table {number}. {title}")
     for lang in ("", ".ko"):
         draw(OUT/(name+lang+".svg"), grid, widths, right, bold, ko=bool(lang))
     if csv:
@@ -161,7 +162,15 @@ def setup():
               ["After validation~검증일 이후에 관측", a[3], b[3], 0],
               ["Total per cycle (Table 2)~주기별 합계 Table 2", n, n, n],
               ["Total across four cycles~네 주기 합계", n*4, n*4, n*4],
-          ], [156, 111, 111, 114], [1,2,3], {(i,j) for i in [4,5] for j in range(4)}, csv=True)
+          ], [156, 111, 111, 114], [1,2,3], {(i,j) for i in [4,5] for j in range(4)}, csv=True, part="a")
+    table(3, "hyperparameters", "Candidate model hyperparameters and input standardization",
+          "Model~모델|Standardized inputs~입력 표준화|Hyperparameters~주요 하이퍼파라미터", [
+              ["Ridge", "Yes~적용", "alpha=1.0"],
+              ["KNN", "No~미적용", "n_neighbors=10, weights=distance"],
+              ["SVR", "Yes~적용", "kernel=rbf, C=10, epsilon=0.1, gamma=scale,\ntol=0.001, max_iter=-1"],
+              ["ExtraTrees", "No~미적용", "n_estimators=80, min_samples_leaf=3,\nrandom_state=23"],
+              ["LightGBM", "No~미적용", "n_estimators=80, learning_rate=0.05, num_leaves=7,\nmin_child_samples=15, random_state=23"],
+          ], [82, 123, 287], csv=True, part="b")
     table(4, "settings", "Experimental settings for relative humidity forecasting",
           "Parameter~항목|Setting~설정", [
               ["Forecasting model~예측 모델", "SVR"],
