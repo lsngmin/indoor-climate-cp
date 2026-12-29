@@ -1,0 +1,14 @@
+Parameter,Split CP,Rolling CP,ResCP
+Target coverage,90%,90%,90%
+Calibration sample size,276,276,276
+Calibration data,Absolute errors,Absolute errors,Signed residuals
+Test-time updates,Fixed,Latest 276,Latest 276
+Weighting,Uniform,Uniform,Similarity and recency
+Runs per condition,1,1,5
+Reservoir size,—,—,512
+Connectivity,—,—,20%
+Activation function,—,—,tanh
+Spectral radius,—,—,0.9
+Leak rate,—,—,0.8
+Input scaling,—,—,0.25
+Temperature,—,—,0.3

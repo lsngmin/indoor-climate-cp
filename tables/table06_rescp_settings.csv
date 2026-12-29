@@ -1,7 +1,0 @@
-Parameter,Setting,Rationale
-Reservoir,"512 units, 20% connectivity",Original study
-Activation and noise,"tanh, no noise",Original study
-State update,"Spectral radius 0.9, leak 0.8",Fixed for all runs
-Input and similarity,"Input scaling 0.25, temperature 0.3",Fixed for all runs
-Error history,276 latest errors,Matches Rolling CP
-Initialization,"Five seeds, 0–4",Assess sensitivity to initialization

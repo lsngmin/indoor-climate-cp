@@ -187,15 +187,22 @@ def setup():
               ["MPIW~평균 구간 폭 MPIW", "Narrower intervals at similar coverage are better.~포함률이 비슷할 때 구간 폭이 좁을수록 좋음"],
               ["Winkler score~Winkler 점수", "Lower mean score is better (width + 20 × distance outside).~구간 폭과 이탈 거리를 반영한 평균 점수가 낮을수록 좋음"],
           ], [126, 366])
-    table(6, "rescp_settings", "ResCP parameters and selection criteria",
-          "Parameter~항목|Setting~설정값|Rationale~선정 근거", [
-              ["Reservoir~리저버", "512 units, 20% connectivity~512개, 연결 비율 20%", "Original study~원논문 설정"],
-              ["Activation and noise~활성화 함수와 잡음", "tanh, no noise~tanh, 잡음 없음", "Original study~원논문 설정"],
-              ["State update~상태 갱신", "Spectral radius 0.9, leak 0.8~스펙트럼 반경 0.9, 누수율 0.8", "Fixed for all runs~모든 실험에서 고정"],
-              ["Input and similarity~입력과 유사도", "Input scaling 0.25, temperature 0.3~입력 배율 0.25, 온도 0.3", "Fixed for all runs~모든 실험에서 고정"],
-              ["Error history~과거 오차", "276 latest errors~최근 276개", "Matches Rolling CP~Rolling CP와 같은 개수"],
-              ["Initialization~무작위 초기화", "Five seeds, 0–4~시드 0부터 4까지 총 5회", "Assess sensitivity to initialization~초기화에 따른 결과 차이 확인"],
-          ], [123, 197, 172], csv=True)
+    table(6, "calibration_settings", "Parameter settings by calibration method",
+          "Parameter~항목|Split CP|Rolling CP|ResCP", [
+              ["Target coverage~목표 포함률", "90%", "90%", "90%"],
+              ["Calibration sample size~보정 표본 수", 276, 276, 276],
+              ["Calibration data~보정 자료", "Absolute errors~절대오차", "Absolute errors~절대오차", "Signed residuals~부호를 유지한 잔차"],
+              ["Test-time updates~평가 중 보정 자료", "Fixed~고정", "Latest 276~최근 276개로 갱신", "Latest 276~최근 276개로 갱신"],
+              ["Weighting~가중치", "Uniform~동일", "Uniform~동일", "Similarity and recency~유사도와 최신성"],
+              ["Runs per condition~조건별 실행 횟수", 1, 1, 5],
+              ["Reservoir size~리저버 크기", "—", "—", 512],
+              ["Connectivity~연결 비율", "—", "—", "20%"],
+              ["Activation function~활성화 함수", "—", "—", "tanh"],
+              ["Spectral radius~스펙트럴 반경", "—", "—", "0.9"],
+              ["Leak rate~누수율", "—", "—", "0.8"],
+              ["Input scaling~입력 배율", "—", "—", "0.25"],
+              ["Temperature~온도 매개변수", "—", "—", "0.3"],
+          ], [136, 101, 114, 141], csv=True)
 
 
 def read(name):

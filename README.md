@@ -120,8 +120,6 @@ Varying the lookback window allowed us to examine how the length of the input hi
 
 The four lookback windows and four forecast horizons yielded 16 combinations per crop cycle and 64 across all four cycles. Applying three calibration methods to each combination yielded 192 experimental conditions.
 
-We ran Split CP and Rolling CP once per combination. To account for variation in random initialization, we ran ResCP five times per combination using seeds 0 through 4. We averaged coverage, mean interval width, and the Winkler score separately across the five runs. In total, we performed 448 runs.
-
 **Table 5. Prediction Interval Evaluation Metrics** &nbsp; <a href="tables/table05_metrics.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 5 PDF"></a>
 
 ![Prediction Interval Evaluation Metrics](tables/table05_metrics.svg)
@@ -157,6 +155,12 @@ We also compared the three methods by crop cycle and forecast horizon. Because e
 
 We generated SVR forecasts for each combination of crop cycle, lookback window, and forecast horizon. We defined the residual as the observation at the target time minus the corresponding forecast. All three methods targeted 90% coverage and used only residuals whose observations were available when the forecast was issued.
 
+**Table 6. Parameter Settings by Calibration Method** &nbsp; <a href="tables/table06_calibration_settings.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 6 PDF"></a> <a href="tables/table06_calibration_settings.csv"><img align="middle" src="assets/csv.svg" alt="Table 6 CSV"></a>
+
+![Parameter Settings by Calibration Method](tables/table06_calibration_settings.svg)
+
+We ran Split CP and Rolling CP once per combination. To account for variation in random initialization, we ran ResCP five times per combination using seeds 0 through 4. We averaged coverage, mean interval width, and the Winkler score separately across the five runs. In total, we performed 448 runs.
+
 #### Split CP
 
 We sorted the $n$ absolute calibration errors in ascending order and used the $k$th smallest error as the calibration quantile $q$. For 90% target coverage, we set $\alpha=0.1$.
@@ -182,6 +186,11 @@ C_t=[\hat{y}_t-q_t,\;\hat{y}_t+q_t]
 
 #### ResCP
 
+  <a href="https://arxiv.org/html/2510.05060v3"><img alt="Original ResCP paper" src="assets/paper.svg"></a>
+  <a href="https://github.com/RobertoNeglia/reservoir-conformal-prediction/tree/1d8e560b77890ee1fc7acad591d33b7b3e4b694f/reservoir_conformal_prediction"><img alt="Official implementation" src="assets/source.svg"></a>
+
+We compared Section 3.1 and Appendix C of the original paper with `run_RExCP_sampling.py`, `src/reservoir_conformal_residual_sampler.py`, and `configs/sampler/beijing_rnn.yaml` in the official implementation. We followed the paper’s settings for reservoir size, connectivity, and activation function and added no noise. We kept the settings in Table 6 fixed across conditions.
+
 We standardized each newly observed residual using the mean and standard deviation of the calibration residuals and fed it into an echo state network. For the $j$th standardized residual $z_j$, we updated the reservoir state $\mathbf{h}_j$ as follows.
 
 ```math
@@ -191,6 +200,8 @@ We standardized each newly observed residual using the mean and standard deviati
 
 Here, $W$ is the recurrent weight matrix, $\mathbf{w}_{\mathrm{in}}$ is the input weight vector, and $\mathbf{b}$ is the bias vector. We initialized the state to zero and left it unchanged whenever no new residual was available.
 
+We maintained a separate residual history for each crop cycle, lookback window, and forecast horizon. For example, for a forecast issued at noon for 14:00, we paired the residual observed at 14:00 with the reservoir state at noon. The residual became available for calibration at 14:00.
+
 We ordered the 276 most recent forecasts with known outcomes from oldest to newest. We computed the cosine similarity $s_{t,i}$ between the current reservoir state and the state recorded when past forecast $i$ was issued. We set the similarity to zero if either vector was zero.
 
 ```math
@@ -199,7 +210,7 @@ w_{t,i}=\frac{(i-1)\exp(s_{t,i}/0.3)}
 \qquad i=1,\ldots,276
 ```
 
-The weights favored more recent forecasts and those with residual patterns similar to the current pattern. Using these weights, we sampled 276 residuals with replacement, preserving their signs and original units.
+Following the Beijing example in the official implementation, we weighted past forecasts by both state similarity and recency. Differences from Rolling CP therefore cannot be attributed to similarity weighting alone. We sampled 276 residuals with replacement using these weights, preserving their signs and original units.
 
 Let $Q_t(p)$ denote the quantile at probability $p$ of the resampled residuals. We considered a set $B$ of 100 equally spaced lower quantile levels $\beta$ from 0.001 to 0.099. For each candidate, we set the upper quantile level to $\beta+0.9$ and selected the value $\beta_t$ that yielded the narrowest interval.
 
@@ -213,21 +224,6 @@ C_t=[\hat{y}_t+Q_t(\beta_t),\;\hat{y}_t+Q_t(\beta_t+0.9)]
 ```
 
 The resulting interval can extend different distances above and below the SVR forecast. We used the test observations to assess whether empirical coverage reached the 90% target.
-
-### ResCP 매개변수 설정
-
-  <a href="https://arxiv.org/html/2510.05060v3"><img alt="ResCP 원논문" src="assets/paper.svg"></a>
-  <a href="https://github.com/RobertoNeglia/reservoir-conformal-prediction/tree/1d8e560b77890ee1fc7acad591d33b7b3e4b694f/reservoir_conformal_prediction"><img alt="검토한 공식 코드" src="assets/source.svg"></a>
-
-원논문 3.1절과 부록 C를 공식 코드의 `run_RExCP_sampling.py`, `src/reservoir_conformal_residual_sampler.py`, `configs/sampler/beijing_rnn.yaml`과 대조했습니다. 논문에서는 데이터에 맞춰 여러 설정을 시험했습니다. 여기서는 모든 조건을 같은 기준으로 비교하기 위해 아래 값을 고정합니다.
-
-**Table 6. ResCP 설정값과 선정 근거** &nbsp; <a href="tables/table06_rescp_settings.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 6 PDF"></a> <a href="tables/table06_rescp_settings.csv"><img align="middle" src="assets/csv.svg" alt="Table 6 CSV"></a>
-
-![ResCP 설정값과 선정 근거](tables/table06_rescp_settings.svg)
-
-논문에서는 과거 상태와 현재 상태의 유사도로 가중치를 계산합니다. 공식 코드의 베이징 데이터 예시에서는 최근 기록에 더 큰 가중치를 줍니다. 이번 실험도 이 예시를 따라 코사인 유사도에 Softmax를 적용한 뒤, 최근 기록일수록 가중치를 선형으로 높이고 합이 1이 되도록 조정합니다. 따라서 Rolling CP와의 차이에는 유사도와 기록의 최신성이 모두 영향을 줄 수 있습니다.
-
-**오차를 반영할 때는 실제 측정 시각을 기준으로 합니다.** 예를 들어 낮 12시에 2시간 뒤의 습도를 예측했다면, 오후 2시에 확인한 오차를 낮 12시의 상태와 연결합니다. 그 오차는 오후 2시부터 사용할 수 있습니다. 과거 기록은 재배 주기와 예측 조건별로 따로 관리합니다.
 
 ## SVR 예측 결과
 
