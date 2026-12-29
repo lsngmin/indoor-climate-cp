@@ -32,7 +32,7 @@ CAPTIONS = {
     2: "Relative humidity across four crop cycles",
     3: "Forecast errors by validation fold",
     4: "Test errors by lookback window and forecast horizon",
-    5: "Distributions of signed and absolute forecast errors by horizon",
+    5: "Residual and absolute error distributions by lookback window and forecast horizon",
     6: "Autocorrelation of signed and absolute forecast errors by lag",
     7: "Mean absolute error by hour of observation",
     8: "Coverage, mean interval width and Winkler score by forecast horizon",
@@ -193,34 +193,79 @@ def heatmaps(rows):
 
 
 def distribution(test):
-    groups = [test.loc[test.horizon==h, "residual"].to_numpy() for h in STEPS]
-    stats = []
-    for h, a in zip(STEPS, groups):
+    from scipy.stats import gaussian_kde
+
+    # Keep the pooled summary for readers comparing results by horizon alone.
+    pooled = []
+    for h in STEPS:
+        a = test.loc[test.horizon == h, "residual"].to_numpy()
         for name, vals in [("residual", a), ("absolute", np.abs(a))]:
-            stats.append(dict(horizon_minutes=h*10, series=name, n=len(vals),
-                              **{f"p{q:02d}":np.percentile(vals,q) for q in [5,25,50,75,95]}))
-    table(pd.DataFrame(stats), "error_quantiles")
-    fig, (left, right) = plt.subplots(1, 2, figsize=(11, 4.4), sharey=True)
-    violin = left.violinplot(groups, orientation="horizontal", widths=.86,
-                             showextrema=False, points=400)
-    for body in violin["bodies"]:
-        body.set(facecolor="#86cfc2", edgecolor=TEAL, alpha=.92, linewidth=1)
-    left.axvline(0, lw=1, color=INK, ls="--")
-    for i, a in enumerate(groups, 1):
-        lo, median, hi = np.percentile(a, [5,50,95])
-        left.hlines(i, lo, hi, color=INK, lw=2)
-        left.scatter(median, i, color="white", edgecolors=INK, s=43, zorder=4)
-    left.set(title="Signed residual", xlabel="Observed minus predicted (pp)", xlim=(-22,19),
-             xticks=range(-20,20,5), ylabel="Forecast horizon")
-    right.boxplot([abs(a) for a in groups], orientation="horizontal", whis=[5,95],
-                  showfliers=False, patch_artist=True, widths=.46,
-                  medianprops=dict(color=INK,lw=2), boxprops=dict(facecolor="#b6d6ef",edgecolor=BLUE),
-                  whiskerprops=dict(color=BLUE,lw=1.7),capprops=dict(color=BLUE,lw=1.7))
-    right.set(title="Absolute error", xlabel="Distance from observed humidity (pp)", xlim=(-.15,8))
-    left.set_yticks(range(1,5), LABELS)
-    left.invert_yaxis()
-    for ax in (left, right):
-        ax.grid(axis="x")
+            pooled.append(dict(horizon_minutes=h*10, series=name, n=len(vals),
+                               **{f"p{q:02d}": np.percentile(vals, q) for q in [5,25,50,75,95]}))
+    table(pd.DataFrame(pooled), "error_quantiles")
+
+    fig, axes = plt.subplots(2, 4, figsize=(13.3, 8.05))
+    fig.subplots_adjust(left=.10, right=.98, top=.87, bottom=.065, wspace=.135, hspace=.60)
+    legends = [
+        "Dot: median     •     Line: 5th–95th percentiles     •     Value: 5th percentile",
+        "Box: middle 50%     •     Whiskers: 5th–95th percentiles     •     Value: 95th percentile",
+    ]
+    for r, title in enumerate(["(a)  Signed residuals (pp)", "(b)  Absolute errors (pp)"]):
+        y = [.966, .471][r]
+        fig.text(.027, y, title, fontsize=15, weight="bold", va="center")
+        fig.text(.98, y, legends[r], ha="right", color=MUTED, fontsize=10.4, va="center")
+        fig.add_artist(mpl.lines.Line2D([.027,.98], [y-.028]*2, transform=fig.transFigure,
+                                       lw=.85, color="#bbcad4"))
+        fig.text(.024, [.715,.22][r], "Lookback", rotation=90, va="center", weight="bold", fontsize=11.5)
+        for j, ax in enumerate(axes[r]):
+            ax.set(ylim=(3.54,-.54))
+            ax.set_yticks(range(4), LABELS if j == 0 else [""]*4, color=INK)
+            ax.tick_params(pad=6, labelsize=10.5)
+            ax.set_xlim((-8.8,4.35) if r == 0 else (-.25,8.25))
+            ax.set_xticks([-8,-4,0,4] if r == 0 else [0,2,4,6,8])
+            ax.set_title(LABELS[j]+" ahead", fontsize=12.5, pad=11)
+            ax.grid(axis="x", lw=.75)
+            if r == 0:
+                ax.axvline(0, ls=(0,(3,3)), lw=1, color="#8398a3")
+
+    stats = []
+    for j, h in enumerate(STEPS):
+        signed, absolute = axes[:, j]
+        for i, lookback in enumerate(STEPS):
+            group = test[(test.horizon == h) & (test.lookback == lookback)]
+            assert len(group) == 1104 and group.groupby("run").size().eq(276).all()
+            a = group.residual.to_numpy()
+            errors = np.abs(a)
+            # Estimate density on all observations, showing only the central 90%.
+            lo, mid, hi = np.percentile(a, [5,50,95])
+            x = np.linspace(lo, hi, 400)
+            density = gaussian_kde(a)(x)
+            width = .33*density/density.max()
+            signed.fill_between(x, i-width, i+width, facecolor="#88d4c4", edgecolor=TEAL, lw=.9)
+            signed.hlines(i, lo, hi, colors=INK, lw=1.6)
+            signed.vlines([lo,hi], i-.073, i+.073, color=INK, lw=1.15)
+            signed.scatter(mid, i, c="white", s=32, edgecolor=INK, zorder=5)
+            signed.text(lo-.08, i-.16, f"{lo:.2f}", fontsize=10, ha="center", va="bottom",
+                        color=TEAL, weight="bold")
+
+            p05, q1, median, q3, p90, p95 = np.percentile(errors, [5,25,50,75,90,95])
+            absolute.hlines(i, p05, p95, color=BLUE, lw=1.35)
+            absolute.vlines([p05,p95], i-.1, i+.1, color=BLUE, lw=1.2)
+            absolute.add_patch(plt.Rectangle((q1,i-.21), q3-q1, .42, fc="#b9d9f4",
+                                             ec=BLUE, lw=1.35, zorder=3))
+            absolute.vlines(median, i-.21, i+.21, color=INK, lw=1.6, zorder=4)
+            absolute.text(p95, i-.15, f"{p95:.2f}", fontsize=10, ha="center", va="bottom",
+                          color=BLUE, weight="bold")
+
+            large = a[errors >= p90]
+            stats.append(dict(lookback_minutes=10*lookback, horizon_minutes=10*h, n=len(a),
+                              residual_p05=lo, residual_p50=mid, residual_p95=hi,
+                              absolute_p05=p05, absolute_p25=q1, absolute_p50=median,
+                              absolute_p75=q3, absolute_p90=p90, absolute_p95=p95,
+                              overprediction_pct=100*(a < 0).mean(), large_n=len(large),
+                              large_overprediction_n=(large < 0).sum(),
+                              large_overprediction_pct=100*(large < 0).mean()))
+    table(pd.DataFrame(stats), "error_quantiles_by_condition")
     export(fig, "fig05_distribution")
 
 
