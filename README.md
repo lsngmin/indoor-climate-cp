@@ -24,7 +24,7 @@ To contribute to improving the reliability of environmental forecasting in smart
 
 ![From humidity readings to prediction intervals and evaluation](figures/fig01_workflow.svg)
 
-**Fig. 1. 상대습도 예측과 등각예측 기법의 비교 과정** &nbsp; <a href="figures/fig01_workflow.pdf"><img src="assets/pdf.svg" alt="그림 1 PDF"></a>
+**Fig. 1. 상대습도 예측과 등각예측 기법의 비교 과정** &nbsp; <a href="figures/fig01_workflow.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 1 PDF"></a>
 
 세 보정 기법 아래의 막대 높이는 각 기법이 과거 오차에 부여하는 상대적인 가중치를 예시로 보여줍니다.
 
@@ -44,7 +44,7 @@ Pompeo 연구팀이 2023년에 공개한 실내 상추 재배 데이터를 사�
 
 ![재배 주기별 8일간의 상대습도 변화](figures/fig02_humidity.svg)
 
-**Fig. 2. 재배 주기별 8일간의 상대습도 변화** &nbsp; <a href="figures/fig02_humidity.pdf"><img src="assets/pdf.svg" alt="그림 2 PDF"></a>
+**Fig. 2. 재배 주기별 8일간의 상대습도 변화** &nbsp; <a href="figures/fig02_humidity.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 2 PDF"></a>
 
 선은 10분 평균 습도입니다. 흰색은 학습 기간, 연녹색은 보정 기간, 연파란색은 평가 기간입니다. 네 주기 모두 하루 중 습도가 짧은 시간에 크게 떨어지는 구간이 반복됩니다.
 
@@ -141,7 +141,7 @@ Split CP와 Rolling CP는 절대오차 276개를 작은 순서대로 정렬한 �
 
 ![학습 기간 안에서 검증한 다섯 모델의 예측 오차](figures/fig03_models.svg)
 
-**Fig. 3. 학습 기간 안에서 검증한 다섯 모델의 예측 오차** &nbsp; <a href="figures/fig03_models.pdf"><img src="assets/pdf.svg" alt="그림 3 PDF"></a> <a href="results/model_selection.csv"><img src="assets/csv.svg" alt="그림 3 수치 CSV"></a>
+**Fig. 3. 학습 기간 안에서 검증한 다섯 모델의 예측 오차** &nbsp; <a href="figures/fig03_models.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 3 PDF"></a> <a href="results/model_selection.csv"><img align="middle" src="assets/csv.svg" alt="그림 3 수치 CSV"></a>
 
 초록색 막대는 각 지표에서 오차가 가장 작은 모델입니다. 그림에서 pp는 퍼센트포인트를 뜻합니다. 각 모델은 한 가지 설정으로 검증했습니다.
 
@@ -161,7 +161,7 @@ Split CP와 Rolling CP는 절대오차 276개를 작은 순서대로 정렬한 �
 
 ![과거 기록의 길이와 예측 시간에 따른 평가 오차](figures/fig04_errors.svg)
 
-**Fig. 4. 과거 기록의 길이와 예측 시간에 따른 평가 오차** &nbsp; <a href="figures/fig04_errors.pdf"><img src="assets/pdf.svg" alt="그림 4 PDF"></a> <a href="results/input_horizon.csv"><img src="assets/csv.svg" alt="그림 4 수치 CSV"></a>
+**Fig. 4. 과거 기록의 길이와 예측 시간에 따른 평가 오차** &nbsp; <a href="figures/fig04_errors.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 4 PDF"></a> <a href="results/input_horizon.csv"><img align="middle" src="assets/csv.svg" alt="그림 4 수치 CSV"></a>
 
 행은 과거 기록의 길이, 열은 예측 시점을 나타냅니다. 각 칸은 네 재배 주기에서 얻은 1,104건을 합친 결과입니다. 두 그림은 각각 색상 범위가 다르며, 주황색 테두리는 각 열에서 오차가 가장 작은 값입니다.
 
@@ -177,7 +177,7 @@ Split CP와 Rolling CP는 절대오차 276개를 작은 순서대로 정렬한 �
 
 ![예측 시간별 잔차와 절대오차의 분포](figures/fig05_distribution.svg)
 
-**Fig. 5. 예측 시간별 잔차와 절대오차의 분포** &nbsp; <a href="figures/fig05_distribution.pdf"><img src="assets/pdf.svg" alt="그림 5 PDF"></a> <a href="results/error_quantiles.csv"><img src="assets/csv.svg" alt="그림 5 수치 CSV"></a>
+**Fig. 5. 예측 시간별 잔차와 절대오차의 분포** &nbsp; <a href="figures/fig05_distribution.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 5 PDF"></a> <a href="results/error_quantiles.csv"><img align="middle" src="assets/csv.svg" alt="그림 5 수치 CSV"></a>
 
 왼쪽은 실제 습도에서 예측값을 뺀 잔차입니다. 0보다 왼쪽이면 습도를 실제보다 높게 예측한 경우입니다. 흰 점은 중앙값이며 분포가 두꺼운 곳일수록 관측값이 많습니다. 오른쪽은 오차의 크기만 보여줍니다. 상자는 가운데 50%에 해당하고, 두 그림 모두 가로선의 양 끝은 하위 5%와 상위 5%의 경계입니다.
 
@@ -191,7 +191,7 @@ Split CP와 Rolling CP는 절대오차 276개를 작은 순서대로 정렬한 �
 
 ![시간 간격에 따른 잔차와 절대오차의 자기상관](figures/fig06_acf.svg)
 
-**Fig. 6. 시간 간격에 따른 잔차와 절대오차의 자기상관** &nbsp; <a href="figures/fig06_acf.pdf"><img src="assets/pdf.svg" alt="그림 6 PDF"></a> <a href="results/acf_mean.csv"><img src="assets/csv.svg" alt="그림 6 수치 CSV"></a>
+**Fig. 6. 시간 간격에 따른 잔차와 절대오차의 자기상관** &nbsp; <a href="figures/fig06_acf.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 6 PDF"></a> <a href="results/acf_mean.csv"><img align="middle" src="assets/csv.svg" alt="그림 6 수치 CSV"></a>
 
 가로축은 두 예측 사이의 시간 간격입니다. 파란색은 잔차, 주황색은 절대오차의 자기상관입니다. 값이 1에 가까울수록 두 시점의 오차가 비슷한 경향이 강합니다. 각 조건에서 평가 기간의 276개 오차로 따로 계산한 뒤, 예측 시간별로 16개 결과를 평균했습니다.
 
@@ -209,7 +209,7 @@ Split CP와 Rolling CP는 절대오차 276개를 작은 순서대로 정렬한 �
 
 ![실제 습도를 측정한 시간대별 평균 절대오차](figures/fig07_hourly.svg)
 
-**Fig. 7. 실제 습도를 측정한 시간대별 평균 절대오차** &nbsp; <a href="figures/fig07_hourly.pdf"><img src="assets/pdf.svg" alt="그림 7 PDF"></a> <a href="results/hourly_errors.csv"><img src="assets/csv.svg" alt="그림 7 수치 CSV"></a>
+**Fig. 7. 실제 습도를 측정한 시간대별 평균 절대오차** &nbsp; <a href="figures/fig07_hourly.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 7 PDF"></a> <a href="results/hourly_errors.csv"><img align="middle" src="assets/csv.svg" alt="그림 7 수치 CSV"></a>
 
 네 가지 예측 시간 모두 **밤 11시대에 측정한 습도**를 예측할 때 평균 오차가 가장 컸습니다. 가로축은 기록 장치에 저장된 측정 시각입니다. 2시간 뒤를 예측한 경우라면 밤 9시대에 내놓은 예측이 여기에 해당합니다.
 
@@ -229,7 +229,7 @@ Split CP와 Rolling CP는 절대오차 276개를 작은 순서대로 정렬한 �
 
 ![예측 시간에 따른 포함률, 평균 구간 폭과 Winkler 점수](figures/fig08_horizons.svg)
 
-**Fig. 8. 예측 시간에 따른 포함률, 평균 구간 폭과 Winkler 점수** &nbsp; <a href="figures/fig08_horizons.pdf"><img src="assets/pdf.svg" alt="그림 8 PDF"></a> <a href="results/interval_horizons.csv"><img src="assets/csv.svg" alt="그림 8 수치 CSV"></a>
+**Fig. 8. 예측 시간에 따른 포함률, 평균 구간 폭과 Winkler 점수** &nbsp; <a href="figures/fig08_horizons.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 8 PDF"></a> <a href="results/interval_horizons.csv"><img align="middle" src="assets/csv.svg" alt="그림 8 수치 CSV"></a>
 
 전체 포함률은 Rolling CP가 90.13%로 목표에 가장 가까웠고, Split CP는 89.78%, ResCP는 86.47%였습니다. 평균 구간 폭은 각각 5.403%p, 5.408%p, 3.891%p였습니다.
 
@@ -241,7 +241,7 @@ Split CP와 Rolling CP는 절대오차 276개를 작은 순서대로 정렬한 �
 
 ![과거 기록의 길이와 예측 시간에 따른 세 방법의 성능](figures/fig09_grid.svg)
 
-**Fig. 9. 과거 기록의 길이와 예측 시간에 따른 세 방법의 성능** &nbsp; <a href="figures/fig09_grid.pdf"><img src="assets/pdf.svg" alt="그림 9 PDF"></a> <a href="results/interval_grid.csv"><img src="assets/csv.svg" alt="그림 9 수치 CSV"></a>
+**Fig. 9. 과거 기록의 길이와 예측 시간에 따른 세 방법의 성능** &nbsp; <a href="figures/fig09_grid.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 9 PDF"></a> <a href="results/interval_grid.csv"><img align="middle" src="assets/csv.svg" alt="그림 9 수치 CSV"></a>
 
 각 칸은 네 재배 주기의 평균입니다. 세로축은 과거 기록의 길이, 가로축은 예측 시간입니다. 맨 위 줄은 포함률이 90%에 가까울수록 흰색이고, 낮으면 주황색, 높으면 파란색입니다. 나머지 두 줄에서는 같은 지표 안에서 값이 클수록 색이 진합니다.
 
@@ -255,7 +255,7 @@ Split CP와 Rolling CP는 절대오차 276개를 작은 순서대로 정렬한 �
 
 ![밤 11시대의 포함률과 실제 습도가 예측구간을 벗어난 방향](figures/fig10_night.svg)
 
-**Fig. 10. 밤 11시대의 포함률과 실제 습도가 예측구간을 벗어난 방향** &nbsp; <a href="figures/fig10_night.pdf"><img src="assets/pdf.svg" alt="그림 10 PDF"></a> <a href="results/interval_by_time.csv"><img src="assets/csv.svg" alt="그림 10 수치 CSV"></a>
+**Fig. 10. 밤 11시대의 포함률과 실제 습도가 예측구간을 벗어난 방향** &nbsp; <a href="figures/fig10_night.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 10 PDF"></a> <a href="results/interval_by_time.csv"><img align="middle" src="assets/csv.svg" alt="그림 10 수치 CSV"></a>
 
 왼쪽은 네 가지 예측 시간에서 **같은 측정 시점 24개**만 골라 비교했습니다. 오른쪽은 2시간 뒤 예측에서 사용할 수 있는 **48개 시점 전체**를 보여줍니다. 그래서 2시간 뒤 ResCP의 포함률은 왼쪽에서 1.46%, 오른쪽에서 3.44%입니다. 입력 길이와 초기화를 바꿔도 실제 측정 시점 수는 같습니다.
 
@@ -269,7 +269,7 @@ Split CP와 Rolling CP는 절대오차 276개를 작은 순서대로 정렬한 �
 
 ![네 재배 주기의 첫 평가일 밤에 관측한 습도와 2시간 전 예측구간](figures/fig11_examples.svg)
 
-**Fig. 11. 네 재배 주기의 첫 평가일 밤에 관측한 습도와 2시간 전 예측구간** &nbsp; <a href="figures/fig11_examples.pdf"><img src="assets/pdf.svg" alt="그림 11 PDF"></a>
+**Fig. 11. 네 재배 주기의 첫 평가일 밤에 관측한 습도와 2시간 전 예측구간** &nbsp; <a href="figures/fig11_examples.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 11 PDF"></a>
 
 네 주기 모두 최근 1시간의 습도를 입력한 경우입니다. 가로축은 실제 측정 시각이고 각 행은 첫 평가일 밤 9시부터 다음 날 새벽 1시까지입니다. 짙은 선은 실제 습도, 색을 채운 띠는 예측구간입니다. 붉은 점은 구간을 벗어난 측정값이고, 옅은 노란색 배경은 밤 11시대입니다. ResCP는 다섯 번의 실행 중 첫 번째인 시드 0의 결과를 그렸습니다.
 
@@ -286,7 +286,7 @@ T2의 4월 20일 밤 11시에는 실제 습도가 44.64%로 세 방법의 하한
 | Rolling CP | 90.13% | 5.403%p | 11.912 |
 | ResCP | 86.47% | 3.891%p | 11.849 |
 
-<a href="results/interval_conditions.csv"><img src="assets/csv.svg" alt="192개 조건별 결과 CSV"></a> 192개 조건별 결과
+<a href="results/interval_conditions.csv"><img align="middle" src="assets/csv.svg" alt="192개 조건별 결과 CSV"></a> 192개 조건별 결과
 
 ### 밤 11시대의 습도를 2시간 전에 예측한 결과
 
@@ -296,7 +296,7 @@ T2의 4월 20일 밤 11시에는 실제 습도가 44.64%로 세 방법의 하한
 | Rolling CP | 26.56% | 93.28% | 7.787%p | 8.069%p |
 | ResCP | 3.44% | 89.73% | 4.251%p | 6.508%p |
 
-<a href="results/interval_by_time.csv"><img src="assets/csv.svg" alt="시간대별 비교 CSV"></a> 시간대별 결과
+<a href="results/interval_by_time.csv"><img align="middle" src="assets/csv.svg" alt="시간대별 비교 CSV"></a> 시간대별 결과
 
 실제 측정 시각 기준으로 밤 11시대는 48개 시점, 나머지 시간은 1,056개 시점입니다. 입력 길이 네 가지와 ResCP의 초기화 다섯 번을 반복해도 실제 측정 시점 수는 같습니다. 이 시간대는 같은 평가 자료에서 SVR의 오차를 살펴본 뒤 선택했습니다.
 
@@ -321,7 +321,7 @@ ResCP의 밤 11시대 포함률은 T1에서 0%, T2에서 1.25%, T3에서 9.17%, 
 
 ![‘최근 30분간 습도 변화에 따른 포함률’ 비교 그림](figures/fig12_changes.svg)
 
-**Fig. 12. 최근 30분간 습도 변화에 따른 포함률** &nbsp; <a href="figures/fig12_changes.pdf"><img src="assets/pdf.svg" alt="그림 12 PDF"></a> <a href="results/diagnostics/direction.csv"><img src="assets/csv.svg" alt="최근 30분간 습도 변화에 따른 포함률 CSV"></a>
+**Fig. 12. 최근 30분간 습도 변화에 따른 포함률** &nbsp; <a href="figures/fig12_changes.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 12 PDF"></a> <a href="results/diagnostics/direction.csv"><img align="middle" src="assets/csv.svg" alt="최근 30분간 습도 변화에 따른 포함률 CSV"></a>
 
 | 습도 변화 | Split CP | Rolling CP | ResCP |
 |:---|---:|---:|---:|
@@ -339,7 +339,7 @@ ResCP의 밤 11시대 포함률은 T1에서 0%, T2에서 1.25%, T3에서 9.17%, 
 
 ![‘Split CP에서 Rolling CP로 바꿨을 때 새로 포함하거나 놓친 예측’ 비교 그림](figures/fig13_switch.svg)
 
-**Fig. 13. Split CP에서 Rolling CP로 바꿨을 때 새로 포함하거나 놓친 예측** &nbsp; <a href="figures/fig13_switch.pdf"><img src="assets/pdf.svg" alt="그림 13 PDF"></a> <a href="results/diagnostics/rolling_switch.csv"><img src="assets/csv.svg" alt="Split CP에서 Rolling CP로 바꿨을 때 새로 포함하거나 놓친 예측 CSV"></a>
+**Fig. 13. Split CP에서 Rolling CP로 바꿨을 때 새로 포함하거나 놓친 예측** &nbsp; <a href="figures/fig13_switch.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 13 PDF"></a> <a href="results/diagnostics/rolling_switch.csv"><img align="middle" src="assets/csv.svg" alt="Split CP에서 Rolling CP로 바꿨을 때 새로 포함하거나 놓친 예측 CSV"></a>
 
 | 주기 | 절대오차 250번째 값의 평균, 보정 → 평가 | Split CP | Rolling CP | ResCP | 새로 포함 / 새로 놓침 |
 |:---|---:|---:|---:|---:|---:|
@@ -397,7 +397,7 @@ ResCP의 평균 폭은 입력을 10분에서 2시간으로 늘리면 4.23에서 
 
 ![‘하락을 확인한 시각을 기준으로 새로 낸 2시간 뒤 예측구간의 폭’ 비교 그림](figures/fig14_response.svg)
 
-**Fig. 14. 하락을 확인한 시각을 기준으로 새로 낸 2시간 뒤 예측구간의 폭** &nbsp; <a href="figures/fig14_response.pdf"><img src="assets/pdf.svg" alt="그림 14 PDF"></a> <a href="results/diagnostics/response.csv"><img src="assets/csv.svg" alt="하락을 확인한 시각을 기준으로 새로 낸 2시간 뒤 예측구간의 폭 CSV"></a>
+**Fig. 14. 하락을 확인한 시각을 기준으로 새로 낸 2시간 뒤 예측구간의 폭** &nbsp; <a href="figures/fig14_response.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 14 PDF"></a> <a href="results/diagnostics/response.csv"><img align="middle" src="assets/csv.svg" alt="하락을 확인한 시각을 기준으로 새로 낸 2시간 뒤 예측구간의 폭 CSV"></a>
 
 | 새 예측을 낸 시각 | 10분 전 | 확인 직후 | 30분 후 | 1시간 후 | 2시간 후 |
 |:---|---:|---:|---:|---:|---:|
@@ -417,7 +417,7 @@ ResCP의 평균 폭은 입력을 10분에서 2시간으로 늘리면 4.23에서 
 
 ![‘반등 전후의 포함률과 SVR 예측값에서 상하한까지의 거리’ 비교 그림](figures/fig15_rebound.svg)
 
-**Fig. 15. 반등 전후의 포함률과 SVR 예측값에서 상하한까지의 거리** &nbsp; <a href="figures/fig15_rebound.pdf"><img src="assets/pdf.svg" alt="그림 15 PDF"></a> <a href="results/diagnostics/phase.csv"><img src="assets/csv.svg" alt="반등 전후의 포함률과 SVR 예측값에서 상하한까지의 거리 CSV"></a>
+**Fig. 15. 반등 전후의 포함률과 SVR 예측값에서 상하한까지의 거리** &nbsp; <a href="figures/fig15_rebound.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 15 PDF"></a> <a href="results/diagnostics/phase.csv"><img align="middle" src="assets/csv.svg" alt="반등 전후의 포함률과 SVR 예측값에서 상하한까지의 거리 CSV"></a>
 
 | 시점 | 방법 | 포함률 | 하한 아래 | 상한 위 | 예측값에서 하한 / 상한까지 거리 |
 |:---|:---|---:|---:|---:|---:|
@@ -463,7 +463,7 @@ T2 첫 평가일에 최근 1시간을 입력했습니다. ResCP는 초기값 0�
 
 ![‘같은 반등 시점에서 구간 계산 방식을 바꾼 결과’ 비교 그림](figures/fig16_replay.svg)
 
-**Fig. 16. 같은 반등 시점에서 구간 계산 방식을 바꾼 결과** &nbsp; <a href="figures/fig16_replay.pdf"><img src="assets/pdf.svg" alt="그림 16 PDF"></a> <a href="results/diagnostics/component.csv"><img src="assets/csv.svg" alt="같은 반등 시점에서 구간 계산 방식을 바꾼 결과 CSV"></a>
+**Fig. 16. 같은 반등 시점에서 구간 계산 방식을 바꾼 결과** &nbsp; <a href="figures/fig16_replay.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 16 PDF"></a> <a href="results/diagnostics/component.csv"><img align="middle" src="assets/csv.svg" alt="같은 반등 시점에서 구간 계산 방식을 바꾼 결과 CSV"></a>
 
 | 반등 후 23개 시점 | 포함률 | 폭 | Winkler |
 |:---|---:|---:|---:|
