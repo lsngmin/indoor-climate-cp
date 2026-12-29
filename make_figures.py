@@ -33,7 +33,7 @@ CAPTIONS = {
     3: "Forecast errors by validation fold",
     4: "Test errors by lookback window and forecast horizon",
     5: "Residual and absolute error distributions by lookback window and forecast horizon",
-    6: "Autocorrelation of signed and absolute forecast errors by lag",
+    6: "Forecast error autocorrelation by lookback window and forecast horizon",
     7: "Mean absolute error by hour of observation",
     8: "Coverage, mean interval width and Winkler score by forecast horizon",
     9: "Calibration performance by lookback window and forecast horizon",
@@ -285,21 +285,42 @@ def autocorrelation(test):
     table(acf, "acf_by_condition")
     means = acf.groupby(["horizon","series","lag_minutes"]).acf.mean().unstack("series")
     table(means.reset_index(), "acf_mean")
-    fig, axes = plt.subplots(2,2,figsize=(11,6), sharex=True, sharey=True)
-    fig.subplots_adjust(hspace=.37, wspace=.12)
-    for ax,h,label in zip(axes.flat, STEPS, LABELS):
-        a = means.loc[h]
-        ax.axhline(0, color="#869daa", lw=1)
-        ax.axvline(h/6, color=MUTED, lw=1.2, linestyle=":", label="Forecast horizon")
-        ax.plot(a.index/60, a.residual, label="Signed residual", color=BLUE, lw=2.3)
-        ax.plot(a.index/60, a.absolute, label="Absolute error", color=ORANGE, lw=2.3, ls="--")
-        ax.set(xticks=range(7), xlim=(0,6.05), ylim=(-.4,1),
-               yticks=[-.3,0,.3,.6,.9], title=label+" ahead")
-        ax.grid(axis="y")
-    fig.text(.025,.5,"Mean autocorrelation", rotation=90,va="center",color=MUTED)
-    fig.text(.51,.012,"Time lag (hours)",ha="center",color=MUTED)
-    fig.legend(*axes[0,0].get_legend_handles_labels(), loc="lower center",
-               bbox_to_anchor=(.5,.966),frameon=False,ncols=3)
+    grid = acf.groupby(["lookback", "horizon", "lag_minutes", "series"]).acf.mean().unstack("series")
+    table(grid.reset_index(), "acf_grid")
+    fig, axes = plt.subplots(4, 4, figsize=(12, 8.6), sharex=True, sharey=True)
+    fig.subplots_adjust(left=.13, right=.99, bottom=.10, top=.83, hspace=.18, wspace=.10)
+    for i, lookback in enumerate(STEPS):
+        for j, h in enumerate(STEPS):
+            ax = axes[i, j]
+            a = grid.loc[lookback, h].loc[10:120]
+            lag = 10*h
+            ax.axhline(0, color="#869daa", lw=1)
+            ax.axvline(lag, color=MUTED, lw=1.3, ls=":")
+            ax.plot(a.index, a.residual, color=BLUE, lw=1.9, label="Signed residual")
+            ax.plot(a.index, a.absolute, color=ORANGE, lw=2, ls="--", label="Absolute error")
+            # At the shortest horizon the two markers coincide.
+            for x in sorted({10, lag}):
+                value = a.loc[x, "absolute"]
+                ax.plot(x, value, "o", ms=8, color=ORANGE,
+                        mfc=ORANGE if x == lag else "white", mew=1.7,
+                        label="Latest available error" if x == lag else "10 min lag")
+                ax.annotate(f"{value:.2f}", (x, value), textcoords="offset points",
+                            xytext=(-2 if x == 120 else 2, 7),
+                            ha="right" if x == 120 else "left", color=ORANGE,
+                            weight="bold", fontsize=12, bbox=dict(fc="white", ec="none", pad=.4))
+            ax.set(xticks=[10, 30, 60, 90, 120], xlim=(5, 125), ylim=(-.23, 1.13),
+                   yticks=[0, .3, .6, .9])
+            ax.grid(axis="y")
+            if i == 0:
+                ax.set_title(LABELS[j]+" ahead", fontsize=14)
+            if j == 0:
+                ax.text(-.26, .5, LABELS[i], transform=ax.transAxes, va="center",
+                        ha="right", weight="bold", fontsize=13)
+    fig.text(.079, .847, "Input", ha="right", weight="bold", color=MUTED, fontsize=13)
+    fig.text(.56, .028, "Time between forecasts (minutes)", ha="center", color=MUTED, fontsize=13)
+    fig.legend(*axes[0,1].get_legend_handles_labels(), loc="upper center", frameon=False,
+               ncols=4, columnspacing=1.3, handlelength=2, fontsize=12)
+    fig.text(.56, .916, "Mean autocorrelation across four crop cycles", ha="center", color=MUTED)
     export(fig, "fig06_acf")
 
 
