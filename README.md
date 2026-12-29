@@ -68,19 +68,25 @@ The longest lookback window covers two hours and requires twelve 10-minute means
 
 ### SVR 선정 근거
 
-습도 예측이 평균적으로 얼마나 빗나갔는지 보여주는 **평균 절대오차 MAE**를 기준으로 모델을 골랐습니다. 보정과 평가에 쓸 데이터는 남겨 두고, 학습용 4일 안에서만 두 번 검증했습니다.
+재배 주기별로 학습에 사용할 수 있는 데이터가 4일분으로 제한되어 있어, 이 기간 안에 학습과 검증을 수행할 수 있는 Ridge, KNN, SVR, ExtraTrees, LightGBM을 후보 모델로 선정했습니다.
+
+다섯 모델의 예측 성능을 평균 절대오차 MAE와 평균제곱오차의 제곱근 RMSE로 평가했습니다. RMSE는 오차를 제곱한 뒤 평균을 구하므로 일부 시점의 큰 오차가 모델 순위에 미치는 영향이 큽니다. 본 연구에서는 전체 검증 시점에서 습도 예측이 평균적으로 얼마나 빗나갔는지를 기준으로 모델을 선정하고자 MAE를 사용했습니다. 습도가 급격히 변할 때는 각 보정 기법이 예측구간을 어떻게 조정하는지 살펴봤습니다.
+
+Table 3과 같이 처음 이틀로 학습해 3일차를 예측하고, 학습 기간을 사흘로 늘려 4일차를 예측했습니다. 각 모델의 매개변수 설정은 두 차례의 검증에서 동일하게 유지했습니다.
 
 **Table 3. 예측 모델 선정을 위한 학습 및 검증 기간** &nbsp; <a href="tables/table03_validation.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 3 PDF"></a> <a href="tables/table03_validation.csv"><img align="middle" src="assets/csv.svg" alt="Table 3 CSV"></a>
 
 ![예측 모델 선정을 위한 학습 및 검증 기간](tables/table03_validation.svg)
 
-![학습 기간 안에서 검증한 다섯 모델의 예측 오차](figures/fig03_models.svg)
+![검증 기간별 다섯 모델의 예측 오차](figures/fig03_models.svg)
 
-**Fig. 3. 학습 기간 안에서 검증한 다섯 모델의 예측 오차** &nbsp; <a href="figures/fig03_models.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 3 PDF"></a> <a href="results/model_selection.csv"><img align="middle" src="assets/csv.svg" alt="그림 3 수치 CSV"></a>
+**Fig. 3. 검증 기간별 다섯 모델의 예측 오차** &nbsp; <a href="figures/fig03_models.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 3 PDF"></a> <a href="results/model_selection.csv"><img align="middle" src="assets/csv.svg" alt="그림 3 수치 CSV"></a>
 
-초록색 막대는 각 지표에서 오차가 가장 작은 모델입니다. 그림에서 pp는 퍼센트포인트를 뜻합니다. 각 모델은 한 가지 설정으로 검증했습니다.
+그림 3(a)는 3일차, 그림 3(b)는 4일차의 예측 오차를 보여줍니다. 초록색 마름모는 각 지표에서 오차가 가장 작은 모델을 나타냅니다. 가로축의 범위는 그래프마다 다르며 단위는 퍼센트포인트입니다.
 
-**SVR은 전체 MAE가 가장 낮았고, 64개 조건 중 48개에서 1위였습니다.** 10분 뒤만 예측했을 때는 Ridge의 MAE가 가장 낮았습니다. 큰 오차에 더 민감한 RMSE는 전체 조건에서 평균적으로 LightGBM이 가장 낮았습니다.
+**두 차례의 검증 모두 SVR의 MAE가 가장 낮았습니다.** RMSE는 3일차에 KNN이, 4일차에 SVR이 가장 낮았습니다.
+
+두 검증 기간을 합산한 결과, 64개 조건 중 48개에서 SVR의 MAE가 가장 낮았습니다. 10분 뒤 예측에서는 Ridge의 평균 MAE가 가장 낮았으며, 전체 검증 데이터의 RMSE는 LightGBM이 가장 낮았습니다.
 
 재배 주기별로 보면 결과가 달라집니다. T1, T2, T4에서는 SVR의 평균 MAE가 가장 낮았지만 **T3에서는 다섯 모델 중 가장 높았습니다.**
 

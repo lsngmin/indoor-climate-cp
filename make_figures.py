@@ -30,7 +30,7 @@ LABELS = ["10 min", "30 min", "1 h", "2 h"]
 CAPTIONS = {
     1: "Experimental workflow",
     2: "Relative humidity across four crop cycles",
-    3: "Validation errors of the five forecasting models",
+    3: "Forecast errors by validation fold",
     4: "Test errors by lookback window and forecast horizon",
     5: "Distributions of signed and absolute forecast errors by horizon",
     6: "Autocorrelation of signed and absolute forecast errors by lag",
@@ -101,16 +101,44 @@ def validation():
     summary["rmse"] = np.sqrt(summary.pop("mse"))
     by_condition = v.groupby(["run", "L", "h", "model"]).mae.mean().unstack()
     summary["mae_wins"] = by_condition.eq(by_condition.min(axis=1), axis=0).sum()
+    folds = v.groupby(["day", "model"])[["mae", "mse"]].mean()
+    folds["rmse"] = np.sqrt(folds.pop("mse"))
+    assert set(folds.index.levels[0]) == {3, 4}
+    for day in (3, 4):
+        summary[f"fold{day-2}_mae"] = folds.loc[day, "mae"]
+        summary[f"fold{day-2}_rmse"] = folds.loc[day, "rmse"]
     table(summary.reset_index(), "model_selection")
-    fig, axes = plt.subplots(1, 2, figsize=(10.6, 3.5), sharey=True)
-    for ax, key, limit in zip(axes, ["mae", "rmse"], [1.85, 3.8]):
-        a = summary[key]
-        colors = [TEAL if val == a.min() else "#a1b7cb" for val in a]
-        bars = ax.barh(a.index, a, height=.56, color=colors)
-        ax.bar_label(bars, fmt="%.3f", padding=5, color=INK, fontsize=11)
-        ax.set(xlim=(0, limit), title=key.upper()+" (pp)")
-        ax.grid(axis="x")
-    axes[0].invert_yaxis()
+
+    # Dot plots allow a local scale for each metric without truncating bars.
+    fig = plt.figure(figsize=(12.8, 3.45))
+    panels = [
+        (.095, "fold1_mae", [1.55, 1.65, 1.75]),
+        (.307, "fold1_rmse", [3.2, 3.45, 3.7]),
+        (.555, "fold2_mae", [.6, .9, 1.2]),
+        (.767, "fold2_rmse", [2., 2.2, 2.4]),
+    ]
+    for left, title in [(.084, "(a)  Fold 1"), (.544, "(b)  Fold 2")]:
+        fig.text(left+.21, .95, title, ha="center", va="center", weight="bold", size=15)
+        fig.add_artist(mpl.lines.Line2D([left,left+.42], [.877,.877], color="#9fafbb", lw=.9))
+    fig.add_artist(mpl.lines.Line2D([.524,.524], [.05,.99], color="#cad6df", lw=1))
+    for k, (left, key, ticks) in enumerate(panels):
+        ax = fig.add_axes([left, .15, .132, .585])
+        values = summary[key]
+        ax.set_title(key.split("_")[1].upper()+" (pp)", size=12, pad=9)
+        pad = .045*(ticks[-1]-ticks[0])
+        ax.set(xlim=(ticks[0]-pad, ticks[-1]+pad), ylim=(4.55, -.55))
+        ax.set_xticks(ticks, [f"{x:.2f}" for x in ticks], fontsize=10)
+        ax.set_yticks(range(5), summary.index if k==0 else [""]*5, color=INK)
+        ax.tick_params(axis="y", pad=9)
+        ax.tick_params(axis="x", pad=7)
+        ax.grid(axis="x", lw=.7)
+        for i, val in enumerate(values):
+            best = val == values.min()
+            ax.axhline(i, color="#d5e0e6", lw=.9, zorder=1)
+            ax.scatter(val, i, s=88 if best else 56, color=TEAL if best else "#6887a0",
+                       marker="D" if best else "o", edgecolor="white", linewidth=.8, zorder=3)
+            ax.text(1.055, i, f"{val:.4f}", transform=ax.get_yaxis_transform(),
+                    va="center", fontsize=11, color=TEAL if best else INK, weight="bold" if best else "normal")
     export(fig, "fig03_models")
 
 
