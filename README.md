@@ -222,29 +222,31 @@ C_t=[\hat{y}_t+Q_t(\beta_t),\;\hat{y}_t+Q_t(\beta_t+0.9)]
 
 The resulting interval can extend different distances above and below the SVR forecast. We used the test observations to assess whether empirical coverage reached the 90% target.
 
-## SVR 예측 결과 &nbsp;<a href="results/svr_metrics.csv" title="조건별 SVR 예측 오차 CSV"><img align="top" height="42" alt="SVR 예측 오차 CSV" src="assets/csv.svg"></a>
+## SVR Forecasting Results &nbsp;<a href="results/svr_metrics.csv" title="SVR forecast errors by experimental condition"><img align="top" height="42" alt="SVR forecast errors CSV" src="assets/csv-heading.svg"></a>
 
-각 조건에서 처음 4일의 데이터로 SVR을 학습한 뒤 같은 모델로 보정 기간과 평가 기간의 습도를 예측했습니다. 64개 조건에서 각각 276번씩 예측해 **보정용 17,664건과 평가용 17,664건**을 만들었습니다.
+For each combination of crop cycle, lookback window, and forecast horizon, we trained an SVR model on the first four days and used it to forecast relative humidity during both calibration and testing. The model issued 276 forecasts per period for each of the 64 combinations, yielding **17,664 calibration forecasts and 17,664 test forecasts**.
 
-![과거 기록의 길이와 예측 시간에 따른 평가 오차](figures/fig04_errors.svg)
+![Test MAE and RMSE by lookback window and forecast horizon](figures/fig04_errors.svg)
 
-**Fig. 4. 과거 기록의 길이와 예측 시간에 따른 평가 오차** &nbsp; <a href="figures/fig04_errors.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 4 PDF"></a> <a href="results/input_horizon.csv"><img align="middle" src="assets/csv.svg" alt="그림 4 수치 CSV"></a>
+**Fig. 4. Test Errors by Lookback Window and Forecast Horizon** &nbsp; <a href="figures/fig04_errors.pdf"><img align="middle" src="assets/pdf.svg" alt="Figure 4 PDF"></a> <a href="results/input_horizon.csv"><img align="middle" src="assets/csv.svg" alt="Figure 4 data CSV"></a>
 
-행은 입력 길이, 열은 예측 시간을 나타냅니다. 각 칸은 네 재배 주기에서 얻은 예측값 1,104개를 바탕으로 산출한 결과입니다. 주황색 테두리는 각 예측 시간에서 오차가 가장 작은 입력 길이를 나타냅니다.
+Rows represent lookback windows and columns represent forecast horizons. Each cell summarizes 1,104 test forecasts across the four crop cycles. An orange border marks the lookback window with the lowest error at each horizon.
 
-색상 범위는 MAE가 0.456%p에서 1.371%p, RMSE가 1.174%p에서 2.860%p입니다. 각 그림에서 색이 진할수록 오차가 크며, 같은 색이라도 두 그림에서 나타내는 오차의 크기는 다릅니다.
+The color scales range from 0.456 to 1.371 percentage points (pp) for MAE and from 1.174 to 2.860 pp for RMSE. Darker shades indicate larger errors within each panel. The same shade represents different error magnitudes across panels.
 
-16개 조합 중 **최근 30분의 데이터를 입력해 10분 뒤의 상대습도를 예측했을 때** 네 재배 주기의 전체 MAE와 RMSE가 각각 0.456%p와 1.174%p로 가장 낮았습니다. 2시간 뒤를 예측할 때는 1시간 입력에서 MAE가, 2시간 입력에서 RMSE가 가장 낮았습니다.
+Of the 16 combinations, **a 30-minute lookback and a 10-minute forecast horizon** yielded the lowest overall MAE (0.456 pp) and RMSE (1.174 pp) across the four cycles. For two-hour forecasts, the one-hour lookback yielded the lowest MAE and the two-hour lookback yielded the lowest RMSE.
 
-10분 뒤 예측을 재배 주기별로 살펴보면 T1, T3, T4에서는 1시간 입력의 MAE가 가장 낮았습니다. 반면 T2에서는 30분 입력의 MAE가 1시간 입력보다 0.132%p 낮았습니다. 이 차이가 나머지 세 주기에서 1시간 입력으로 줄어든 오차의 합보다 커서, 네 주기의 평균 MAE는 30분 입력이 1시간 입력보다 약 0.008%p 낮았습니다.
+For 10-minute forecasts, the one-hour lookback had the lowest MAE in T1, T3, and T4. In T2, however, the 30-minute lookback reduced MAE by 0.132 pp relative to the one-hour lookback. This reduction exceeded the combined gains from the one-hour lookback in the other three cycles. As a result, the 30-minute lookback had a lower mean MAE across all four cycles by about 0.008 pp.
 
-네 재배 주기에서 네 가지 예측 시간별로 입력 길이를 비교한 결과, 16개 경우 중 8개에서 1시간 입력의 MAE가 가장 낮았습니다.
+Across the four crop cycles and four forecast horizons, the one-hour lookback achieved the lowest MAE in 8 of the 16 comparisons.
 
-> 본 연구와 같이 학습 기간이 재배 주기당 4일로 제한된 환경에서 10분 뒤의 상대습도를 예측할 때는 **최근 1시간의 데이터를 입력하는 방식**을 우선 고려할 수 있습니다. 30분 입력과의 평균 MAE 차이가 작고, 네 재배 주기 중 세 주기에서 1시간 입력의 MAE가 가장 낮았기 때문입니다.
+> When only four days of training data are available per crop cycle, **a one-hour lookback** is a reasonable starting point for forecasting relative humidity 10 minutes ahead. Its mean MAE differed little from that of the 30-minute lookback, and it yielded the lowest MAE in three of the four cycles.
 
-이후 등각예측 실험에서는 입력 길이와 예측 시간에 따라 각 보정 기법의 성능이 어떻게 달라지는지 확인하기 위해 16개 조합을 모두 사용했습니다.
+We retained all 16 combinations in the conformal prediction experiments to examine how each calibration method performed across lookback windows and forecast horizons.
 
 ## 예측 오차 분석
+
+본 연구에서 비교하는 세 가지 등각예측 기법은 과거 예측 오차를 바탕으로 예측구간을 산출합니다. 따라서 각 보정 기법의 성능을 비교하기에 앞서 SVR의 잔차와 절대오차 분포를 통해 큰 오차가 특정 방향에 집중되는지 살펴봤습니다. 또한 예측 시점에 확인할 수 있는 과거 오차와 이후 발생한 오차의 연관성을 분석하고, 특정 시간대에 큰 오차가 반복되는지 확인했습니다.
 
 ### 잔차와 절대오차의 분포
 

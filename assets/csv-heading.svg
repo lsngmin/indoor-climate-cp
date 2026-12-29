@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="25" height="37" viewBox="0 -2 25 37" role="img" aria-label="CSV">
+  <title>CSV</title>
+  <style>
+    svg { color: #00796d }
+    @media (prefers-color-scheme: dark) { svg { color: #54cdbb } }
+  </style>
+  <g transform="translate(.125 0) scale(1.125)" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 2.5h9l5 5V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 20Z M13 2.5V8h5"/>
+    <rect x="1" y="11" width="20" height="10" rx="1.7" fill="#00796d" stroke="none"/>
+    <text x="11" y="18.7" text-anchor="middle" fill="white" stroke="none" font-family="Arial, sans-serif" font-weight="bold" font-size="8.2">CSV</text>
+  </g>
+</svg>
