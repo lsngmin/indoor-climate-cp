@@ -16,12 +16,12 @@ for i in range(1, 5):
             break
     else:
         raise ValueError(f"No complete 8-day window for {run}")
-    x = pd.DataFrame({f"rh_lag{k}": y.shift(k) for k in range(12)})
+    x = pd.DataFrame({f"rh_lag{k}": y.shift(k) for k in range(6)})
     x["target_time"] = y.index + pd.Timedelta(minutes=30)
     x["target_rh"] = y.shift(-3)
-    for split, lo, hi, count in [("train",0,576,562),("cal",576,864,285),("test",864,1152,285)]:
+    for split, lo, hi, count in [("train",0,576,568),("cal",576,864,285),("test",864,1152,285)]:
         # Past inputs may precede the split. Labels must stay inside it.
-        a = x.iloc[max(lo,11):hi-3]
+        a = x.iloc[max(lo,5):hi-3]
         assert len(a)==count and not a.isna().any().any()
         assert a.target_time.max() == y.index[hi-1]
         a.to_csv(out/f"{run}_{split}.csv",index_label="origin")
