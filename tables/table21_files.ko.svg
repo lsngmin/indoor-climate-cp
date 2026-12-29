@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="520pt" height="549pt" viewBox="0 0 520 549" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="520pt" height="571pt" viewBox="0 0 520 571" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -21,8 +21,8 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 549
-L 520 549
+   <path d="M 0 571
+L 520 571
 L 520 0
 L 0 0
 z
@@ -39,8 +39,8 @@ L 506 30
 " style="fill: none; stroke: #172534; stroke-width: 0.55; stroke-linecap: square"/>
   </g>
   <g id="line2d_3">
-   <path d="M 14 544
-L 506 544
+   <path d="M 14 566
+L 506 566
 " style="fill: none; stroke: #172534; stroke-width: 1.05; stroke-linecap: square"/>
   </g>
   <g id="text_1">
@@ -6009,8 +6009,48 @@ z
    </g>
   </g>
   <g id="text_47">
-   <!-- acf_mean.csv -->
+   <!-- acf_grid.csv -->
    <g style="fill: #172534" transform="translate(20 535.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-44"/>
+    <use xlink:href="#STIXGeneral-Regular-46" transform="translate(44.40625 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-49" transform="translate(88.8125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-42" transform="translate(122.109375 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-4a" transform="translate(172.109375 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-55" transform="translate(223.109375 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-4c" transform="translate(258.3125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-47" transform="translate(286.109375 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(336.109375 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-46" transform="translate(361.109375 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-56" transform="translate(405.515625 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-59" transform="translate(444.421875 0)"/>
+   </g>
+  </g>
+  <g id="text_48">
+   <!-- 입력 길이와 예측 시간별 자기상관 -->
+   <g style="fill: #172534" transform="translate(188 536.639238) scale(0.11 -0.11)">
+    <use xlink:href="#MalgunGothic-88f"/>
+    <use xlink:href="#MalgunGothic-52f" transform="translate(100 0)"/>
+    <use xlink:href="#MalgunGothic-3" transform="translate(200 0)"/>
+    <use xlink:href="#MalgunGothic-31f" transform="translate(235.15625 0)"/>
+    <use xlink:href="#MalgunGothic-887" transform="translate(335.15625 0)"/>
+    <use xlink:href="#MalgunGothic-82a" transform="translate(435.15625 0)"/>
+    <use xlink:href="#MalgunGothic-3" transform="translate(535.15625 0)"/>
+    <use xlink:href="#MalgunGothic-816" transform="translate(570.3125 0)"/>
+    <use xlink:href="#MalgunGothic-9cd" transform="translate(670.3125 0)"/>
+    <use xlink:href="#MalgunGothic-3" transform="translate(770.3125 0)"/>
+    <use xlink:href="#MalgunGothic-764" transform="translate(805.46875 0)"/>
+    <use xlink:href="#MalgunGothic-27e" transform="translate(905.46875 0)"/>
+    <use xlink:href="#MalgunGothic-637" transform="translate(1005.46875 0)"/>
+    <use xlink:href="#MalgunGothic-3" transform="translate(1105.46875 0)"/>
+    <use xlink:href="#MalgunGothic-895" transform="translate(1140.625 0)"/>
+    <use xlink:href="#MalgunGothic-31b" transform="translate(1240.625 0)"/>
+    <use xlink:href="#MalgunGothic-6d8" transform="translate(1340.625 0)"/>
+    <use xlink:href="#MalgunGothic-2d7" transform="translate(1440.625 0)"/>
+   </g>
+  </g>
+  <g id="text_49">
+   <!-- acf_mean.csv -->
+   <g style="fill: #172534" transform="translate(20 557.75) scale(0.11 -0.11)">
     <use xlink:href="#STIXGeneral-Regular-44"/>
     <use xlink:href="#STIXGeneral-Regular-46" transform="translate(44.40625 0)"/>
     <use xlink:href="#STIXGeneral-Regular-49" transform="translate(88.8125 0)"/>
@@ -6025,9 +6065,9 @@ z
     <use xlink:href="#STIXGeneral-Regular-59" transform="translate(497.03125 0)"/>
    </g>
   </g>
-  <g id="text_48">
+  <g id="text_50">
    <!-- 예측 시간별 평균 자기상관 -->
-   <g style="fill: #172534" transform="translate(188 536.639238) scale(0.11 -0.11)">
+   <g style="fill: #172534" transform="translate(188 558.639238) scale(0.11 -0.11)">
     <use xlink:href="#MalgunGothic-816"/>
     <use xlink:href="#MalgunGothic-9cd" transform="translate(100 0)"/>
     <use xlink:href="#MalgunGothic-3" transform="translate(200 0)"/>

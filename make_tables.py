@@ -218,6 +218,20 @@ def coverage(frame):
 
 
 def comparisons():
+    acf = pd.read_csv(RESULTS/"acf_grid.csv")
+    rows = []
+    for h, label in zip(HORIZONS, ["10 min~10분 뒤", "30 min~30분 뒤", "1 h~1시간 뒤", "2 h~2시간 뒤"]):
+        row = [label]
+        for lag in (10, h*10):
+            values = acf.loc[(acf.horizon == h) & (acf.lag_minutes == lag), "absolute"]
+            assert len(values) == 4 and values.notna().all()
+            row.append(f"{values.min():.2f}–{values.max():.2f}")
+        rows.append(row)
+    table(7, "acf", "Absolute error autocorrelation by forecast horizon",
+          "Forecast horizon~예측 시간|10-minute lag~10분 간격 자기상관|Latest available error~최근 확인한 오차와의 자기상관",
+          rows, [123, 146, 223], [1, 2], csv=True)
+
+
     data = pd.read_csv(RESULTS/"interval_summary.csv", index_col="method")
     data = data.loc[METHODS, ["picp_pct", "mpiw", "winkler"]]
     criteria = data.copy()
@@ -225,7 +239,7 @@ def comparisons():
     bold = {(i, j+1) for j, col in enumerate(criteria)
             for i, v in enumerate(criteria[col]) if v == criteria[col].min()}
     rows = [(m, f"{c:.2f}", f"{w:.3f}", f"{s:.3f}") for m, c, w, s in data.itertuples()]
-    table(7, "performance", "Overall performance of the three calibration methods",
+    table(8, "performance", "Overall performance of the three calibration methods",
           "Method~방법|PICP (%)|MPIW (pp)|Winkler score~Winkler 점수",
           rows, [102, 112, 130, 148], [1, 2, 3], bold)
 
@@ -235,7 +249,7 @@ def comparisons():
     for m in METHODS:
         a, b = time.loc[m, "23:00-23:59"], time.loc[m, "other"]
         rows.append([m, pct(a.picp_pct), pct(b.picp_pct), f"{a.mpiw:.3f}", f"{b.mpiw:.3f}"])
-    table(8, "night", "Two-hour forecasts by time of observation",
+    table(9, "night", "Two-hour forecasts by time of observation",
           "Method~방법|Coverage\n23:00–23:59~포함률\n밤 11시대|Coverage\nOther hours~포함률\n그 외 시간|Width (pp)\n23:00–23:59~평균 폭 (%p)\n밤 11시대|Width (pp)\nOther hours~평균 폭 (%p)\n그 외 시간",
           rows, [90, 100, 100, 101, 101], [1, 2, 3, 4], csv=True)
 
@@ -243,7 +257,7 @@ def comparisons():
     change = read("direction").set_index(["change", "method"])
     rows = [[label, *coverage(change.loc[key])] for key, label in
             [("fall", "Fall~하락"), ("rise", "Rise~상승"), ("other", "Other~나머지")]]
-    table(9, "changes", "Coverage by humidity change over 30 minutes",
+    table(10, "changes", "Coverage by humidity change over 30 minutes",
           "Humidity change~습도 변화"+by_method, rows, [150, 110, 122, 110], [1, 2, 3], csv=True)
 
     scales = read("scale_check").groupby("run")[["cal_radius", "test_radius"]].mean()
@@ -254,14 +268,14 @@ def comparisons():
         g = switch.loc[run]
         rows.append([run, f"{a:.2f} → {b:.2f}", *coverage(trial.loc[run]),
                      f"{g.gained} / {g.lost}"])
-    table(10, "cycles", "Mean 250th absolute error, coverage and changes from Split to Rolling CP",
+    table(11, "cycles", "Mean 250th absolute error, coverage and changes from Split to Rolling CP",
           "Cycle~주기|250th error (pp)\nCalibration → test~250번째 절대오차 (%p)\n보정 → 평가"+by_method+
           "|Gained / lost~새로 포함 / 놓침", rows, [46, 139, 63, 78, 62, 104], [1, 2, 3, 4, 5], csv=True)
 
     looks = read("matched_lookback").set_index(["method", "lookback"])
     times = ["10 min~10분", "30 min~30분", "1 h~1시간", "2 h~2시간"]
     rows = [[m]+[pct(looks.loc[(m, t), "picp_pct"]) for t in HORIZONS] for m in METHODS]
-    table(11, "lookback", "Coverage by lookback window at matched observation times",
+    table(12, "lookback", "Coverage by lookback window at matched observation times",
           "Method~방법|"+"|".join(times), rows, [112, 95, 95, 95, 95], [1, 2, 3, 4], csv=True)
 
     horizons = read("matched_horizon").set_index(["horizon", "method"])
@@ -269,7 +283,7 @@ def comparisons():
     for h, t in zip(HORIZONS, times):
         d = horizons.loc[h]
         rows.append([t, *coverage(d), d.winkler.idxmin(), f"{d.winkler.min():.2f}"])
-    table(12, "horizons", "Coverage and lowest Winkler score by forecast horizon",
+    table(13, "horizons", "Coverage and lowest Winkler score by forecast horizon",
           "Horizon~예측 시간"+by_method+"|Best method~최저 점수 기법|Min. score~최저 점수",
           rows, [74, 74, 95, 74, 100, 75], [1, 2, 3, 4, 5], csv=True)
 
@@ -279,14 +293,14 @@ def comparisons():
         a, b = feedback.loc[m, "observed"], feedback.loc[m, "wait_120min"]
         rows.append([m, f"{pct(a.picp_pct)} → {pct(b.picp_pct)}",
                      f"{a.mpiw:.2f} → {b.mpiw:.2f}", f"{a.winkler:.2f} → {b.winkler:.2f}"])
-    table(13, "feedback", "Ten-minute forecasts with standard and delayed feedback",
+    table(14, "feedback", "Ten-minute forecasts with standard and delayed feedback",
           "Method~방법|Coverage\nStandard → delayed~포함률\n기존 → 지연|Width (pp)\nStandard → delayed~평균 폭 (%p)\n기존 → 지연|Winkler score\nStandard → delayed~Winkler 점수\n기존 → 지연",
           rows, [88, 149, 130, 125], [1, 2, 3], csv=True)
 
     widths = read("response").query("horizon == 12").set_index(["method", "minutes"])
     rows = [[m]+[f"{widths.loc[(m, t), 'width']:.2f}" for t in [-10, 0, 30, 60, 120]]
             for m in METHODS]
-    table(14, "response", "Mean two-hour interval width (pp) relative to detection of a humidity drop",
+    table(15, "response", "Mean two-hour interval width (pp) relative to detection of a humidity drop",
           "Method~방법|−10 min~10분 전|At detection~확인 직후|+30 min~30분 후|+1 h~1시간 후|+2 h~2시간 후",
           rows, [97, 78, 96, 77, 72, 72], [1, 2, 3, 4, 5], csv=True)
 
@@ -299,7 +313,7 @@ def comparisons():
             rows.append([phase.replace("~", tag+"~")+tag, m, pct(v.picp_pct),
                          pct(v.below_pct), pct(v.above_pct),
                          f"{v.lower_margin:.2f} / {v.upper_margin:.2f}"])
-    table(15, "rebound", "Coverage, directional misses and margins before and after rebound",
+    table(16, "rebound", "Coverage, directional misses and margins before and after rebound",
           "Phase (n)~시점 (개수)|Method~방법|Coverage~포함률|Below~하한 아래|Above~상한 위|Lower / upper\nmargin (pp)~하한 / 상한\n여유 (%p)",
           rows, [82, 79, 70, 68, 65, 128], [2, 3, 4, 5], csv=True)
 
@@ -311,7 +325,7 @@ def comparisons():
         side, col = ("Lower~하한", "lower_margin") if e < 0 else ("Upper~상한", "upper_margin")
         rows.append([t, f"{e:+.2f}", f"{v.previous_day_residual.iloc[0]:+.2f}",
                      side, *[f"{v.loc[m,col]:.2f}" for m in METHODS]])
-    table(16, "example", "T2 residuals and distances to the relevant interval bound (pp)",
+    table(17, "example", "T2 residuals and distances to the relevant interval bound (pp)",
           "Time~측정 시각|Residual~잔차|Prior day~전날 잔차|Bound~방향"+by_method,
           rows, [64, 65, 75, 60, 72, 86, 70], [1, 2, 4, 5, 6], csv=True)
 
@@ -327,7 +341,7 @@ def comparisons():
         ("same_draws_symmetric", "Use absolute errors from the same sample~같은 표본의 절대오차로 대칭 구간 구성")]
     rows = [[label, pct(ab.loc[key].picp_pct), f"{ab.loc[key].mpiw:.2f}",
              f"{ab.loc[key].winkler:.2f}"] for key, label in options]
-    table(17, "variants", "Post-rebound performance of the original methods and ResCP variants",
+    table(18, "variants", "Post-rebound performance of the original methods and ResCP variants",
           "Method or variant~반등 후 23개 시점|Coverage~포함률|Width (pp)~폭 (%p)|Winkler",
           rows, [261, 80, 80, 71], [1, 2, 3], csv=True)
 
@@ -338,7 +352,7 @@ def comparisons():
         dates = f"{date:%b} {date.day}–{date.day+1}~{date.month}월 {date.day}일과 {date.day+1}일"
         for key, text in [("night", "23:00–23:59"), ("other", "Other hours~그 외")]:
             rows.append([dates, text, *coverage(group[group.scope == key].set_index("method"))])
-    table(18, "replication", "Two-hour coverage in additional T3 evaluation periods",
+    table(19, "replication", "Two-hour coverage in additional T3 evaluation periods",
           "Test dates (2022)~2022년 평가일|Target time~측정 시각"+by_method, rows,
           [120, 112, 80, 98, 82], [2, 3, 4], csv=True)
 
@@ -351,7 +365,7 @@ def comparisons():
          *[f"{low.loc[m, 'penalty']/20:.2f}" for m in METHODS]],
         ["Upper misses after rebound~반등 후 상한을 넘은 비율",
          *[pct(phases.loc[('rebound', m), 'above_pct']) for m in METHODS]]]
-    table(19, "summary", "Overall performance and directional misses around rebound",
+    table(20, "summary", "Overall performance and directional misses around rebound",
           "Metric~평가 항목"+by_method, rows, [245, 79, 94, 74], [1, 2, 3], csv=True)
 
 
@@ -378,10 +392,11 @@ def reference():
         ("error_quantiles.csv", "Residual and absolute error distributions~잔차와 절대오차의 분포"),
         ("acf_by_condition.csv", "Autocorrelation for each of 64 conditions~64개 조건별 자기상관"),
         ("hourly_errors.csv", "Hourly errors and large misses across all lookbacks~시간대별 오차와 네 입력에서 모두 크게 빗나간 시점 수"),
+        ("acf_grid.csv", "Autocorrelation by lookback and horizon~입력 길이와 예측 시간별 자기상관"),
         ("acf_mean.csv", "Mean autocorrelation by horizon~예측 시간별 평균 자기상관"),
     ]
-    table(20, "files", "Index of experimental results", "File~파일|Contents~내용", files, [168, 324])
-    table(21, "licenses", "Licenses for code and research materials",
+    table(21, "files", "Index of experimental results", "File~파일|Contents~내용", files, [168, 324])
+    table(22, "licenses", "Licenses for code and research materials",
           "Material~대상|License~적용 라이선스", [
               ["Original Python code~직접 작성한 Python 코드", "MIT"],
               ["Original documentation, figures and analysis results~직접 작성한 연구 문서와 그림, 분석 결과", "CC BY 4.0"],
