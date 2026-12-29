@@ -1,3 +1,7 @@
-Fold,Training period,Validation day,Forecasts
-1,Days 1–2,Day 3,132
-2,Days 1–3,Day 4,132
+Sample use,Fold 1,Fold 2,Final fit
+Training,Days 1–2: 265,Days 1–3: 409,Days 1–4: 553
+Validation,Day 3: 132,Day 4: 132,0
+Across the split,12,12,0
+After validation,144,0,0
+Total per cycle (Table 2),553,553,553
+Total across four cycles,2212,2212,2212

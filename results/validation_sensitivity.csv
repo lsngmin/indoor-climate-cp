@@ -1,0 +1,76 @@
+omitted_cycle,validation,model,mae_pp,rank
+None,Both,SVR,1.148100,1
+None,Both,ExtraTrees,1.357361,2
+None,Both,LightGBM,1.363055,3
+None,Both,KNN,1.415425,4
+None,Both,Ridge,1.420993,5
+None,Fold 1,SVR,1.588489,1
+None,Fold 1,KNN,1.658778,2
+None,Fold 1,ExtraTrees,1.661258,3
+None,Fold 1,LightGBM,1.665722,4
+None,Fold 1,Ridge,1.712225,5
+None,Fold 2,SVR,0.707712,1
+None,Fold 2,ExtraTrees,1.053464,2
+None,Fold 2,LightGBM,1.060388,3
+None,Fold 2,Ridge,1.129760,4
+None,Fold 2,KNN,1.172072,5
+T1,Both,SVR,1.229110,1
+T1,Both,ExtraTrees,1.357136,2
+T1,Both,KNN,1.373586,3
+T1,Both,LightGBM,1.374626,4
+T1,Both,Ridge,1.427886,5
+T1,Fold 1,KNN,1.693248,1
+T1,Fold 1,SVR,1.737337,2
+T1,Fold 1,LightGBM,1.738039,3
+T1,Fold 1,ExtraTrees,1.758195,4
+T1,Fold 1,Ridge,1.792200,5
+T1,Fold 2,SVR,0.720883,1
+T1,Fold 2,ExtraTrees,0.956077,2
+T1,Fold 2,LightGBM,1.011214,3
+T1,Fold 2,KNN,1.053924,4
+T1,Fold 2,Ridge,1.063572,5
+T2,Both,SVR,1.423116,1
+T2,Both,LightGBM,1.627299,2
+T2,Both,ExtraTrees,1.654060,3
+T2,Both,Ridge,1.704880,4
+T2,Both,KNN,1.714487,5
+T2,Fold 1,SVR,2.009677,1
+T2,Fold 1,LightGBM,2.022111,2
+T2,Fold 1,KNN,2.026843,3
+T2,Fold 1,ExtraTrees,2.052943,4
+T2,Fold 1,Ridge,2.094174,5
+T2,Fold 2,SVR,0.836554,1
+T2,Fold 2,LightGBM,1.232487,2
+T2,Fold 2,ExtraTrees,1.255176,3
+T2,Fold 2,Ridge,1.315586,4
+T2,Fold 2,KNN,1.402131,5
+T3,Both,SVR,0.573938,1
+T3,Both,ExtraTrees,0.873403,2
+T3,Both,LightGBM,0.914004,3
+T3,Both,KNN,0.951761,4
+T3,Both,Ridge,0.998600,5
+T3,Fold 1,SVR,0.666386,1
+T3,Fold 1,ExtraTrees,0.928083,2
+T3,Fold 1,LightGBM,0.995401,3
+T3,Fold 1,KNN,1.016031,4
+T3,Fold 1,Ridge,1.033284,5
+T3,Fold 2,SVR,0.481490,1
+T3,Fold 2,ExtraTrees,0.818723,2
+T3,Fold 2,LightGBM,0.832607,3
+T3,Fold 2,KNN,0.887491,4
+T3,Fold 2,Ridge,0.963916,5
+T4,Both,SVR,1.366237,1
+T4,Both,LightGBM,1.536288,2
+T4,Both,ExtraTrees,1.544845,3
+T4,Both,Ridge,1.552605,4
+T4,Both,KNN,1.621866,5
+T4,Fold 1,KNN,1.898992,1
+T4,Fold 1,ExtraTrees,1.905809,2
+T4,Fold 1,LightGBM,1.907334,3
+T4,Fold 1,Ridge,1.929243,4
+T4,Fold 1,SVR,1.940554,5
+T4,Fold 2,SVR,0.791919,1
+T4,Fold 2,LightGBM,1.165242,2
+T4,Fold 2,Ridge,1.175967,3
+T4,Fold 2,ExtraTrees,1.183881,4
+T4,Fold 2,KNN,1.344741,5

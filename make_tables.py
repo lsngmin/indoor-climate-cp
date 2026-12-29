@@ -132,11 +132,36 @@ def setup():
     table(2, "data_split", "Data allocation across four crop cycles",
           "Subset~용도|Days per cycle~주기당 일수|Samples per cycle~주기당 표본 수|All cycles combined~네 주기 표본 수 합계",
           rows, [94, 112, 138, 148], [1, 2, 3], {(3, j) for j in range(4)})
-    table(3, "validation", "Training and validation periods for model selection",
-          "Fold~검증 순서|Training period~학습 기간|Validation day~예측한 날|Forecasts~예측 횟수",
-          [[1, "Days 1–2~첫날과 둘째 날", "Day 3~셋째 날", 132],
-           [2, "Days 1–3~첫날부터 셋째 날까지", "Day 4~넷째 날", 132]],
-          [90, 158, 134, 110], [3], csv=True)
+    # Count disjoint roles within the four-day training pool, using the same
+    # forecast origins and two-hour cutoff as validate_models.py.
+    splits = []
+    for run in counts.index:
+        data = pd.read_csv(ROOT/f"data/windows/{run}_train.csv", parse_dates=["origin", "target_time_12"])
+        start = data.origin.min().normalize()
+        assert len(data) == counts.loc[run, "train"]
+        parts = []
+        for day in (3, 4):
+            cut = start + pd.Timedelta(days=day-1)
+            end = cut + pd.Timedelta(days=1)
+            fit = data.target_time_12 <= cut
+            valid = (data.origin > cut) & (data.target_time_12 <= end)
+            boundary = (data.origin <= cut) & (data.target_time_12 > cut)
+            later = data.target_time_12 > end
+            assert (sum(mask.astype(int) for mask in (fit, valid, boundary, later)) == 1).all()
+            parts.append(tuple(int(mask.sum()) for mask in (fit, valid, boundary, later)))
+        splits.append(parts)
+    assert all(parts == splits[0] for parts in splits)
+    a, b = splits[0]
+    n = int(counts.train.iloc[0])
+    table(3, "validation", "Allocation of the training samples reported in Table 2",
+          "Sample use~표본 구성|Fold 1|Fold 2|Final fit~최종 학습", [
+              ["Training~학습", f"Days 1–2: {a[0]}~1–2일차 {a[0]}", f"Days 1–3: {b[0]}~1–3일차 {b[0]}", f"Days 1–4: {n}~1–4일차 {n}"],
+              ["Validation~검증", f"Day 3: {a[1]}~3일차 {a[1]}", f"Day 4: {b[1]}~4일차 {b[1]}", 0],
+              ["Across the split~학습과 검증 경계 제외", a[2], b[2], 0],
+              ["After validation~검증일 이후에 관측", a[3], b[3], 0],
+              ["Total per cycle (Table 2)~주기별 합계 Table 2", n, n, n],
+              ["Total across four cycles~네 주기 합계", n*4, n*4, n*4],
+          ], [156, 111, 111, 114], [1,2,3], {(i,j) for i in [4,5] for j in range(4)}, csv=True)
     table(4, "settings", "Experimental settings for relative humidity forecasting",
           "Parameter~항목|Setting~설정", [
               ["Forecasting model~예측 모델", "SVR"],
