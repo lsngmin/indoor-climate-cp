@@ -1,0 +1,7 @@
+reference,metric,lower,equal,higher
+Split CP,picp_pct,58,0,6
+Split CP,mpiw,50,0,14
+Split CP,winkler,25,0,39
+Rolling CP,picp_pct,64,0,0
+Rolling CP,mpiw,64,0,0
+Rolling CP,winkler,31,0,33
