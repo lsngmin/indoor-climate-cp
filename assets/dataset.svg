@@ -1,6 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="146" height="30" viewBox="0 0 146 30" role="img" aria-label="Mendeley Data">
-  <title>Mendeley Data</title>
-  <rect width="146" height="30" rx="7" fill="#08776c"/>
-  <path d="M7 9C7 5 21 5 21 9V20C21 24 7 24 7 20ZM7 9C7 13 21 13 21 9M7 14C7 18 21 18 21 14" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate(2 0)"/>
-  <text x="85.0" y="20" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="white">Mendeley Data</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="102" height="20" role="img" aria-label="data Mendeley">
+  <title>data Mendeley</title>
+  <clipPath id="badge"><rect width="102" height="20" rx="3"/></clipPath>
+  <g clip-path="url(#badge)">
+    <rect width="102" height="20" fill="#555"/>
+    <rect x="38" width="64" height="20" fill="#316c91"/>
+  </g>
+  <g font-family="Verdana,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#fff">
+    <text x="19.0" y="14">data</text>
+    <text x="70.0" y="14">Mendeley</text>
+  </g>
 </svg>
