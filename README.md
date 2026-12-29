@@ -10,15 +10,15 @@ Department of Smart City, Catholic Kwandong University, Republic of Korea<br>
 
 ## Research Objective
 
-본 연구에서는 기존 등각예측 기법인 Split CP와 ResCP를 비교하여 어떠한 상황에서 예측구간이 실제 관측값을 포함하지 못하는지, 두 기법의 성능 차이가 언제부터 나타나는지 살펴봅니다. 또한 최근 예측 오차를 반영하는 효과와 과거 오차의 유사도에 따른 가중치 부여 효과를 구분하기 위해 Rolling CP를 함께 비교합니다.
+This study compares Split Conformal Prediction (Split CP) and Reservoir Conformal Prediction (ResCP) to investigate the conditions under which prediction intervals fail to cover observed values and when performance differences between the two methods begin to emerge. Rolling Conformal Prediction (Rolling CP) is also included to distinguish the effects of incorporating recent prediction errors from those of similarity-based weighting of historical errors.
 
-Split CP는 보정 기간에 정한 예측구간의 폭을 그대로 사용합니다. 급격한 변화로 예측 오차가 커질 때 실제 관측값이 예측구간을 얼마나 자주, 얼마나 크게 벗어나는지 확인합니다.
+Split CP maintains the prediction interval width determined during the calibration period. We examine the frequency and magnitude of deviations beyond the prediction interval when abrupt changes lead to larger prediction errors.
 
-ResCP는 Split CP와 달리 예측할 때마다 예측구간을 새로 정합니다. 이때 예측 오차의 흐름이 최근과 비슷했던 과거 시점을 찾아 당시 예측에서 발생한 오차에 더 큰 가중치를 부여합니다. 이 방식이 구간 폭을 고정하는 Split CP의 한계를 얼마나 보완하는지 살펴봅니다.
+Unlike Split CP, ResCP constructs a new prediction interval at each forecasting step. It assigns greater weights to historical prediction errors associated with temporal error patterns similar to those observed recently. We investigate the extent to which this approach addresses the limitations of the fixed interval width used in Split CP.
 
-Rolling CP는 ResCP와 달리 최근에 확인된 예측 오차에 동일한 가중치를 부여하여 예측구간을 조정합니다. 해당 기법을 추가로 비교하여 최근 예측 오차를 반영하는 것만으로도 Split CP의 한계를 얼마나 보완할 수 있는지 살펴보고, 유사도에 따른 가중치 부여가 예측구간 형성에 어떠한 영향을 미치는지 확인합니다.
+Unlike ResCP, Rolling CP adjusts prediction intervals by assigning equal weights to recently observed prediction errors. By including Rolling CP in the comparison, we examine the extent to which incorporating recent prediction errors alone addresses the limitations of Split CP and assess how similarity-based weighting influences prediction interval construction.
 
-스마트팜 환경 예측의 신뢰성 향상에 기여하고자 실내농장에서 수집한 상대습도 데이터를 활용하여, 급격한 환경 변화에서 각 기법이 보이는 한계와 그 원인을 분석합니다.
+To contribute to improving the reliability of environmental forecasting in smart farming, we use relative humidity data collected from an indoor farm to investigate the limitations of each method and their underlying causes under abrupt environmental changes.
 
 ## 연구 흐름
 
