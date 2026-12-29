@@ -1,9 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="146" height="26" role="img" aria-label="Mendeley Data v1">
-  <title>Mendeley Data v1</title>
-  <rect width="146" height="26" rx="5" fill="#087f73"/>
-  <path d="M5 0H111V26H5Q0 26 0 21V5Q0 0 5 0Z" fill="#293747"/>
-  <g fill="white" font-family="Verdana,Arial,sans-serif" font-size="12" text-anchor="middle">
-    <text x="55.5" y="17">Mendeley Data</text>
-    <text x="128.5" y="17">v1</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="146" height="30" viewBox="0 0 146 30" role="img" aria-label="Mendeley Data">
+  <title>Mendeley Data</title>
+  <rect width="146" height="30" rx="7" fill="#08776c"/>
+  <path d="M7 9C7 5 21 5 21 9V20C21 24 7 24 7 20ZM7 9C7 13 21 13 21 9M7 14C7 18 21 18 21 14" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate(2 0)"/>
+  <text x="85.0" y="20" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="white">Mendeley Data</text>
 </svg>

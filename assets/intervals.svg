@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="105" height="30" viewBox="0 0 105 30" role="img" aria-label="Intervals">
+  <title>Intervals</title>
+  <rect width="105" height="30" rx="7" fill="#245780"/>
+  <path d="M6 9H22M6 21H22M7 16L12 13L17 17L22 14" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate(2 0)"/>
+  <text x="64.5" y="20" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="white">Intervals</text>
+</svg>

@@ -1,10 +1,22 @@
-<h1 align="center">실내농장 상대습도 예측구간 비교</h1>
+<p align="center">
+  <img src="assets/header.svg" width="100%" alt="실내농장 상대습도 예측구간 비교 — Split CP, Rolling CP, ResCP">
+</p>
+
+<p align="center">
+  재배 주기 <strong>4개</strong> &nbsp; | &nbsp; 예측 시간 <strong>10분~2시간</strong> &nbsp; | &nbsp; 목표 포함률 <strong>90%</strong> &nbsp; | &nbsp; 비교 조건 <strong>192개</strong>
+</p>
 
 <p align="center">
   <a href="https://doi.org/10.17632/rmvgvkg8vn.1"><img alt="Mendeley Data v1 원본 데이터" src="assets/dataset.svg"></a>
   <a href="inspect_data.py"><img alt="전처리 코드" src="assets/preprocess.svg"></a>
   <a href="make_windows.py"><img alt="예측 표본 생성 코드" src="assets/windows.svg"></a>
   <a href="predict_svr.py"><img alt="SVR 예측 코드" src="assets/svr.svg"></a>
+  <a href="run_intervals.py"><img alt="예측구간 계산 코드" src="assets/intervals.svg"></a>
+  <a href="results/"><img alt="실험 결과 CSV" src="assets/results.svg"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/lsngmin">@lsngmin</a>
 </p>
 
 ## 연구 목적
