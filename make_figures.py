@@ -170,6 +170,11 @@ def heatmaps(rows):
     for ax, metric in zip(axes, ["mae", "rmse"]):
         values = scores.loc["test", metric].unstack().loc[STEPS, STEPS].to_numpy()
         mesh = ax.pcolormesh(values, cmap=ramp, linewidth=2, edgecolors="white")
+        scale = ax.inset_axes([.08, -.31, .84, .045])
+        ticks = np.linspace(*mesh.get_clim(), 3)
+        bar = fig.colorbar(mesh, cax=scale, orientation="horizontal", ticks=ticks, format="%.3f")
+        bar.outline.set_visible(False)
+        scale.tick_params(labelsize=10, pad=4)
         for (i, j), val in np.ndenumerate(values):
             best = val == values[:, j].min()
             ax.text(j+.5, i+.5, f"{val:.3f}", ha="center", va="center",

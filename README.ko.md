@@ -161,7 +161,7 @@ W_i &= (U_i-L_i)+20\max\{L_i-y_i,\;0,\;y_i-U_i\} \\
 
 Split CP와 Rolling CP는 각 조건에서 한 번씩 실행했습니다. ResCP는 무작위 초기화에 따른 성능 차이를 고려하여 각 조건에서 시드를 0부터 4까지 바꿔 가며 5회 실행했습니다. 5회에 걸쳐 산출한 포함률, 평균 구간 폭, Winkler 점수를 각각 평균해 해당 조건의 결과로 사용했습니다. ResCP의 반복 실험을 포함한 전체 실행 횟수는 448회입니다.
 
-#### Split CP &nbsp; <a href="https://arxiv.org/pdf/1604.04173#page=10" title="Lei et al. — Distribution-Free Predictive Inference for Regression, Algorithm 2"><img align="middle" alt="Split CP 참고 논문" src="assets/split-cp-paper.svg"></a>
+#### Split CP &emsp;&hairsp;&nbsp; <a href="https://arxiv.org/pdf/1604.04173#page=10" title="Lei et al. — Distribution-Free Predictive Inference for Regression, Algorithm 2"><img align="top" height="22" alt="Split CP 참고 논문" src="assets/split-cp-paper.svg"></a>
 
 보정 기간의 절대오차 $n$개를 작은 값부터 정렬하고, $k$번째 절대오차를 보정 분위수 $q$로 사용했습니다. 목표 포함률이 90%이므로 $\alpha=0.1$로 설정했습니다.
 
@@ -176,7 +176,7 @@ k=\lceil(n+1)(1-\alpha)\rceil
 C_t=[\hat{y}_t-q,\;\hat{y}_t+q]
 ```
 
-#### Rolling CP &nbsp; <a href="https://arxiv.org/pdf/2511.13608#page=8" title="Stocker et al. — A Gentle Introduction to Conformal Time Series Forecasting, sliding window"><img align="middle" alt="Rolling CP 참고 논문" src="assets/rolling-cp-paper.svg"></a>
+#### Rolling CP &nbsp; <a href="https://arxiv.org/pdf/2511.13608#page=8" title="Stocker et al. — A Gentle Introduction to Conformal Time Series Forecasting, sliding window"><img align="top" height="22" alt="Rolling CP 참고 논문" src="assets/rolling-cp-paper.svg"></a>
 
 새로운 예측 오차를 확인할 때마다 가장 오래된 오차를 제외하고 최근 276개의 절대오차 중 250번째 값을 다시 구했습니다. 예측 시점 $t$에 적용한 보정 분위수를 $q_t$로 나타냈습니다.
 
@@ -184,7 +184,7 @@ C_t=[\hat{y}_t-q,\;\hat{y}_t+q]
 C_t=[\hat{y}_t-q_t,\;\hat{y}_t+q_t]
 ```
 
-#### ResCP &nbsp; <a href="https://arxiv.org/html/2510.05060v3" title="ResCP v3"><img align="middle" alt="ResCP 원논문" src="assets/paper.svg"></a> <a href="https://github.com/RobertoNeglia/reservoir-conformal-prediction/tree/1d8e560b77890ee1fc7acad591d33b7b3e4b694f/reservoir_conformal_prediction"><img align="middle" alt="검토한 공식 코드" src="assets/source.svg"></a>
+#### ResCP &emsp;&ensp;&thinsp;&thinsp;&nbsp; <a href="https://arxiv.org/html/2510.05060v3" title="ResCP v3"><img align="top" height="22" alt="ResCP 원논문" src="assets/paper.svg"></a> <a href="https://github.com/RobertoNeglia/reservoir-conformal-prediction/tree/1d8e560b77890ee1fc7acad591d33b7b3e4b694f/reservoir_conformal_prediction"><img align="top" height="22" alt="검토한 공식 코드" src="assets/source.svg"></a>
 
 원논문 3.1절과 부록 C를 공식 코드의 `run_RExCP_sampling.py`, `src/reservoir_conformal_residual_sampler.py`, `configs/sampler/beijing_rnn.yaml`과 대조했습니다. 원논문을 참고해 리저버 크기와 연결 비율, 활성화 함수를 정하고 잡음은 추가하지 않았습니다. 모든 실험 조건에서 Table 6의 설정을 유지했습니다.
 
@@ -222,9 +222,7 @@ C_t=[\hat{y}_t+Q_t(\beta_t),\;\hat{y}_t+Q_t(\beta_t+0.9)]
 
 따라서 ResCP에서는 SVR 예측값에서 하한과 상한까지의 거리가 서로 다를 수 있습니다. 실제 포함률이 목표인 90%에 도달했는지는 평가 기간의 관측값으로 확인했습니다.
 
-## SVR 예측 결과
-
-  <a href="results/svr_metrics.csv"><img alt="조건별 예측 오차 요약" src="assets/metrics.svg"></a>
+## SVR 예측 결과 &nbsp;<a href="results/svr_metrics.csv" title="조건별 SVR 예측 오차 CSV"><img align="top" height="42" alt="SVR 예측 오차 CSV" src="assets/csv.svg"></a>
 
 각 조건에서 처음 4일의 데이터로 SVR을 학습한 뒤 같은 모델로 보정 기간과 평가 기간의 습도를 예측했습니다. 64개 조건에서 각각 276번씩 예측해 **보정용 17,664건과 평가용 17,664건**을 만들었습니다.
 
@@ -232,13 +230,19 @@ C_t=[\hat{y}_t+Q_t(\beta_t),\;\hat{y}_t+Q_t(\beta_t+0.9)]
 
 **Fig. 4. 과거 기록의 길이와 예측 시간에 따른 평가 오차** &nbsp; <a href="figures/fig04_errors.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 4 PDF"></a> <a href="results/input_horizon.csv"><img align="middle" src="assets/csv.svg" alt="그림 4 수치 CSV"></a>
 
-행은 과거 기록의 길이, 열은 예측 시점을 나타냅니다. 각 칸은 네 재배 주기에서 얻은 1,104건을 합친 결과입니다. 두 그림은 각각 색상 범위가 다르며, 주황색 테두리는 각 열에서 오차가 가장 작은 값입니다.
+행은 입력 길이, 열은 예측 시간을 나타냅니다. 각 칸은 네 재배 주기에서 얻은 예측값 1,104개를 바탕으로 산출한 결과입니다. 주황색 테두리는 각 예측 시간에서 오차가 가장 작은 입력 길이를 나타냅니다.
 
-10분 뒤를 예측할 때는 **최근 30분**을 사용한 경우 두 지표 모두 가장 낮았습니다. 2시간 뒤를 예측할 때는 최근 1시간을 사용하면 MAE가, 최근 2시간을 사용하면 RMSE가 가장 낮았습니다.
+색상 범위는 MAE가 0.456%p에서 1.371%p, RMSE가 1.174%p에서 2.860%p입니다. 각 그림에서 색이 진할수록 오차가 크며, 같은 색이라도 두 그림에서 나타내는 오차의 크기는 다릅니다.
 
-특히 10분 뒤 예측에서 최근 30분을 썼을 때 MAE가 가장 낮았던 주기는 **T2**뿐이었습니다. 나머지 세 주기에서는 최근 1시간을 썼을 때 더 낮았습니다. T2에서 두 입력의 차이가 커서 전체 평균의 순서가 바뀌었습니다.
+16개 조합 중 **최근 30분의 데이터를 입력해 10분 뒤의 상대습도를 예측했을 때** 네 재배 주기의 전체 MAE와 RMSE가 각각 0.456%p와 1.174%p로 가장 낮았습니다. 2시간 뒤를 예측할 때는 1시간 입력에서 MAE가, 2시간 입력에서 RMSE가 가장 낮았습니다.
 
-> 전체 평균만 보고 최근 30분을 쓰기로 했다면, 나머지 세 주기에서 1시간을 썼을 때 오차가 더 작았다는 점을 놓쳤을 거예요.
+10분 뒤 예측을 재배 주기별로 살펴보면 T1, T3, T4에서는 1시간 입력의 MAE가 가장 낮았습니다. 반면 T2에서는 30분 입력의 MAE가 1시간 입력보다 0.132%p 낮았습니다. 이 차이가 나머지 세 주기에서 1시간 입력으로 줄어든 오차의 합보다 커서, 네 주기의 평균 MAE는 30분 입력이 1시간 입력보다 약 0.008%p 낮았습니다.
+
+네 재배 주기에서 네 가지 예측 시간별로 입력 길이를 비교한 결과, 16개 경우 중 8개에서 1시간 입력의 MAE가 가장 낮았습니다.
+
+> 본 연구와 같이 학습 기간이 재배 주기당 4일로 제한된 환경에서 10분 뒤의 상대습도를 예측할 때는 **최근 1시간의 데이터를 입력하는 방식**을 우선 고려할 수 있습니다. 30분 입력과의 평균 MAE 차이가 작고, 네 재배 주기 중 세 주기에서 1시간 입력의 MAE가 가장 낮았기 때문입니다.
+
+이후 등각예측 실험에서는 입력 길이와 예측 시간에 따라 각 보정 기법의 성능이 어떻게 달라지는지 확인하기 위해 16개 조합을 모두 사용했습니다.
 
 ## 예측 오차 분석
 

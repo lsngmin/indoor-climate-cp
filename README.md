@@ -161,7 +161,7 @@ We generated SVR forecasts for each combination of crop cycle, lookback window, 
 
 We ran Split CP and Rolling CP once per combination. To account for variation in random initialization, we ran ResCP five times per combination using seeds 0 through 4. We averaged coverage, mean interval width, and the Winkler score separately across the five runs. In total, we performed 448 runs.
 
-#### Split CP &nbsp; <a href="https://arxiv.org/pdf/1604.04173#page=10" title="Lei et al. — Distribution-Free Predictive Inference for Regression, Algorithm 2"><img align="middle" alt="Split CP reference paper" src="assets/split-cp-paper.svg"></a>
+#### Split CP &emsp;&hairsp;&nbsp; <a href="https://arxiv.org/pdf/1604.04173#page=10" title="Lei et al. — Distribution-Free Predictive Inference for Regression, Algorithm 2"><img align="top" height="22" alt="Split CP reference paper" src="assets/split-cp-paper.svg"></a>
 
 We sorted the $n$ absolute calibration errors in ascending order and used the $k$th smallest error as the calibration quantile $q$. For 90% target coverage, we set $\alpha=0.1$.
 
@@ -176,7 +176,7 @@ The calibration quantile was the 250th smallest of the 276 absolute calibration 
 C_t=[\hat{y}_t-q,\;\hat{y}_t+q]
 ```
 
-#### Rolling CP &nbsp; <a href="https://arxiv.org/pdf/2511.13608#page=8" title="Stocker et al. — A Gentle Introduction to Conformal Time Series Forecasting, sliding window"><img align="middle" alt="Rolling CP reference paper" src="assets/rolling-cp-paper.svg"></a>
+#### Rolling CP &nbsp; <a href="https://arxiv.org/pdf/2511.13608#page=8" title="Stocker et al. — A Gentle Introduction to Conformal Time Series Forecasting, sliding window"><img align="top" height="22" alt="Rolling CP reference paper" src="assets/rolling-cp-paper.svg"></a>
 
 Whenever a new forecast error became available, we dropped the oldest error and recomputed the 250th smallest absolute error among the most recent 276. We denote the resulting calibration quantile at forecast time $t$ by $q_t$.
 
@@ -184,7 +184,7 @@ Whenever a new forecast error became available, we dropped the oldest error and 
 C_t=[\hat{y}_t-q_t,\;\hat{y}_t+q_t]
 ```
 
-#### ResCP &nbsp; <a href="https://arxiv.org/html/2510.05060v3" title="ResCP v3"><img align="middle" alt="Original ResCP paper" src="assets/paper.svg"></a> <a href="https://github.com/RobertoNeglia/reservoir-conformal-prediction/tree/1d8e560b77890ee1fc7acad591d33b7b3e4b694f/reservoir_conformal_prediction"><img align="middle" alt="Official implementation" src="assets/source.svg"></a>
+#### ResCP &emsp;&ensp;&thinsp;&thinsp;&nbsp; <a href="https://arxiv.org/html/2510.05060v3" title="ResCP v3"><img align="top" height="22" alt="Original ResCP paper" src="assets/paper.svg"></a> <a href="https://github.com/RobertoNeglia/reservoir-conformal-prediction/tree/1d8e560b77890ee1fc7acad591d33b7b3e4b694f/reservoir_conformal_prediction"><img align="top" height="22" alt="Official implementation" src="assets/source.svg"></a>
 
 We compared Section 3.1 and Appendix C of the original paper with `run_RExCP_sampling.py`, `src/reservoir_conformal_residual_sampler.py`, and `configs/sampler/beijing_rnn.yaml` in the official implementation. We followed the paper’s settings for reservoir size, connectivity, and activation function and added no noise. We kept the settings in Table 6 fixed across conditions.
 
@@ -222,9 +222,7 @@ C_t=[\hat{y}_t+Q_t(\beta_t),\;\hat{y}_t+Q_t(\beta_t+0.9)]
 
 The resulting interval can extend different distances above and below the SVR forecast. We used the test observations to assess whether empirical coverage reached the 90% target.
 
-## SVR 예측 결과
-
-  <a href="results/svr_metrics.csv"><img alt="조건별 예측 오차 요약" src="assets/metrics.svg"></a>
+## SVR 예측 결과 &nbsp;<a href="results/svr_metrics.csv" title="조건별 SVR 예측 오차 CSV"><img align="top" height="42" alt="SVR 예측 오차 CSV" src="assets/csv.svg"></a>
 
 각 조건에서 처음 4일의 데이터로 SVR을 학습한 뒤 같은 모델로 보정 기간과 평가 기간의 습도를 예측했습니다. 64개 조건에서 각각 276번씩 예측해 **보정용 17,664건과 평가용 17,664건**을 만들었습니다.
 
@@ -232,13 +230,19 @@ The resulting interval can extend different distances above and below the SVR fo
 
 **Fig. 4. 과거 기록의 길이와 예측 시간에 따른 평가 오차** &nbsp; <a href="figures/fig04_errors.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 4 PDF"></a> <a href="results/input_horizon.csv"><img align="middle" src="assets/csv.svg" alt="그림 4 수치 CSV"></a>
 
-행은 과거 기록의 길이, 열은 예측 시점을 나타냅니다. 각 칸은 네 재배 주기에서 얻은 1,104건을 합친 결과입니다. 두 그림은 각각 색상 범위가 다르며, 주황색 테두리는 각 열에서 오차가 가장 작은 값입니다.
+행은 입력 길이, 열은 예측 시간을 나타냅니다. 각 칸은 네 재배 주기에서 얻은 예측값 1,104개를 바탕으로 산출한 결과입니다. 주황색 테두리는 각 예측 시간에서 오차가 가장 작은 입력 길이를 나타냅니다.
 
-10분 뒤를 예측할 때는 **최근 30분**을 사용한 경우 두 지표 모두 가장 낮았습니다. 2시간 뒤를 예측할 때는 최근 1시간을 사용하면 MAE가, 최근 2시간을 사용하면 RMSE가 가장 낮았습니다.
+색상 범위는 MAE가 0.456%p에서 1.371%p, RMSE가 1.174%p에서 2.860%p입니다. 각 그림에서 색이 진할수록 오차가 크며, 같은 색이라도 두 그림에서 나타내는 오차의 크기는 다릅니다.
 
-특히 10분 뒤 예측에서 최근 30분을 썼을 때 MAE가 가장 낮았던 주기는 **T2**뿐이었습니다. 나머지 세 주기에서는 최근 1시간을 썼을 때 더 낮았습니다. T2에서 두 입력의 차이가 커서 전체 평균의 순서가 바뀌었습니다.
+16개 조합 중 **최근 30분의 데이터를 입력해 10분 뒤의 상대습도를 예측했을 때** 네 재배 주기의 전체 MAE와 RMSE가 각각 0.456%p와 1.174%p로 가장 낮았습니다. 2시간 뒤를 예측할 때는 1시간 입력에서 MAE가, 2시간 입력에서 RMSE가 가장 낮았습니다.
 
-> 전체 평균만 보고 최근 30분을 쓰기로 했다면, 나머지 세 주기에서 1시간을 썼을 때 오차가 더 작았다는 점을 놓쳤을 거예요.
+10분 뒤 예측을 재배 주기별로 살펴보면 T1, T3, T4에서는 1시간 입력의 MAE가 가장 낮았습니다. 반면 T2에서는 30분 입력의 MAE가 1시간 입력보다 0.132%p 낮았습니다. 이 차이가 나머지 세 주기에서 1시간 입력으로 줄어든 오차의 합보다 커서, 네 주기의 평균 MAE는 30분 입력이 1시간 입력보다 약 0.008%p 낮았습니다.
+
+네 재배 주기에서 네 가지 예측 시간별로 입력 길이를 비교한 결과, 16개 경우 중 8개에서 1시간 입력의 MAE가 가장 낮았습니다.
+
+> 본 연구와 같이 학습 기간이 재배 주기당 4일로 제한된 환경에서 10분 뒤의 상대습도를 예측할 때는 **최근 1시간의 데이터를 입력하는 방식**을 우선 고려할 수 있습니다. 30분 입력과의 평균 MAE 차이가 작고, 네 재배 주기 중 세 주기에서 1시간 입력의 MAE가 가장 낮았기 때문입니다.
+
+이후 등각예측 실험에서는 입력 길이와 예측 시간에 따라 각 보정 기법의 성능이 어떻게 달라지는지 확인하기 위해 16개 조합을 모두 사용했습니다.
 
 ## 예측 오차 분석
 
