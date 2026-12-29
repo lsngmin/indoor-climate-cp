@@ -1,0 +1,8 @@
+Parameter,Setting
+Forecasting model,SVR
+Input,"Relative humidity over the past 10, 30, 60 or 120 minutes"
+Forecast horizon,"10, 30, 60 or 120 minutes ahead"
+Target,Mean relative humidity over the 10 minutes ending at the target time
+Methods,"Split CP, Rolling CP, ResCP"
+Target coverage,90%
+Metrics,"PICP, MPIW, Winkler score"

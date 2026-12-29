@@ -1,0 +1,5 @@
+Metric,Split CP,Rolling CP,ResCP
+Overall coverage,89.78%,90.13%,86.47%
+Overall mean width (pp),5.41,5.40,3.89
+Mean distance below lower bound before rebound (pp),6.38,7.60,8.93
+Upper misses after rebound,52.17%,35.87%,84.13%

@@ -1,0 +1,5 @@
+Horizon,Split CP,Rolling CP,ResCP,Best method,Min. score
+10 min,89.50%,90.35%,87.59%,ResCP,5.69
+30 min,89.34%,90.12%,87.27%,ResCP,10.20
+1 h,91.16%,90.64%,87.24%,ResCP,12.20
+2 h,92.33%,92.36%,88.67%,Split CP,13.40

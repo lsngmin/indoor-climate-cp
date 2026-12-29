@@ -27,9 +27,40 @@ STEPS = [1, 3, 6, 12]
 LABELS = ["10 min", "30 min", "1 h", "2 h"]
 
 
+CAPTIONS = {
+    1: "Experimental workflow",
+    2: "Relative humidity across four crop cycles",
+    3: "Validation errors of the five forecasting models",
+    4: "Test errors by lookback window and forecast horizon",
+    5: "Distributions of signed and absolute forecast errors by horizon",
+    6: "Autocorrelation of signed and absolute forecast errors by lag",
+    7: "Mean absolute error by hour of observation",
+    8: "Coverage, mean interval width and Winkler score by forecast horizon",
+    9: "Calibration performance by lookback window and forecast horizon",
+    10: "Coverage and direction of interval misses from 23:00 to 23:59",
+    11: "Observed humidity and two-hour prediction intervals on the first test night of each crop cycle",
+    12: "Coverage by direction of humidity change over 30 minutes",
+    13: "Coverage gains and losses when switching from Split CP to Rolling CP",
+    14: "Width of two-hour prediction intervals before and after a humidity drop",
+    15: "Coverage and distances from the SVR forecast to the interval bounds before and after rebound",
+    16: "Post-rebound performance under alternative interval calibration settings",
+}
+
+
 def export(fig, name):
     for fmt in ["svg", "pdf"]:
         path = OUT / f"{name}.{fmt}"
+        if fmt == "pdf":
+            number = int(name[3:5])
+            caption = f"Fig. {number}. {CAPTIONS[number]}"
+            fig.canvas.draw()
+            box = fig.get_tightbbox(fig.canvas.get_renderer())
+            width, height = fig.get_size_inches()
+            fig.text((box.x0 + box.width/2)/width, (box.y0-.20)/height,
+                     caption, ha="center", va="top", family="STIXGeneral", fontsize=13)
+            fig.savefig(path, bbox_inches="tight", pad_inches=.18,
+                        metadata={"Title": caption, "Author": "SeungMin Lee"})
+            continue
         fig.savefig(path, bbox_inches="tight", pad_inches=.18)
         if fmt == "svg":
             lines = path.read_text(encoding="utf-8").splitlines()

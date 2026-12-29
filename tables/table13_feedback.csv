@@ -1,0 +1,4 @@
+Method,Coverage Standard → delayed,Width (pp) Standard → delayed,Winkler score Standard → delayed
+Split CP,89.54% → 89.54%,2.80 → 2.80,6.47 → 6.47
+Rolling CP,90.41% → 89.96%,2.86 → 2.88,6.52 → 6.63
+ResCP,87.64% → 87.29%,1.81 → 2.18,5.70 → 6.50
