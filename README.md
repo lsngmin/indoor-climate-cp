@@ -6,7 +6,7 @@
 Department of Smart City, Catholic Kwandong University, Republic of Korea<br>
 *Project work in food technology and smart farming*
 
-[![Mendeley Data 원본 데이터](assets/dataset.svg)](https://doi.org/10.17632/rmvgvkg8vn.1) [![예측구간 비교 코드](assets/intervals.svg)](run_intervals.py) [![전체 실험 결과 CSV](assets/results.svg)](results/) [![전체 그림 SVG 및 PDF](assets/figures.svg)](figures/)
+[![Mendeley Data 원본 데이터](assets/dataset.svg)](https://doi.org/10.17632/rmvgvkg8vn.1) [![예측구간 비교 코드](assets/intervals.svg)](run_intervals.py) [![전체 실험 결과 CSV](assets/results.svg)](results/) [![전체 그림 SVG 및 PDF](assets/figures.svg)](figures/) [![코드 MIT 및 연구 자료 CC BY 4.0](assets/license.svg)](#라이선스)
 
 한 실내농장에서 네 재배 주기 동안 측정한 상대습도로 10분, 30분, 1시간, 2시간 뒤의 90% 예측구간을 비교했습니다.
 
@@ -661,3 +661,16 @@ CSV에서 `lookback`과 `horizon`의 단위는 10분입니다. `horizon_minutes`
 상세 파일에서 `origin`은 예측한 시각이고 `target_time`은 실제값을 확인한 시각입니다. `residual`은 실제값에서 예측값을 뺀 값입니다. 양수이면 실제 습도가 예측보다 높았습니다.
 
 </details>
+
+## 라이선스
+
+| 대상 | 적용 라이선스 |
+|:---|:---|
+| 직접 작성한 Python 코드 | [MIT](LICENSE) |
+| 직접 작성한 연구 문서와 그림, 분석 결과 | [CC BY 4.0](LICENSE-CC-BY-4.0.txt) |
+
+연구 자료를 재사용할 때는 [SeungMin Lee의 이 저장소](https://github.com/lsngmin/indoor-climate-cp)와 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)을 출처로 표시하고, 수정했다면 변경 사항을 밝혀 주세요.
+
+원본 데이터는 Jean Pompeo가 2023년에 [Mendeley Data에 공개한 자료](https://doi.org/10.17632/rmvgvkg8vn.1)입니다. 원저자의 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)이 적용됩니다. 이 연구에서는 상대습도 측정값을 10분 단위로 평균 낸 뒤 재배 주기별로 구간을 골라 분석했습니다.
+
+ResCP 구현에 참고한 [Roberto Neglia의 공식 코드](https://github.com/RobertoNeglia/reservoir-conformal-prediction/tree/1d8e560b77890ee1fc7acad591d33b7b3e4b694f)는 MIT로 공개돼 있습니다. [원 저작권 고지와 라이선스](third-party/ResCP-LICENSE.txt)를 함께 제공합니다.

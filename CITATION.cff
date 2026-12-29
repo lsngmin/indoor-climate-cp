@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this research software, please cite it using the metadata below."
 type: software
+license: MIT
 title: >-
   Multi-Horizon Conformal Prediction for Indoor Farm Relative Humidity Forecasting:
   A Comparative Empirical Analysis of Temporal Miscalibration, Directional Miscoverage,
