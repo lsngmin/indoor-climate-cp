@@ -161,7 +161,7 @@ W_i &= (U_i-L_i)+20\max\{L_i-y_i,\;0,\;y_i-U_i\} \\
 
 Split CP와 Rolling CP는 각 조건에서 한 번씩 실행했습니다. ResCP는 무작위 초기화에 따른 성능 차이를 고려하여 각 조건에서 시드를 0부터 4까지 바꿔 가며 5회 실행했습니다. 5회에 걸쳐 산출한 포함률, 평균 구간 폭, Winkler 점수를 각각 평균해 해당 조건의 결과로 사용했습니다. ResCP의 반복 실험을 포함한 전체 실행 횟수는 448회입니다.
 
-#### Split CP
+#### Split CP &nbsp; <a href="https://arxiv.org/pdf/1604.04173#page=10" title="Lei et al. — Distribution-Free Predictive Inference for Regression, Algorithm 2"><img align="middle" alt="Split CP 참고 논문" src="assets/split-cp-paper.svg"></a>
 
 보정 기간의 절대오차 $n$개를 작은 값부터 정렬하고, $k$번째 절대오차를 보정 분위수 $q$로 사용했습니다. 목표 포함률이 90%이므로 $\alpha=0.1$로 설정했습니다.
 
@@ -176,7 +176,7 @@ k=\lceil(n+1)(1-\alpha)\rceil
 C_t=[\hat{y}_t-q,\;\hat{y}_t+q]
 ```
 
-#### Rolling CP
+#### Rolling CP &nbsp; <a href="https://arxiv.org/pdf/2511.13608#page=8" title="Stocker et al. — A Gentle Introduction to Conformal Time Series Forecasting, sliding window"><img align="middle" alt="Rolling CP 참고 논문" src="assets/rolling-cp-paper.svg"></a>
 
 새로운 예측 오차를 확인할 때마다 가장 오래된 오차를 제외하고 최근 276개의 절대오차 중 250번째 값을 다시 구했습니다. 예측 시점 $t$에 적용한 보정 분위수를 $q_t$로 나타냈습니다.
 
@@ -184,10 +184,7 @@ C_t=[\hat{y}_t-q,\;\hat{y}_t+q]
 C_t=[\hat{y}_t-q_t,\;\hat{y}_t+q_t]
 ```
 
-#### ResCP
-
-  <a href="https://arxiv.org/html/2510.05060v3"><img alt="ResCP 원논문" src="assets/paper.svg"></a>
-  <a href="https://github.com/RobertoNeglia/reservoir-conformal-prediction/tree/1d8e560b77890ee1fc7acad591d33b7b3e4b694f/reservoir_conformal_prediction"><img alt="검토한 공식 코드" src="assets/source.svg"></a>
+#### ResCP &nbsp; <a href="https://arxiv.org/html/2510.05060v3" title="ResCP v3"><img align="middle" alt="ResCP 원논문" src="assets/paper.svg"></a> <a href="https://github.com/RobertoNeglia/reservoir-conformal-prediction/tree/1d8e560b77890ee1fc7acad591d33b7b3e4b694f/reservoir_conformal_prediction"><img align="middle" alt="검토한 공식 코드" src="assets/source.svg"></a>
 
 원논문 3.1절과 부록 C를 공식 코드의 `run_RExCP_sampling.py`, `src/reservoir_conformal_residual_sampler.py`, `configs/sampler/beijing_rnn.yaml`과 대조했습니다. 원논문을 참고해 리저버 크기와 연결 비율, 활성화 함수를 정하고 잡음은 추가하지 않았습니다. 모든 실험 조건에서 Table 6의 설정을 유지했습니다.
 

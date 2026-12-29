@@ -161,7 +161,7 @@ We generated SVR forecasts for each combination of crop cycle, lookback window, 
 
 We ran Split CP and Rolling CP once per combination. To account for variation in random initialization, we ran ResCP five times per combination using seeds 0 through 4. We averaged coverage, mean interval width, and the Winkler score separately across the five runs. In total, we performed 448 runs.
 
-#### Split CP
+#### Split CP &nbsp; <a href="https://arxiv.org/pdf/1604.04173#page=10" title="Lei et al. — Distribution-Free Predictive Inference for Regression, Algorithm 2"><img align="middle" alt="Split CP reference paper" src="assets/split-cp-paper.svg"></a>
 
 We sorted the $n$ absolute calibration errors in ascending order and used the $k$th smallest error as the calibration quantile $q$. For 90% target coverage, we set $\alpha=0.1$.
 
@@ -176,7 +176,7 @@ The calibration quantile was the 250th smallest of the 276 absolute calibration 
 C_t=[\hat{y}_t-q,\;\hat{y}_t+q]
 ```
 
-#### Rolling CP
+#### Rolling CP &nbsp; <a href="https://arxiv.org/pdf/2511.13608#page=8" title="Stocker et al. — A Gentle Introduction to Conformal Time Series Forecasting, sliding window"><img align="middle" alt="Rolling CP reference paper" src="assets/rolling-cp-paper.svg"></a>
 
 Whenever a new forecast error became available, we dropped the oldest error and recomputed the 250th smallest absolute error among the most recent 276. We denote the resulting calibration quantile at forecast time $t$ by $q_t$.
 
@@ -184,10 +184,7 @@ Whenever a new forecast error became available, we dropped the oldest error and 
 C_t=[\hat{y}_t-q_t,\;\hat{y}_t+q_t]
 ```
 
-#### ResCP
-
-  <a href="https://arxiv.org/html/2510.05060v3"><img alt="Original ResCP paper" src="assets/paper.svg"></a>
-  <a href="https://github.com/RobertoNeglia/reservoir-conformal-prediction/tree/1d8e560b77890ee1fc7acad591d33b7b3e4b694f/reservoir_conformal_prediction"><img alt="Official implementation" src="assets/source.svg"></a>
+#### ResCP &nbsp; <a href="https://arxiv.org/html/2510.05060v3" title="ResCP v3"><img align="middle" alt="Original ResCP paper" src="assets/paper.svg"></a> <a href="https://github.com/RobertoNeglia/reservoir-conformal-prediction/tree/1d8e560b77890ee1fc7acad591d33b7b3e4b694f/reservoir_conformal_prediction"><img align="middle" alt="Official implementation" src="assets/source.svg"></a>
 
 We compared Section 3.1 and Appendix C of the original paper with `run_RExCP_sampling.py`, `src/reservoir_conformal_residual_sampler.py`, and `configs/sampler/beijing_rnn.yaml` in the official implementation. We followed the paper’s settings for reservoir size, connectivity, and activation function and added no noise. We kept the settings in Table 6 fixed across conditions.
 
