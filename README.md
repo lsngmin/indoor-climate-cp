@@ -24,33 +24,35 @@ To contribute to improving the reliability of environmental forecasting in smart
 
 ![From humidity readings to prediction intervals and evaluation](figures/fig01_workflow.svg)
 
-**Fig. 1. 상대습도 예측과 등각예측 기법의 비교 과정** &nbsp; <a href="figures/fig01_workflow.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 1 PDF"></a>
+**Fig. 1. Workflow for forecasting relative humidity and comparing conformal prediction methods** &nbsp; <a href="figures/fig01_workflow.pdf"><img align="middle" src="assets/pdf.svg" alt="Figure 1 PDF"></a>
 
-세 보정 기법 아래의 막대 높이는 각 기법이 과거 오차에 부여하는 상대적인 가중치를 예시로 보여줍니다.
+The bar heights illustrate the relative weights each calibration method assigns to past forecast errors.
 
-세 보정 기법 모두 SVR 모델의 예측 오차를 사용합니다. 본 연구에서는 입력 변수의 구성에 따른 영향을 최소화하고 보정 기법에 따른 차이를 확인하기 위해 단변량 시계열 예측을 수행했습니다. 실제 관측값과 SVR 예측값의 차이로 잔차를 산정하고, 이를 바탕으로 각 보정 기법에 따라 예측구간을 산출합니다.
+All three methods use forecast errors from the same support vector regression (SVR) model. We used a univariate time series of relative humidity to keep the input variable fixed across methods. We calculated each residual by subtracting the SVR forecast from the observed value. Each method then used the available residuals to construct prediction intervals.
 
-| 방법 | 보정 방식 |
+| Method | Calibration strategy |
 |:---|:---|
-| **Split&nbsp;CP** | 보정 기간에 정한 구간 폭을 그대로 사용합니다. |
-| **Rolling&nbsp;CP** | 최근 예측 오차에 같은 가중치를 부여합니다. |
-| **ResCP** | 오차의 흐름이 최근과 비슷했던 시점의 잔차에 더 큰 가중치를 부여합니다. |
+| **Split&nbsp;CP** | Keeps the interval width fixed at the value determined during calibration. |
+| **Rolling&nbsp;CP** | Assigns equal weight to recent forecast errors. |
+| **ResCP** | Assigns greater weight to past residuals associated with error patterns similar to the current one. |
 
-네 번의 재배 주기에서 과거 입력 길이와 예측 시간을 각각 네 가지로 설정하고 세 가지 보정 기법을 적용해 총 192개 조건에서 비교했습니다.
+We evaluated 192 combinations of four crop cycles, four lookback windows, four forecast horizons, and three calibration methods.
 
 ## 데이터
 
-Pompeo 연구팀이 2023년에 공개한 실내 상추 재배 데이터를 사용합니다. 네 번의 재배 기록 T1, T2, T3, T4에서 상대습도 항목인 `hum_upper`만 사용했습니다. 10분 동안 측정값이 30개 이상일 때만 평균을 계산했고, 기록이 부족한 구간은 비워 뒀습니다.
+본 연구에서는 Pompeo 연구팀이 2023년에 공개한 실내 상추 재배 데이터를 사용했습니다. 단변량 시계열 예측을 수행하기 위해 네 번의 재배 주기 T1, T2, T3, T4에서 상대습도 항목인 `hum_upper`만 사용했습니다.
 
-![재배 주기별 8일간의 상대습도 변화](figures/fig02_humidity.svg)
+원본 데이터는 약 10초 간격으로 측정되어 10분 동안 약 60개의 측정값이 기록됩니다. 일부 구간에서 측정 기록이 누락되어 예상 측정 횟수의 절반인 30회 이상 기록된 경우에만 해당 10분간의 평균을 산출했습니다. 측정값이 30개 미만인 구간은 결측 처리했습니다.
 
-**Fig. 2. 재배 주기별 8일간의 상대습도 변화** &nbsp; <a href="figures/fig02_humidity.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 2 PDF"></a>
+![재배 주기별 상대습도 추이](figures/fig02_humidity.svg)
 
-선은 10분 평균 습도입니다. 흰색은 학습 기간, 연녹색은 보정 기간, 연파란색은 평가 기간입니다. 네 주기 모두 하루 중 습도가 짧은 시간에 크게 떨어지는 구간이 반복됩니다.
+**Fig. 2. 재배 주기별 상대습도 추이** &nbsp; <a href="figures/fig02_humidity.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 2 PDF"></a>
 
-습도가 한동안 일정하다가 짧은 시간에 떨어지는 모습이 눈에 띕니다.
+그림은 재배 주기별로 상대습도의 변화를 보여줍니다. 각 주기의 8일을 학습, 보정, 평가 기간으로 나누고 처음 4일은 학습에, 다음 2일은 보정에, 마지막 2일은 평가에 사용했습니다.
 
-> 오차가 작았던 직전 몇 시간의 기록을 참고하면 습도가 떨어지기 시작할 때 예측구간이 너무 좁을 수 있습니다. 이때는 **습도가 떨어지기 시작한 뒤 얼마 만에 구간이 넓어지는지** 살펴볼 필요가 있습니다.
+> 네 주기 모두 하루 중 짧은 시간에 습도가 크게 떨어지는 모습을 볼 수 있습니다. 하락 원인을 파악하더라도 모델이 하락 시점과 폭을 충분히 학습하지 못하면 이 짧은 구간에서 발생한 오차가 전체 예측 오차의 큰 비중을 차지할 수 있습니다. 작물의 생육에 어떤 영향을 미치는지도 살펴볼 필요가 있습니다.
+>
+> 등각예측에서는 과거 예측 오차를 바탕으로 예측구간을 산출하므로 급격한 환경 변화가 발생할 경우 실제 관측값이 예측구간을 벗어날 수 있습니다. 이때 각 보정 기법이 급격한 변화로 발생한 예측 오차를 얼마나 빠르게 반영하는지 살펴볼 필요가 있습니다.
 
 ## 실험 설정
 
