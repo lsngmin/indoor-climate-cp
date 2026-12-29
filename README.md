@@ -1,5 +1,11 @@
 # Multi-Horizon Conformal Prediction for Indoor Farm Relative Humidity Forecasting: A Comparative Empirical Analysis of Temporal Miscalibration, Directional Miscoverage, and Interval Adaptivity under Abrupt Humidity Transitions
 
+![Zenodo DOI 발급 전](assets/doi.svg) [![인용 정보 CFF](assets/cite.svg)](CITATION.cff)
+
+**SeungMin Lee** &nbsp; [![ORCID 0009-0004-3054-4196](assets/orcid.svg)](https://orcid.org/0009-0004-3054-4196)<br>
+Department of Smart City, Catholic Kwandong University, Republic of Korea<br>
+*Project work in food technology and smart farming*
+
 [![Mendeley Data 원본 데이터](assets/dataset.svg)](https://doi.org/10.17632/rmvgvkg8vn.1) [![예측구간 비교 코드](assets/intervals.svg)](run_intervals.py) [![실험 결과 CSV](assets/results.svg)](results/interval_summary.csv)
 
 한 실내농장에서 네 재배 주기 동안 측정한 상대습도로 10분, 30분, 1시간, 2시간 뒤의 90% 예측구간을 비교했습니다.
