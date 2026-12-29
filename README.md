@@ -86,7 +86,7 @@ On each validation day, we issued 132 forecasts at 10-minute intervals from 00:1
 
 ![Candidate Model Hyperparameters and Input Standardization](tables/table03_hyperparameters.svg)
 
-For ridge regression and SVR, we standardized both training and validation inputs using the mean and standard deviation of each feature in the training fold. The SVR solver uses a convergence tolerance of 0.001 with no iteration limit. It has no learning rate or epoch setting.
+We used the hyperparameters listed in Table 3(b) for each candidate model and kept them fixed across all experimental conditions. For ridge regression and SVR, we standardized the inputs using the mean and standard deviation of each feature in the training data.
 
 ![Forecast Errors by Validation Fold](figures/fig03_models.svg)
 
@@ -106,7 +106,7 @@ We selected SVR as the point forecasting model because it had the lowest overall
 
 ### 실험 조건과 평가 지표
 
-선정된 SVR은 각 재배 주기의 학습 표본 553개를 모두 사용하여 입력 길이와 예측 시간의 조합별로 다시 학습했습니다. 입력 데이터는 학습 데이터의 평균과 표준편차를 이용하여 표준화했습니다. SVR에는 RBF 커널을 사용하고 `C=10`, `epsilon=0.1`, `gamma="scale"`로 설정했습니다.
+선정된 SVR은 Table 3(b)의 설정을 유지한 채 각 재배 주기의 학습 표본 553개를 모두 사용하여 입력 길이와 예측 시간의 조합별로 재학습했습니다.
 
 최종 평가에서는 각 재배 주기의 평가 표본 276개를 사용하여 SVR의 예측 성능과 세 가지 등각예측 기법의 예측구간 성능을 평가했습니다. 나머지 네 가지 후보 모델은 학습 및 검증에만 사용했습니다.
 
