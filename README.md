@@ -1,6 +1,6 @@
 # Multi-Horizon Conformal Prediction for Indoor Farm Relative Humidity Forecasting: A Comparative Empirical Analysis of Temporal Miscalibration, Directional Miscoverage, and Interval Adaptivity under Abrupt Humidity Transitions
 
-![Zenodo DOI 발급 전](assets/doi.svg) [![인용 정보 CFF](assets/cite.svg)](CITATION.cff)
+![Zenodo DOI 발급 전](assets/doi.svg) [![인용 정보 CFF](assets/cite.svg)](CITATION.cff) [![한국어](assets/ko.svg)](README.ko.md)
 
 **SeungMin Lee** &nbsp; <a href="https://orcid.org/0009-0004-3054-4196"><img align="middle" src="assets/orcid.svg" alt="ORCID 0009-0004-3054-4196"></a> <a href="https://scholar.google.com/citations?user=TU0-UfQAAAAJ&amp;hl=ko"><img align="middle" src="assets/scholar.svg" alt="Google Scholar"></a> <a href="mailto:lsngmin@naver.com"><img align="middle" src="assets/email.svg" alt="Email SeungMin Lee"></a><br>
 Department of Smart City, Catholic Kwandong University, Republic of Korea<br>
@@ -19,8 +19,6 @@ ResCP는 Split CP와 달리 예측할 때마다 예측구간을 새로 정합니
 Rolling CP는 ResCP와 달리 최근에 확인된 예측 오차에 동일한 가중치를 부여하여 예측구간을 조정합니다. 해당 기법을 추가로 비교하여 최근 예측 오차를 반영하는 것만으로도 Split CP의 한계를 얼마나 보완할 수 있는지 살펴보고, 유사도에 따른 가중치 부여가 예측구간 형성에 어떠한 영향을 미치는지 확인합니다.
 
 스마트팜 환경 예측의 신뢰성 향상에 기여하고자 실내농장에서 수집한 상대습도 데이터를 활용하여, 급격한 환경 변화에서 각 기법이 보이는 한계와 그 원인을 분석합니다.
-
-[세 방법의 한계와 원인 분석](#세-방법이-함께-놓친-순간과-차이가-난-순간)에서 그림 1부터 10까지의 질문을 다시 짚고, 과거 오차를 고르는 방식과 구간의 폭, 위치를 바꿔 본 결과를 확인할 수 있습니다.
 
 ## 연구 흐름
 
