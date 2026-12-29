@@ -234,15 +234,13 @@ Rows represent lookback windows and columns represent forecast horizons. Each ce
 
 The color scales range from 0.456 to 1.371 percentage points (pp) for MAE and from 1.174 to 2.860 pp for RMSE. Darker shades indicate larger errors within each panel. The same shade represents different error magnitudes across panels.
 
-Of the 16 combinations, **a 30-minute lookback and a 10-minute forecast horizon** yielded the lowest overall MAE (0.456 pp) and RMSE (1.174 pp) across the four cycles. For two-hour forecasts, the one-hour lookback yielded the lowest MAE and the two-hour lookback yielded the lowest RMSE.
+For 10-minute forecasts, the 30-minute lookback yielded an overall MAE of 0.456 pp and an RMSE of 1.174 pp. In T2, its MAE was 0.132 pp lower than that of the one-hour lookback. This difference exceeded the combined reductions in MAE achieved with the one-hour lookback in T1, T3, and T4. For two-hour forecasts, the one-hour lookback yielded the lowest MAE and the two-hour lookback yielded the lowest RMSE.
 
-For 10-minute forecasts, the one-hour lookback had the lowest MAE in T1, T3, and T4. In T2, however, the 30-minute lookback reduced MAE by 0.132 pp relative to the one-hour lookback. This reduction exceeded the combined gains from the one-hour lookback in the other three cycles. As a result, the 30-minute lookback had a lower mean MAE across all four cycles by about 0.008 pp.
-
-Across the four crop cycles and four forecast horizons, the one-hour lookback achieved the lowest MAE in 8 of the 16 comparisons.
-
-> When only four days of training data are available per crop cycle, **a one-hour lookback** is a reasonable starting point for forecasting relative humidity 10 minutes ahead. Its mean MAE differed little from that of the 30-minute lookback, and it yielded the lowest MAE in three of the four cycles.
-
-We retained all 16 combinations in the conformal prediction experiments to examine how each calibration method performed across lookback windows and forecast horizons.
+> In this study, forecasting relative humidity 10 minutes ahead using the previous 30 minutes of data yielded the lowest overall MAE and RMSE. However, the mean MAE for the one-hour lookback differed by only 0.008 pp, and this lookback yielded the lowest MAE in three of the four crop cycles.
+>
+> The one-hour lookback also yielded the lowest MAE in 8 of the 16 combinations of crop cycle and forecast horizon. These results suggest that when training data are limited and consistency across crop cycles is a priority, a one-hour lookback may be a good first choice for forecasting relative humidity 10 minutes ahead.
+>
+> We nevertheless retained all 16 combinations of lookback window and forecast horizon to examine how the performance of each conformal prediction method varied with both factors.
 
 ## 예측 오차 분석
 
