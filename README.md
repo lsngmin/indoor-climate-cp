@@ -104,41 +104,43 @@ SVR had the lowest mean MAE in T1, T2, and T4, but **the highest mean MAE of all
 
 We selected SVR as the point forecasting model because it had the lowest overall MAE. Although other models performed better under some conditions, we used SVR throughout so that all three calibration methods operated on the same point forecasts.
 
-### 실험 조건과 평가 지표
+### Experimental Conditions and Evaluation Metrics
 
-선정된 SVR은 Table 3(b)의 설정을 유지한 채 각 재배 주기의 학습 표본 553개를 모두 사용하여 입력 길이와 예측 시간의 조합별로 재학습했습니다.
+For each crop cycle, we refitted SVR on all 553 training samples for each combination of lookback window and forecast horizon. We retained the hyperparameters listed in Table 3(b).
 
-최종 평가에서는 각 재배 주기의 평가 표본 276개를 사용했습니다. SVR의 예측 성능은 모델 선정 과정과 마찬가지로 MAE와 RMSE로 평가했습니다. 나머지 네 가지 후보 모델은 학습 및 검증에만 사용했습니다.
+We evaluated SVR on 276 test samples per crop cycle using the same metrics as in model selection, MAE and RMSE. The other four candidates were used only for training and validation.
 
-**Table 4. 상대습도 예측 실험 설정** &nbsp; <a href="tables/table04_settings.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 4 PDF"></a> <a href="tables/table04_settings.csv"><img align="middle" src="assets/csv.svg" alt="Table 4 CSV"></a>
+**Table 4. Experimental Settings for Relative Humidity Forecasting** &nbsp; <a href="tables/table04_settings.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 4 PDF"></a> <a href="tables/table04_settings.csv"><img align="middle" src="assets/csv.svg" alt="Table 4 CSV"></a>
 
-![상대습도 예측 실험 설정](tables/table04_settings.svg)
+![Experimental Settings for Relative Humidity Forecasting](tables/table04_settings.svg)
 
-본 연구에서는 과거 데이터의 입력 길이와 예측 시간에 따른 각 보정 기법의 성능 변화를 확인하기 위해 입력 길이와 예측 시간을 각각 10분, 30분, 1시간, 2시간으로 설정했습니다.
+We tested lookback windows of 10, 30, 60, and 120 minutes and used the same four durations as forecast horizons.
 
-입력 길이에 따라 과거 데이터가 예측 성능에 미치는 영향을 살펴보고, 예측 시간이 길어짐에 따라 실제 관측값을 확인하기까지 발생하는 시간 차이가 각 보정 기법의 예측구간 산출에 어떠한 영향을 미치는지 확인합니다.
+Varying the lookback window allowed us to examine how the length of the input history affected forecast accuracy. Longer forecast horizons delayed the availability of observed errors. We examined how this delay affected the intervals produced by each calibration method.
 
-각 재배 주기에서 4가지 입력 길이와 4가지 예측 시간을 조합하여 총 16개의 실험 조건을 구성했습니다. 네 재배 주기에서 구성한 64개 조건에 세 가지 보정 기법을 각각 적용하여 총 192개 조건을 비교했습니다. ResCP의 반복 실험을 포함한 전체 실행 횟수는 448회입니다.
+The four lookback windows and four forecast horizons yielded 16 combinations per crop cycle and 64 across all four cycles. Applying three calibration methods to each combination yielded 192 experimental conditions.
 
-**Table 5. 예측구간 평가 지표** &nbsp; <a href="tables/table05_metrics.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 5 PDF"></a>
+We ran Split CP and Rolling CP once per combination. To account for variation in random initialization, we ran ResCP five times per combination using seeds 0 through 4. We averaged coverage, mean interval width, and the Winkler score separately across the five runs. In total, we performed 448 runs.
 
-![예측구간 평가 지표](tables/table05_metrics.svg)
+**Table 5. Prediction Interval Evaluation Metrics** &nbsp; <a href="tables/table05_metrics.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 5 PDF"></a>
 
-각 실험 조건의 평가 표본 수는 $N=276$입니다. $i$번째 예측의 실제 관측값을 $y_i$, 예측구간의 하한과 상한을 각각 $L_i$, $U_i$로 나타냈습니다.
+![Prediction Interval Evaluation Metrics](tables/table05_metrics.svg)
 
-**포함률 PICP**는 전체 예측 중 실제 관측값이 예측구간에 포함된 비율입니다. 수식에서 지시함수는 실제 관측값이 하한과 상한 사이에 있거나 두 경계 중 하나와 같으면 1, 그 외에는 0입니다.
+Each experimental condition included $N=276$ test samples. For forecast $i$, let $y_i$ denote the observation and $L_i$ and $U_i$ the lower and upper prediction bounds.
+
+**Prediction interval coverage probability (PICP)** is the percentage of observations that fall within their prediction intervals. The indicator equals 1 when the observation lies between the bounds or on either bound, and 0 otherwise.
 
 ```math
 \mathrm{PICP}=\frac{100}{N}\sum_{i=1}^{N}\mathbf{1}\{L_i\le y_i\le U_i\}
 ```
 
-**평균 구간 폭 MPIW**는 각 예측구간의 상한에서 하한을 뺀 값을 평균한 것입니다. 예를 들어 예측구간이 60%에서 65%라면 폭은 5%p입니다.
+**Mean prediction interval width (MPIW)** is the average difference between the upper and lower bounds. For example, a relative humidity interval from 60% to 65% has a width of 5 percentage points.
 
 ```math
 \mathrm{MPIW}=\frac{1}{N}\sum_{i=1}^{N}(U_i-L_i)
 ```
 
-**Winkler 점수**는 예측구간의 폭과 실제 관측값이 구간을 벗어난 거리를 함께 평가하는 지표입니다. 실제 관측값이 구간 안에 있으면 구간 폭이 그대로 점수가 됩니다. 본 연구에서는 목표 포함률을 90%로 설정했으므로 실제 관측값이 구간을 벗어나면 가까운 쪽 경계까지의 거리에 20을 곱해 구간 폭에 더했습니다. 각 실험의 Winkler 점수는 276개 시점의 점수를 평균해 산출했습니다.
+**The Winkler score** accounts for both interval width and the distance by which an observation falls outside the interval. For an observation inside the interval, the score equals the interval width. At 90% target coverage, an observation outside the interval incurs an additional penalty of 20 times its distance to the nearer bound. We averaged the scores over all 276 test samples in each run.
 
 ```math
 \begin{aligned}
@@ -147,26 +149,24 @@ W_i &= (U_i-L_i)+20\max\{L_i-y_i,\;0,\;y_i-U_i\} \\
 \end{aligned}
 ```
 
-Split CP와 Rolling CP는 각 조건에서 한 번씩 실행했습니다. ResCP는 무작위 초기화에 따른 성능 차이를 고려하여 각 조건에서 시드를 0부터 4까지 바꿔 가며 5회 실행했습니다. 5회에 걸쳐 산출한 포함률, 평균 구간 폭, Winkler 점수를 각각 평균해 해당 조건의 결과로 사용했습니다.
+For each calibration method, we reported the mean of each metric across the 64 combinations of crop cycle, lookback window, and forecast horizon.
 
-각 보정 기법의 전체 성능은 64개 조건에서 구한 포함률, 평균 구간 폭, Winkler 점수를 각각 평균하여 비교했습니다.
+We also compared the three methods by crop cycle and forecast horizon. Because each test period lasted only two days, we examined whether differences observed in one cycle recurred in the others.
 
-또한 재배 주기별, 예측 시간별로 세 보정 기법의 성능을 비교했습니다. 평가 기간이 재배 주기당 이틀로 제한되어 있어 특정 재배 주기에서 나타난 성능 차이가 다른 재배 주기에서도 반복되는지 살펴봤습니다.
+### Prediction Interval Construction by Calibration Method
 
-### 보정 기법별 예측구간 산출 방법
-
-각 재배 주기에서 입력 길이와 예측 시간별로 SVR의 예측값을 구했습니다. 예측 대상 시각의 실제 관측값에서 예측값을 뺀 값을 잔차로 정의했습니다. 세 기법 모두 목표 포함률을 90%로 설정하고, 예측 시점까지 실제 관측값을 확인한 잔차만 사용했습니다.
+We generated SVR forecasts for each combination of crop cycle, lookback window, and forecast horizon. We defined the residual as the observation at the target time minus the corresponding forecast. All three methods targeted 90% coverage and used only residuals whose observations were available when the forecast was issued.
 
 #### Split CP
 
-보정 기간의 절대오차 $n$개를 작은 값부터 정렬하고, $k$번째 절대오차를 보정 분위수 $q$로 사용했습니다. 목표 포함률이 90%이므로 $\alpha=0.1$로 설정했습니다.
+We sorted the $n$ absolute calibration errors in ascending order and used the $k$th smallest error as the calibration quantile $q$. For 90% target coverage, we set $\alpha=0.1$.
 
 ```math
 k=\lceil(n+1)(1-\alpha)\rceil
 =\lceil277\times0.9\rceil=250
 ```
 
-보정 기간의 절대오차 276개 중 250번째 값을 SVR 예측값 $\hat{y}_t$에서 빼고 더해 예측구간 $C_t$를 산출했습니다. 평가 기간에는 $q$를 고정해 구간 폭을 일정하게 유지했습니다.
+The calibration quantile was the 250th smallest of the 276 absolute calibration errors. We centered the interval on the SVR forecast $\hat{y}_t$ and used this quantile as the half-width of $C_t$. Holding $q$ fixed kept the interval width constant throughout the test period.
 
 ```math
 C_t=[\hat{y}_t-q,\;\hat{y}_t+q]
@@ -174,7 +174,7 @@ C_t=[\hat{y}_t-q,\;\hat{y}_t+q]
 
 #### Rolling CP
 
-새로운 예측 오차를 확인할 때마다 가장 오래된 오차를 제외하고 최근 276개의 절대오차 중 250번째 값을 다시 구했습니다. 예측 시점 $t$에 적용한 보정 분위수를 $q_t$로 나타냈습니다.
+Whenever a new forecast error became available, we dropped the oldest error and recomputed the 250th smallest absolute error among the most recent 276. We denote the resulting calibration quantile at forecast time $t$ by $q_t$.
 
 ```math
 C_t=[\hat{y}_t-q_t,\;\hat{y}_t+q_t]
@@ -182,16 +182,16 @@ C_t=[\hat{y}_t-q_t,\;\hat{y}_t+q_t]
 
 #### ResCP
 
-새로 확인한 잔차를 보정 기간의 평균과 표준편차로 표준화한 뒤 반향 상태 네트워크에 입력했습니다. $j$번째로 확인한 표준화 잔차를 $z_j$라 할 때 리저버의 상태벡터 $\mathbf{h}_j$를 다음과 같이 갱신했습니다.
+We standardized each newly observed residual using the mean and standard deviation of the calibration residuals and fed it into an echo state network. For the $j$th standardized residual $z_j$, we updated the reservoir state $\mathbf{h}_j$ as follows.
 
 ```math
 \mathbf{h}_j=0.2\mathbf{h}_{j-1}
 +0.8\tanh(W\mathbf{h}_{j-1}+\mathbf{w}_{\mathrm{in}}z_j+\mathbf{b})
 ```
 
-$W$는 리저버 내부의 연결 가중치, $\mathbf{w}_{\mathrm{in}}$은 입력 가중치, $\mathbf{b}$는 편향입니다. 초기 상태는 영벡터로 설정하고 새로 확인한 잔차가 없으면 이전 상태를 유지했습니다.
+Here, $W$ is the recurrent weight matrix, $\mathbf{w}_{\mathrm{in}}$ is the input weight vector, and $\mathbf{b}$ is the bias vector. We initialized the state to zero and left it unchanged whenever no new residual was available.
 
-실제 관측값을 확인한 최근 276개 예측을 오래된 순서대로 나열했습니다. 각 예측을 내놓을 당시의 상태벡터와 현재 상태벡터 간 코사인 유사도를 $s_{t,i}$로 나타냈습니다. 두 벡터 중 하나가 영벡터이면 유사도를 0으로 설정했습니다.
+We ordered the 276 most recent forecasts with known outcomes from oldest to newest. We computed the cosine similarity $s_{t,i}$ between the current reservoir state and the state recorded when past forecast $i$ was issued. We set the similarity to zero if either vector was zero.
 
 ```math
 w_{t,i}=\frac{(i-1)\exp(s_{t,i}/0.3)}
@@ -199,9 +199,9 @@ w_{t,i}=\frac{(i-1)\exp(s_{t,i}/0.3)}
 \qquad i=1,\ldots,276
 ```
 
-과거 오차의 흐름이 현재와 비슷할수록, 기록이 최근일수록 더 큰 가중치를 부여했습니다. 이 가중치에 따라 잔차 276개를 복원추출했습니다. 이때 잔차의 원래 단위와 부호를 유지했습니다.
+The weights favored more recent forecasts and those with residual patterns similar to the current pattern. Using these weights, we sampled 276 residuals with replacement, preserving their signs and original units.
 
-재추출한 잔차의 $p$ 분위수를 $Q_t(p)$로 나타냈습니다. 하한의 분위수 수준 $\beta$를 0.001부터 0.099까지 등간격으로 100개 설정하고, 상한의 분위수 수준은 각각 0.9만큼 높게 설정했습니다. 하한의 분위수 수준 100개로 구성한 후보 집합 $B$에서 구간 폭이 가장 좁아지는 $\beta_t$를 선택했습니다.
+Let $Q_t(p)$ denote the quantile at probability $p$ of the resampled residuals. We considered a set $B$ of 100 equally spaced lower quantile levels $\beta$ from 0.001 to 0.099. For each candidate, we set the upper quantile level to $\beta+0.9$ and selected the value $\beta_t$ that yielded the narrowest interval.
 
 ```math
 \beta_t=\underset{\beta\in B}{\arg\min}
@@ -212,7 +212,7 @@ w_{t,i}=\frac{(i-1)\exp(s_{t,i}/0.3)}
 C_t=[\hat{y}_t+Q_t(\beta_t),\;\hat{y}_t+Q_t(\beta_t+0.9)]
 ```
 
-따라서 ResCP에서는 SVR 예측값에서 하한과 상한까지의 거리가 서로 다를 수 있습니다. 실제 포함률이 목표인 90%에 도달했는지는 평가 기간의 관측값으로 확인했습니다.
+The resulting interval can extend different distances above and below the SVR forecast. We used the test observations to assess whether empirical coverage reached the 90% target.
 
 ### ResCP 매개변수 설정
 
