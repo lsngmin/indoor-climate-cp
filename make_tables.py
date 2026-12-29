@@ -132,7 +132,12 @@ def setup():
     table(2, "data_split", "Data allocation across four crop cycles",
           "Subset~용도|Days per cycle~주기당 일수|Samples per cycle~주기당 표본 수|All cycles combined~네 주기 표본 수 합계",
           rows, [94, 112, 138, 148], [1, 2, 3], {(3, j) for j in range(4)})
-    table(3, "settings", "Experimental settings for relative humidity forecasting",
+    table(3, "validation", "Training and validation periods for model selection",
+          "Fold~검증 순서|Training period~학습 기간|Validation day~예측한 날|Forecasts~예측 횟수",
+          [[1, "Days 1–2~첫날과 둘째 날", "Day 3~셋째 날", 132],
+           [2, "Days 1–3~첫날부터 셋째 날까지", "Day 4~넷째 날", 132]],
+          [90, 158, 134, 110], [3], csv=True)
+    table(4, "settings", "Experimental settings for relative humidity forecasting",
           "Parameter~항목|Setting~설정", [
               ["Forecasting model~예측 모델", "SVR"],
               ["Input~입력 데이터", "Relative humidity over the past 10, 30, 60 or 120 minutes~최근 10분, 30분, 1시간 또는 2시간의 상대습도"],
@@ -142,13 +147,13 @@ def setup():
               ["Target coverage~목표 포함률", "90%"],
               ["Metrics~평가 지표", "PICP, MPIW, Winkler score"],
           ], [127, 365], csv=True)
-    table(4, "metrics", "Evaluation criteria for prediction intervals",
+    table(5, "metrics", "Evaluation criteria for prediction intervals",
           "Metric~평가 지표|Interpretation~평가 기준", [
-              ["PICP~포함률 PICP", "Compare the fraction of observations inside the intervals with the 90% target.~실제 습도가 예측구간에 포함된 비율이 목표인 90%에 얼마나 가까운지 봅니다."],
-              ["MPIW~평균 구간 폭 MPIW", "At comparable coverage, prefer a smaller mean interval width.~포함률이 비슷할 때 어느 방법의 평균 구간 폭이 더 좁은지 비교합니다."],
-              ["Winkler score~Winkler 점수", "Add 20 times the distance outside the interval to its width. A lower mean score is better.~구간 폭에 실제 습도가 구간을 벗어난 거리의 20배를 더합니다. 평균 점수가 낮을수록 좋습니다."],
+              ["PICP~포함률 PICP", "Closer to the 90% target is better.~목표 포함률 90%에 가까울수록 좋음"],
+              ["MPIW~평균 구간 폭 MPIW", "Narrower intervals at similar coverage are better.~포함률이 비슷할 때 구간 폭이 좁을수록 좋음"],
+              ["Winkler score~Winkler 점수", "Lower mean score is better (width + 20 × distance outside).~구간 폭과 이탈 거리를 반영한 평균 점수가 낮을수록 좋음"],
           ], [126, 366])
-    table(5, "rescp_settings", "ResCP parameters and selection criteria",
+    table(6, "rescp_settings", "ResCP parameters and selection criteria",
           "Parameter~항목|Setting~설정값|Rationale~선정 근거", [
               ["Reservoir~리저버", "512 units, 20% connectivity~512개, 연결 비율 20%", "Original study~원논문 설정"],
               ["Activation and noise~활성화 함수와 잡음", "tanh, no noise~tanh, 잡음 없음", "Original study~원논문 설정"],
@@ -157,11 +162,6 @@ def setup():
               ["Error history~과거 오차", "276 latest errors~최근 276개", "Matches Rolling CP~Rolling CP와 같은 개수"],
               ["Initialization~무작위 초기화", "Five seeds, 0–4~시드 0부터 4까지 총 5회", "Assess sensitivity to initialization~초기화에 따른 결과 차이 확인"],
           ], [123, 197, 172], csv=True)
-    table(6, "validation", "Training and validation periods for model selection",
-          "Fold~검증 순서|Training period~학습 기간|Validation day~예측한 날|Forecasts~예측 횟수",
-          [[1, "Days 1–2~첫날과 둘째 날", "Day 3~셋째 날", 132],
-           [2, "Days 1–3~첫날부터 셋째 날까지", "Day 4~넷째 날", 132]],
-          [90, 158, 134, 110], [3], csv=True)
 
 
 def read(name):

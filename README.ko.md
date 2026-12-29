@@ -68,57 +68,13 @@ Rolling CP는 ResCP와 달리 최근에 확인된 예측 오차에 동일한 가
 
 ## 실험 설정
 
-**Table 3. 상대습도 예측 실험 설정** &nbsp; <a href="tables/table03_settings.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 3 PDF"></a> <a href="tables/table03_settings.csv"><img align="middle" src="assets/csv.svg" alt="Table 3 CSV"></a>
-
-![상대습도 예측 실험 설정](tables/table03_settings.ko.svg)
-
-예를 들어 낮 12시에 **30분 뒤의 습도**를 예측한다면, 오후 12시 20분부터 12시 30분까지의 평균 습도를 맞히는 실험입니다.
-
-- **과거 기록을 더 많이 보면 도움이 될까요?** 같은 30분 뒤를 예측하되, 최근 10분 평균 하나만 쓸 때와 2시간 동안 쌓인 평균 12개를 쓸 때의 결과를 비교합니다.
-- **더 먼 미래를 예측해도 포함률이 90%에 가까울까요?** 같은 과거 기록을 사용해 10분 뒤부터 2시간 뒤까지 예측합니다. 2시간 뒤의 예측 오차는 실제로 2시간이 지난 뒤부터 보정에 사용할 수 있습니다.
-
-각 재배 주기에서 과거 기록의 길이 4가지와 예측 시점 4가지를 모두 조합합니다. 네 주기에서 얻은 64개 조건에 세 방법을 각각 적용해 **총 192개 조건**을 비교합니다.
-
-**Table 4. 예측구간 평가 지표** &nbsp; <a href="tables/table04_metrics.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 4 PDF"></a>
-
-![예측구간 평가 지표](tables/table04_metrics.ko.svg)
-
-예를 들어 예측구간이 60%에서 65%라면 폭은 5%p입니다. 실제 습도가 64%일 때 Winkler 점수는 5입니다. 실제 습도가 66%라면 상한을 1%p 벗어나므로 점수는 25가 됩니다.
-
-전체 평균과 함께 재배 주기별, 예측 시간별 결과를 확인합니다. 평가 기간은 주기당 이틀이므로 한 주기에서만 나타난 차이는 다른 주기에서도 반복되는지 살펴봅니다.
-
-### 예측구간 산출과 오차 반영 시점
-
-Split CP와 Rolling CP는 절대오차 276개를 작은 순서대로 정렬한 뒤 250번째 값을 SVR 예측값에서 빼고 더해 구간을 만듭니다. Split CP는 처음 정한 폭을 유지하고, Rolling CP는 새 오차가 확인되면 가장 오래된 오차를 교체합니다.
-
-보정 기간의 마지막 예측과 평가 기간의 첫 예측은 2시간 10분 차이가 납니다. 두 시각 사이에도 실제값이 확인된 예측은 반영하지만, 예측하지 않은 시점의 오차를 임의로 채우지 않습니다. 새 오차가 없으면 ResCP의 내부 상태도 그대로 유지합니다.
-
-### ResCP 매개변수 설정
-
-  <a href="https://arxiv.org/html/2510.05060v3"><img alt="ResCP 원논문" src="assets/paper.svg"></a>
-  <a href="https://github.com/RobertoNeglia/reservoir-conformal-prediction/tree/1d8e560b77890ee1fc7acad591d33b7b3e4b694f/reservoir_conformal_prediction"><img alt="검토한 공식 코드" src="assets/source.svg"></a>
-
-원논문 3.1절과 부록 C를 공식 코드의 `run_RExCP_sampling.py`, `src/reservoir_conformal_residual_sampler.py`, `configs/sampler/beijing_rnn.yaml`과 대조했습니다. 논문에서는 데이터에 맞춰 여러 설정을 시험했습니다. 여기서는 모든 조건을 같은 기준으로 비교하기 위해 아래 값을 고정합니다.
-
-**Table 5. ResCP 설정값과 선정 근거** &nbsp; <a href="tables/table05_rescp_settings.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 5 PDF"></a> <a href="tables/table05_rescp_settings.csv"><img align="middle" src="assets/csv.svg" alt="Table 5 CSV"></a>
-
-![ResCP 설정값과 선정 근거](tables/table05_rescp_settings.ko.svg)
-
-논문에서는 과거 상태와 현재 상태의 유사도로 가중치를 계산합니다. 공식 코드의 베이징 데이터 예시에서는 최근 기록에 더 큰 가중치를 줍니다. 이번 실험도 이 예시를 따라 코사인 유사도에 Softmax를 적용한 뒤, 최근 기록일수록 가중치를 선형으로 높이고 합이 1이 되도록 조정합니다. 따라서 Rolling CP와의 차이에는 유사도와 기록의 최신성이 모두 영향을 줄 수 있습니다.
-
-오차의 부호를 유지한 채 가중치에 따라 276개를 중복 허용해 뽑습니다. 하한의 분위수를 0.001부터 0.099까지 같은 간격으로 바꾸고 상한의 분위수는 각각 0.9만큼 높여 후보 구간 100개를 만든 뒤 가장 좁은 구간을 선택합니다. 이때 실제 포함률이 90%에 도달하는지는 평가 데이터에서 확인합니다.
-
-공식 코드를 참고해 NumPy로 구현했습니다. 보정 기간의 평균과 표준편차로 오차를 표준화해 리저버에 입력하고, 구간을 계산할 때는 원래 단위의 오차를 사용합니다. 처음에는 상태를 0으로 두고 기록이 없어 유사도를 계산할 수 없을 때는 유사도에 0을 넣습니다. 매번 실제값을 확인한 최근 276개만 사용합니다.
-
-**오차를 반영할 때는 실제 측정 시각을 기준으로 합니다.** 예를 들어 낮 12시에 2시간 뒤의 습도를 예측했다면, 오후 2시에 확인한 오차를 낮 12시의 상태와 연결합니다. 그 오차는 오후 2시부터 사용할 수 있습니다. 과거 기록은 재배 주기와 예측 조건별로 따로 관리합니다.
-
 ### SVR 선정 근거
 
 습도 예측이 평균적으로 얼마나 빗나갔는지 보여주는 **평균 절대오차 MAE**를 기준으로 모델을 골랐습니다. 보정과 평가에 쓸 데이터는 남겨 두고, 학습용 4일 안에서만 두 번 검증했습니다.
 
-**Table 6. 예측 모델 선정을 위한 학습 및 검증 기간** &nbsp; <a href="tables/table06_validation.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 6 PDF"></a> <a href="tables/table06_validation.csv"><img align="middle" src="assets/csv.svg" alt="Table 6 CSV"></a>
+**Table 3. 예측 모델 선정을 위한 학습 및 검증 기간** &nbsp; <a href="tables/table03_validation.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 3 PDF"></a> <a href="tables/table03_validation.csv"><img align="middle" src="assets/csv.svg" alt="Table 3 CSV"></a>
 
-![예측 모델 선정을 위한 학습 및 검증 기간](tables/table06_validation.ko.svg)
+![예측 모델 선정을 위한 학습 및 검증 기간](tables/table03_validation.ko.svg)
 
 ![학습 기간 안에서 검증한 다섯 모델의 예측 오차](figures/fig03_models.svg)
 
@@ -133,6 +89,108 @@ Split CP와 Rolling CP는 절대오차 276개를 작은 순서대로 정렬한 �
 > T3에서 세 방법의 구간 폭을 해석할 때는 공통으로 쓰는 SVR의 오차가 얼마나 컸는지도 함께 볼 필요가 있습니다.
 
 예측 시간에 따라 모델까지 바꾸면 결과가 달라진 이유를 파악하기 어렵습니다. 그래서 모든 조건에 SVR을 사용합니다. 입력값은 학습 데이터의 평균과 표준편차를 기준으로 표준화합니다. SVR에는 RBF 커널을 사용하고 `C=10`, `epsilon=0.1`, `gamma="scale"`로 설정했습니다.
+
+### 실험 조건과 평가 지표
+
+**Table 4. 상대습도 예측 실험 설정** &nbsp; <a href="tables/table04_settings.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 4 PDF"></a> <a href="tables/table04_settings.csv"><img align="middle" src="assets/csv.svg" alt="Table 4 CSV"></a>
+
+![상대습도 예측 실험 설정](tables/table04_settings.ko.svg)
+
+본 연구에서는 과거 데이터의 입력 길이와 예측 시간에 따른 각 보정 기법의 성능 변화를 확인하기 위해 입력 길이와 예측 시간을 각각 10분, 30분, 1시간, 2시간으로 설정했습니다.
+
+입력 길이에 따라 과거 데이터가 예측 성능에 미치는 영향을 살펴보고, 예측 시간이 길어짐에 따라 실제 관측값을 확인하기까지 발생하는 시간 차이가 각 보정 기법의 예측구간 산출에 어떠한 영향을 미치는지 확인합니다.
+
+각 재배 주기에서 4가지 입력 길이와 4가지 예측 시간을 조합하여 총 16개의 실험 조건을 구성했습니다. 네 재배 주기에서 구성한 64개 조건에 세 가지 보정 기법을 각각 적용하여 총 192개 조건을 비교했습니다.
+
+**Table 5. 예측구간 평가 지표** &nbsp; <a href="tables/table05_metrics.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 5 PDF"></a>
+
+![예측구간 평가 지표](tables/table05_metrics.ko.svg)
+
+**포함률 PICP**는 전체 예측 중 실제 관측값이 예측구간에 포함된 비율입니다.
+
+**평균 구간 폭 MPIW**는 각 예측구간의 상한에서 하한을 뺀 값을 평균한 것입니다. 예를 들어 예측구간이 60%에서 65%라면 폭은 5%p입니다.
+
+**Winkler 점수**는 예측구간의 폭과 실제 관측값이 구간을 벗어난 거리를 함께 평가하는 지표입니다. 실제 관측값이 구간 안에 있으면 구간 폭이 그대로 점수가 됩니다. 본 연구에서는 목표 포함률을 90%로 설정했으므로 실제 관측값이 구간을 벗어나면 가까운 쪽 경계까지의 거리에 20을 곱해 구간 폭에 더합니다.
+
+각 보정 기법의 성능을 비교하기 위해 네 재배 주기에서 입력 길이와 예측 시간을 달리하여 수행한 64개 실험의 포함률, 평균 구간 폭, Winkler 점수를 각각 평균했습니다.
+
+또한 재배 주기별, 예측 시간별로 세 보정 기법의 성능을 비교했습니다. 평가 기간이 재배 주기당 이틀로 제한되어 있어 특정 재배 주기에서 나타난 성능 차이가 다른 재배 주기에서도 반복되는지 살펴봤습니다.
+
+### 보정 기법별 예측구간 산출 방법
+
+각 재배 주기에서 입력 길이와 예측 시간별로 SVR의 예측값을 구했습니다. 예측 대상 시각의 실제 관측값에서 예측값을 뺀 값을 잔차로 정의했습니다. 세 기법 모두 목표 포함률을 90%로 설정하고, 예측 시점까지 실제 관측값을 확인한 잔차만 사용했습니다.
+
+#### Split CP
+
+보정 기간의 절대오차 $n$개를 작은 값부터 정렬하고, $k$번째 절대오차를 보정 분위수 $q$로 사용했습니다. 목표 포함률이 90%이므로 $\alpha=0.1$로 설정했습니다.
+
+```math
+k=\lceil(n+1)(1-\alpha)\rceil
+=\lceil277\times0.9\rceil=250
+```
+
+보정 기간의 절대오차 276개 중 250번째 값을 SVR 예측값 $\hat{y}_t$에서 빼고 더해 예측구간 $C_t$를 산출했습니다. 평가 기간에는 $q$를 고정해 구간 폭을 일정하게 유지했습니다.
+
+```math
+C_t=[\hat{y}_t-q,\;\hat{y}_t+q]
+```
+
+#### Rolling CP
+
+새로운 예측 오차를 확인할 때마다 가장 오래된 오차를 제외하고 최근 276개의 절대오차 중 250번째 값을 다시 구했습니다. 예측 시점 $t$에 적용한 보정 분위수를 $q_t$로 나타냈습니다.
+
+```math
+C_t=[\hat{y}_t-q_t,\;\hat{y}_t+q_t]
+```
+
+#### ResCP
+
+새로 확인한 잔차를 보정 기간의 평균과 표준편차로 표준화한 뒤 반향 상태 네트워크에 입력했습니다. $j$번째로 확인한 표준화 잔차를 $z_j$라 할 때 리저버의 상태벡터 $\mathbf{h}_j$를 다음과 같이 갱신했습니다.
+
+```math
+\mathbf{h}_j=0.2\mathbf{h}_{j-1}
++0.8\tanh(W\mathbf{h}_{j-1}+\mathbf{w}_{\mathrm{in}}z_j+\mathbf{b})
+```
+
+$W$는 리저버 내부의 연결 가중치, $\mathbf{w}_{\mathrm{in}}$은 입력 가중치, $\mathbf{b}$는 편향입니다. 초기 상태는 영벡터로 설정하고 새로 확인한 잔차가 없으면 이전 상태를 유지했습니다.
+
+실제 관측값을 확인한 최근 276개 예측을 오래된 순서대로 나열했습니다. 각 예측을 내놓을 당시의 상태벡터와 현재 상태벡터 간 코사인 유사도를 $s_{t,i}$로 나타냈습니다. 두 벡터 중 하나가 영벡터이면 유사도를 0으로 설정했습니다.
+
+```math
+w_{t,i}=\frac{(i-1)\exp(s_{t,i}/0.3)}
+{\sum_{r=1}^{276}(r-1)\exp(s_{t,r}/0.3)},
+\qquad i=1,\ldots,276
+```
+
+과거 오차의 흐름이 현재와 비슷할수록, 기록이 최근일수록 더 큰 가중치를 부여했습니다. 이 가중치에 따라 잔차 276개를 복원추출했습니다. 이때 잔차의 원래 단위와 부호를 유지했습니다.
+
+재추출한 잔차의 $p$ 분위수를 $Q_t(p)$로 나타냈습니다. 하한의 분위수 수준 $\beta$를 0.001부터 0.099까지 등간격으로 100개 설정하고, 상한의 분위수 수준은 각각 0.9만큼 높게 설정했습니다. 하한의 분위수 수준 100개로 구성한 후보 집합 $B$에서 구간 폭이 가장 좁아지는 $\beta_t$를 선택했습니다.
+
+```math
+\beta_t=\underset{\beta\in B}{\arg\min}
+\left[Q_t(\beta+0.9)-Q_t(\beta)\right]
+```
+
+```math
+C_t=[\hat{y}_t+Q_t(\beta_t),\;\hat{y}_t+Q_t(\beta_t+0.9)]
+```
+
+따라서 ResCP에서는 SVR 예측값에서 하한과 상한까지의 거리가 서로 다를 수 있습니다. 실제 포함률이 목표인 90%에 도달했는지는 평가 기간의 관측값으로 확인했습니다.
+
+### ResCP 매개변수 설정
+
+  <a href="https://arxiv.org/html/2510.05060v3"><img alt="ResCP 원논문" src="assets/paper.svg"></a>
+  <a href="https://github.com/RobertoNeglia/reservoir-conformal-prediction/tree/1d8e560b77890ee1fc7acad591d33b7b3e4b694f/reservoir_conformal_prediction"><img alt="검토한 공식 코드" src="assets/source.svg"></a>
+
+원논문 3.1절과 부록 C를 공식 코드의 `run_RExCP_sampling.py`, `src/reservoir_conformal_residual_sampler.py`, `configs/sampler/beijing_rnn.yaml`과 대조했습니다. 논문에서는 데이터에 맞춰 여러 설정을 시험했습니다. 여기서는 모든 조건을 같은 기준으로 비교하기 위해 아래 값을 고정합니다.
+
+**Table 6. ResCP 설정값과 선정 근거** &nbsp; <a href="tables/table06_rescp_settings.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 6 PDF"></a> <a href="tables/table06_rescp_settings.csv"><img align="middle" src="assets/csv.svg" alt="Table 6 CSV"></a>
+
+![ResCP 설정값과 선정 근거](tables/table06_rescp_settings.ko.svg)
+
+논문에서는 과거 상태와 현재 상태의 유사도로 가중치를 계산합니다. 공식 코드의 베이징 데이터 예시에서는 최근 기록에 더 큰 가중치를 줍니다. 이번 실험도 이 예시를 따라 코사인 유사도에 Softmax를 적용한 뒤, 최근 기록일수록 가중치를 선형으로 높이고 합이 1이 되도록 조정합니다. 따라서 Rolling CP와의 차이에는 유사도와 기록의 최신성이 모두 영향을 줄 수 있습니다.
+
+**오차를 반영할 때는 실제 측정 시각을 기준으로 합니다.** 예를 들어 낮 12시에 2시간 뒤의 습도를 예측했다면, 오후 2시에 확인한 오차를 낮 12시의 상태와 연결합니다. 그 오차는 오후 2시부터 사용할 수 있습니다. 과거 기록은 재배 주기와 예측 조건별로 따로 관리합니다.
 
 ## SVR 예측 결과
 
