@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="84" height="20" role="img" aria-label="results CSV">
-  <title>results CSV</title>
-  <clipPath id="badge"><rect width="84" height="20" rx="3"/></clipPath>
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="20" role="img" aria-label="Results CSV">
+  <title>Results CSV</title>
+  <clipPath id="badge"><rect width="88" height="20" rx="3"/></clipPath>
   <g clip-path="url(#badge)">
-    <rect width="84" height="20" fill="#555"/>
-    <rect x="49" width="35" height="20" fill="#316c91"/>
+    <rect width="88" height="20" fill="#555"/>
+    <rect x="53" width="35" height="20" fill="#316c91"/>
   </g>
   <g font-family="Verdana,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#fff">
-    <text x="24.5" y="14">results</text>
-    <text x="66.5" y="14">CSV</text>
+    <text x="26.5" y="14">Results</text>
+    <text x="70.5" y="14">CSV</text>
   </g>
 </svg>

@@ -71,7 +71,7 @@ def horizons(c):
     fig.legend(*axes[0].get_legend_handles_labels(), ncols=4, loc="lower center",
                bbox_to_anchor=(.5,1.03), frameon=False)
     fig.text(.51,-.065,"Forecast horizon",ha="center",color=MUTED)
-    export(fig, "fig7_horizons")
+    export(fig, "fig07_horizons")
 
 
 def grid(c):
@@ -102,7 +102,7 @@ def grid(c):
     fig.subplots_adjust(wspace=.07,hspace=.15)
     fig.text(.513,.041,"Forecast horizon",ha="center",color=MUTED)
     fig.text(.003,.5,"Lookback",rotation=90,ha="center",va="center",color=MUTED)
-    export(fig, "fig8_grid")
+    export(fig, "fig08_grid")
 
 
 def night(df):
@@ -148,7 +148,7 @@ def night(df):
               title="2 h ahead  /  48 times at 23:00–23:59")
     right.legend(loc="upper center",bbox_to_anchor=(.5,-.27),ncols=3,frameon=False)
     fig.subplots_adjust(wspace=.36)
-    export(fig,"fig9_night")
+    export(fig,"fig09_night")
 
 
 def examples(df):
