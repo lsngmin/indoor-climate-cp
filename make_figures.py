@@ -177,8 +177,39 @@ def autocorrelation(test):
     export(fig, "fig5_acf")
 
 
+def hourly_errors(test):
+    # Each target time has four forecasts, one per lookback. Count joint misses once.
+    keys = ["run", "horizon", "target_time"]
+    assert test.groupby(keys).lookback.nunique().eq(4).all()
+    assert not test.duplicated(keys + ["lookback"]).any()
+    cutoff = test.groupby("horizon").absolute.transform("quantile", q=.9)
+    events = test.assign(large=test.absolute >= cutoff).groupby(keys).agg(
+        mae=("absolute", "mean"), all_four_large=("large", "all")).reset_index()
+    events["hour"] = events.target_time.dt.hour
+    hourly = events.groupby(["run", "horizon", "hour"]).agg(
+        target_count=("mae", "size"), mae=("mae", "mean"),
+        all_four_large=("all_four_large", "sum")).reset_index()
+    table(hourly, "hourly_errors")
+    pooled = events.groupby(["horizon", "hour"]).mae.mean()
+    fig, axes = plt.subplots(2, 2, figsize=(11, 5.8), sharex=True, sharey=True)
+    fig.subplots_adjust(hspace=.39, wspace=.11)
+    for ax, h, label in zip(axes.flat, STEPS, LABELS):
+        values = pooled.loc[h]
+        peak = values.idxmax()
+        ax.bar(values.index, values, width=.8,
+               color=[ORANGE if i == peak else BLUE for i in values.index])
+        ax.text(peak, values.max()+.2, f"{values.max():.2f}", ha="center",
+                color=ORANGE, weight="bold", fontsize=11)
+        ax.set(xticks=[0, 4, 8, 12, 16, 20, 23], yticks=range(0,9,2),
+               ylim=(0,9.4), xlim=(-.8,24.3), title=label+" ahead")
+        ax.grid(axis="y")
+    fig.text(.04,.5,"Mean absolute error (pp)", rotation=90, va="center",color=MUTED)
+    fig.text(.51,.01,"Hour of observation (logger time)",ha="center",color=MUTED)
+    export(fig, "fig6_hourly")
+
+
 if __name__ == "__main__":
-    rows = pd.read_csv("data/svr_residuals.csv", parse_dates=["origin"])
+    rows = pd.read_csv("data/svr_residuals.csv", parse_dates=["origin", "target_time"])
     rows["absolute"] = rows.residual.abs()
     rows["square"] = rows.residual**2
     test = rows[rows.split=="test"]
@@ -187,3 +218,4 @@ if __name__ == "__main__":
     heatmaps(rows)
     distribution(test)
     autocorrelation(test)
+    hourly_errors(test)
