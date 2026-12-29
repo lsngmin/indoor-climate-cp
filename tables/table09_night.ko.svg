@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="520pt" height="116pt" viewBox="0 0 520 116" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="520pt" height="314pt" viewBox="0 0 520 314" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -21,8 +21,8 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 116
-L 520 116
+   <path d="M 0 314
+L 520 314
 L 520 0
 L 0 0
 z
@@ -41,53 +41,176 @@ L 506 45
   <g id="line2d_3">
    <path d="M 14 111
 L 506 111
+" style="fill: none; stroke: #172534; stroke-width: 0.3; stroke-linecap: square"/>
+  </g>
+  <g id="line2d_4">
+   <path d="M 14 177
+L 506 177
+" style="fill: none; stroke: #172534; stroke-width: 0.3; stroke-linecap: square"/>
+  </g>
+  <g id="line2d_5">
+   <path d="M 14 243
+L 506 243
+" style="fill: none; stroke: #172534; stroke-width: 0.3; stroke-linecap: square"/>
+  </g>
+  <g id="line2d_6">
+   <path d="M 14 309
+L 506 309
 " style="fill: none; stroke: #172534; stroke-width: 1.05; stroke-linecap: square"/>
   </g>
   <g id="text_1">
-   <!-- 방법 -->
-   <g style="fill: #172534" transform="translate(20 28.59627) scale(0.11 -0.11)">
+   <!-- 예측 시간 -->
+   <g style="fill: #172534" transform="translate(20 28.658145) scale(0.11 -0.11)">
     <defs>
-     <path id="MalgunGothicBold-60c" d="M 5259 3328
-L 5259 1947
-L 4475 1947
+     <path id="MalgunGothicBold-813" d="M 4891 -563
+L 4891 5466
+L 5663 5466
+L 5663 -563
+L 4891 -563
+z
+M 3034 1691
+Q 2688 863 1869 863
+Q 1203 863 845 1419
+Q 488 1975 488 2988
+Q 488 4000 845 4556
+Q 1203 5113 1869 5113
+Q 2681 5113 3028 4300
+L 3763 4300
+L 3763 5344
+L 4525 5344
+L 4525 -378
+L 3763 -378
+L 3763 1691
+L 3034 1691
+z
+M 1869 4447
+Q 1247 4447 1247 2988
+Q 1247 2291 1408 1909
+Q 1569 1528 1869 1528
+Q 2163 1528 2323 1903
+Q 2484 2278 2484 2988
+Q 2484 4447 1869 4447
+z
+M 3206 2344
+L 3763 2344
+L 3763 3647
+L 3206 3647
+Q 3250 3391 3250 2988
+Q 3250 2600 3206 2344
+z
+" transform="scale(0.015625)"/>
+     <path id="MalgunGothicBold-9ca" d="M 5428 3022
+Q 4841 3063 4172 3314
+Q 3503 3566 3206 3872
+Q 2916 3566 2247 3311
+Q 1578 3056 947 3009
+L 538 3628
+Q 1234 3625 1842 3828
+Q 2450 4031 2694 4359
+L 1019 4359
+L 1019 5000
+L 2809 5000
+L 2809 5538
+L 3597 5538
+L 3597 5000
+L 5381 5000
+L 5381 4359
+L 3713 4359
+Q 3963 4038 4563 3836
+Q 5163 3634 5813 3634
+L 5428 3022
+z
+M 403 1997
+L 403 2663
+L 5997 2663
+L 5997 1997
+L 403 1997
+z
+M 4391 -563
+L 4391 856
+L 1147 856
+L 1147 1516
+L 5178 1516
+L 5178 -563
+L 4391 -563
+z
+" transform="scale(0.015625)"/>
+     <path id="MalgunGothicBold-3" transform="scale(0.015625)"/>
+     <path id="MalgunGothicBold-761" d="M 4672 -563
+L 4672 5466
+L 5453 5466
+L 5453 -563
+L 4672 -563
+z
+M 3688 934
+Q 2819 1531 2303 2425
+Q 1813 1463 916 831
+L 306 1381
+Q 1009 1744 1461 2448
+Q 1913 3153 1913 3891
+L 1913 5063
+L 2700 5063
+L 2700 3909
+Q 2700 3191 3139 2516
+Q 3578 1841 4238 1556
+L 3688 934
+z
+" transform="scale(0.015625)"/>
+     <path id="MalgunGothicBold-27b" d="M 5253 3016
+L 5253 1125
+L 4475 1125
 L 4475 5466
-L 5259 5466
-L 5259 3988
-L 6175 3988
-L 6175 3328
-L 5259 3328
+L 5253 5466
+L 5253 3675
+L 6175 3675
+L 6175 3016
+L 5253 3016
 z
-M 666 2381
-L 666 5203
-L 1447 5203
-L 1447 4378
-L 2766 4378
-L 2766 5203
-L 3541 5203
-L 3541 2381
-L 666 2381
+M 947 1753
+L 378 2369
+Q 1181 2581 1829 3164
+Q 2478 3747 2669 4416
+L 775 4416
+L 775 5075
+L 3634 5075
+Q 3341 2775 947 1753
 z
-M 2766 3719
-L 1447 3719
-L 1447 3034
-L 2766 3034
-L 2766 3719
+M 1484 -353
+L 1484 1638
+L 2272 1638
+L 2272 306
+L 5422 306
+L 5422 -353
+L 1484 -353
 z
-M 3347 -538
-Q 2388 -538 1863 -208
-Q 1338 122 1338 666
-Q 1338 1206 1869 1531
-Q 2400 1856 3347 1856
-Q 4297 1856 4826 1532
-Q 5356 1209 5356 666
-Q 5356 119 4829 -209
-Q 4303 -538 3347 -538
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#MalgunGothicBold-813"/>
+    <use xlink:href="#MalgunGothicBold-9ca" transform="translate(100 0)"/>
+    <use xlink:href="#MalgunGothicBold-3" transform="translate(200 0)"/>
+    <use xlink:href="#MalgunGothicBold-761" transform="translate(235.15625 0)"/>
+    <use xlink:href="#MalgunGothicBold-27b" transform="translate(335.15625 0)"/>
+   </g>
+  </g>
+  <g id="text_2">
+   <!-- 기법 -->
+   <g style="fill: #172534" transform="translate(84 28.59627) scale(0.11 -0.11)">
+    <defs>
+     <path id="MalgunGothicBold-318" d="M 4678 -563
+L 4678 5466
+L 5447 5466
+L 5447 -563
+L 4678 -563
 z
-M 3347 1203
-Q 2150 1203 2150 666
-Q 2150 116 3347 116
-Q 4550 116 4550 666
-Q 4550 1203 3347 1203
+M 3756 4934
+Q 3734 3644 3026 2551
+Q 2319 1459 1038 756
+L 434 1325
+Q 1359 1678 2062 2493
+Q 2766 3309 2925 4275
+L 800 4275
+L 800 4934
+L 3756 4934
 z
 " transform="scale(0.015625)"/>
      <path id="MalgunGothicBold-623" d="M 716 2541
@@ -132,13 +255,13 @@ L 4788 703
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#MalgunGothicBold-60c"/>
+    <use xlink:href="#MalgunGothicBold-318"/>
     <use xlink:href="#MalgunGothicBold-623" transform="translate(100 0)"/>
    </g>
   </g>
-  <g id="text_2">
+  <g id="text_3">
    <!-- 포함률 -->
-   <g style="fill: #172534" transform="translate(165 21.168457) scale(0.11 -0.11)">
+   <g style="fill: #172534" transform="translate(209 21.168457) scale(0.11 -0.11)">
     <defs>
      <path id="MalgunGothicBold-ae3" d="M 959 4294
 L 959 4941
@@ -268,9 +391,9 @@ z
     <use xlink:href="#MalgunGothicBold-566" transform="translate(200 0)"/>
    </g>
   </g>
-  <g id="text_3">
+  <g id="text_4">
    <!-- 밤 11시대 -->
-   <g style="fill: #172534" transform="translate(148.383125 36.09627) scale(0.11 -0.11)">
+   <g style="fill: #172534" transform="translate(192.383125 36.09627) scale(0.11 -0.11)">
     <defs>
      <path id="MalgunGothicBold-609" d="M 5259 3328
 L 5259 2053
@@ -311,7 +434,6 @@ L 4481 219
 L 4481 1141
 z
 " transform="scale(0.015625)"/>
-     <path id="MalgunGothicBold-3" transform="scale(0.015625)"/>
      <path id="MalgunGothicBold-13" d="M 2534 4675
 L 2534 0
 L 1663 0
@@ -321,26 +443,6 @@ Q 978 3250 688 3216
 L 688 3988
 Q 1375 4194 1984 4675
 L 2534 4675
-z
-" transform="scale(0.015625)"/>
-     <path id="MalgunGothicBold-761" d="M 4672 -563
-L 4672 5466
-L 5453 5466
-L 5453 -563
-L 4672 -563
-z
-M 3688 934
-Q 2819 1531 2303 2425
-Q 1813 1463 916 831
-L 306 1381
-Q 1009 1744 1461 2448
-Q 1913 3153 1913 3891
-L 1913 5063
-L 2700 5063
-L 2700 3909
-Q 2700 3191 3139 2516
-Q 3578 1841 4238 1556
-L 3688 934
 z
 " transform="scale(0.015625)"/>
      <path id="MalgunGothicBold-43b" d="M 4872 -563
@@ -378,17 +480,17 @@ z
     <use xlink:href="#MalgunGothicBold-43b" transform="translate(351.0625 0)"/>
    </g>
   </g>
-  <g id="text_4">
+  <g id="text_5">
    <!-- 포함률 -->
-   <g style="fill: #172534" transform="translate(265 21.168457) scale(0.11 -0.11)">
+   <g style="fill: #172534" transform="translate(295 21.168457) scale(0.11 -0.11)">
     <use xlink:href="#MalgunGothicBold-ae3"/>
     <use xlink:href="#MalgunGothicBold-b1e" transform="translate(100 0)"/>
     <use xlink:href="#MalgunGothicBold-566" transform="translate(200 0)"/>
    </g>
   </g>
-  <g id="text_5">
+  <g id="text_6">
    <!-- 그 외 시간 -->
-   <g style="fill: #172534" transform="translate(246.265625 36.09627) scale(0.11 -0.11)">
+   <g style="fill: #172534" transform="translate(276.265625 36.09627) scale(0.11 -0.11)">
     <defs>
      <path id="MalgunGothicBold-30d" d="M 5997 469
 Q 5203 459 4722 459
@@ -442,34 +544,6 @@ Q 3244 3928 2995 4172
 Q 2747 4416 2369 4416
 z
 " transform="scale(0.015625)"/>
-     <path id="MalgunGothicBold-27b" d="M 5253 3016
-L 5253 1125
-L 4475 1125
-L 4475 5466
-L 5253 5466
-L 5253 3675
-L 6175 3675
-L 6175 3016
-L 5253 3016
-z
-M 947 1753
-L 378 2369
-Q 1181 2581 1829 3164
-Q 2478 3747 2669 4416
-L 775 4416
-L 775 5075
-L 3634 5075
-Q 3341 2775 947 1753
-z
-M 1484 -353
-L 1484 1638
-L 2272 1638
-L 2272 306
-L 5422 306
-L 5422 -353
-L 1484 -353
-z
-" transform="scale(0.015625)"/>
     </defs>
     <use xlink:href="#MalgunGothicBold-30d"/>
     <use xlink:href="#MalgunGothicBold-3" transform="translate(100 0)"/>
@@ -479,9 +553,9 @@ z
     <use xlink:href="#MalgunGothicBold-27b" transform="translate(370.3125 0)"/>
    </g>
   </g>
-  <g id="text_6">
+  <g id="text_7">
    <!-- 평균 폭 (%p) -->
-   <g style="fill: #172534" transform="translate(333.869687 20.897109) scale(0.11 -0.11)">
+   <g style="fill: #172534" transform="translate(348.869687 20.897109) scale(0.11 -0.11)">
     <defs>
      <path id="MalgunGothicBold-ade" d="M 3916 2969
 L 3916 3534
@@ -697,9 +771,9 @@ z
     <use xlink:href="#MalgunGothicBold-b" transform="translate(556.296875 0)"/>
    </g>
   </g>
-  <g id="text_7">
+  <g id="text_8">
    <!-- 밤 11시대 -->
-   <g style="fill: #172534" transform="translate(349.383125 36.09627) scale(0.11 -0.11)">
+   <g style="fill: #172534" transform="translate(364.383125 36.09627) scale(0.11 -0.11)">
     <use xlink:href="#MalgunGothicBold-609"/>
     <use xlink:href="#MalgunGothicBold-3" transform="translate(100 0)"/>
     <use xlink:href="#MalgunGothicBold-13" transform="translate(135.15625 0)"/>
@@ -708,7 +782,7 @@ z
     <use xlink:href="#MalgunGothicBold-43b" transform="translate(351.0625 0)"/>
    </g>
   </g>
-  <g id="text_8">
+  <g id="text_9">
    <!-- 평균 폭 (%p) -->
    <g style="fill: #172534" transform="translate(434.869687 20.897109) scale(0.11 -0.11)">
     <use xlink:href="#MalgunGothicBold-ade"/>
@@ -722,7 +796,7 @@ z
     <use xlink:href="#MalgunGothicBold-b" transform="translate(556.296875 0)"/>
    </g>
   </g>
-  <g id="text_9">
+  <g id="text_10">
    <!-- 그 외 시간 -->
    <g style="fill: #172534" transform="translate(448.265625 36.09627) scale(0.11 -0.11)">
     <use xlink:href="#MalgunGothicBold-30d"/>
@@ -733,9 +807,113 @@ z
     <use xlink:href="#MalgunGothicBold-27b" transform="translate(370.3125 0)"/>
    </g>
   </g>
-  <g id="text_10">
+  <g id="text_11">
+   <!-- 10분 뒤 -->
+   <g style="fill: #172534" transform="translate(20 59.59627) scale(0.11 -0.11)">
+    <defs>
+     <path id="MalgunGothic-14" d="M 2231 0
+L 1734 0
+L 1734 3972
+Q 1591 3828 1266 3661
+Q 941 3494 672 3428
+L 672 3959
+Q 1016 4056 1409 4275
+Q 1803 4494 2031 4700
+L 2231 4700
+L 2231 0
+z
+" transform="scale(0.015625)"/>
+     <path id="MalgunGothic-13" d="M 278 2206
+Q 278 3425 675 4050
+Q 1072 4675 1819 4675
+Q 3253 4675 3253 2319
+Q 3253 1156 2854 539
+Q 2456 -78 1716 -78
+Q 1016 -78 647 520
+Q 278 1119 278 2206
+z
+M 784 2231
+Q 784 344 1769 344
+Q 2747 344 2747 2259
+Q 2747 4250 1794 4250
+Q 784 4250 784 2231
+z
+" transform="scale(0.015625)"/>
+     <path id="MalgunGothic-657" d="M 1338 2994
+L 1338 5306
+L 1806 5306
+L 1806 4525
+L 4594 4525
+L 4594 5306
+L 5056 5306
+L 5056 2994
+L 1338 2994
+z
+M 4594 4109
+L 1806 4109
+L 1806 3406
+L 4594 3406
+L 4594 4109
+z
+M 3456 1863
+L 3456 494
+L 2988 494
+L 2988 1863
+L 403 1863
+L 403 2278
+L 5997 2278
+L 5997 1863
+L 3456 1863
+z
+M 1288 -384
+L 1288 1344
+L 1753 1344
+L 1753 31
+L 5216 31
+L 5216 -384
+L 1288 -384
+z
+" transform="scale(0.015625)"/>
+     <path id="MalgunGothic-3" transform="scale(0.015625)"/>
+     <path id="MalgunGothic-48b" d="M 4997 -563
+L 4997 5466
+L 5466 5466
+L 5466 -563
+L 4997 -563
+z
+M 1100 3034
+L 1100 5197
+L 3897 5197
+L 3897 4781
+L 1569 4781
+L 1569 3456
+L 3969 3456
+L 3969 3034
+L 1100 3034
+z
+M 2291 -391
+L 2291 1869
+Q 1275 1850 500 1850
+L 453 2259
+Q 1216 2259 2652 2286
+Q 4088 2313 4538 2350
+L 4563 1947
+Q 3781 1900 2766 1881
+L 2766 -391
+L 2291 -391
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#MalgunGothic-14"/>
+    <use xlink:href="#MalgunGothic-13" transform="translate(55.078125 0)"/>
+    <use xlink:href="#MalgunGothic-657" transform="translate(110.15625 0)"/>
+    <use xlink:href="#MalgunGothic-3" transform="translate(210.15625 0)"/>
+    <use xlink:href="#MalgunGothic-48b" transform="translate(245.3125 0)"/>
+   </g>
+  </g>
+  <g id="text_12">
    <!-- Split CP -->
-   <g style="fill: #172534" transform="translate(20 58.75) scale(0.11 -0.11)">
+   <g style="fill: #172534" transform="translate(84 58.75) scale(0.11 -0.11)">
     <defs>
      <path id="STIXGeneral-Regular-36" d="M 3002 2963
 L 2842 2963
@@ -946,10 +1124,29 @@ z
     <use xlink:href="#STIXGeneral-Regular-33" transform="translate(280.6875 0)"/>
    </g>
   </g>
-  <g id="text_11">
-   <!-- 18.75% -->
-   <g style="fill: #172534" transform="translate(165.032656 58.75) scale(0.11 -0.11)">
+  <g id="text_13">
+   <!-- 41.67% -->
+   <g style="fill: #172534" transform="translate(209.032656 58.75) scale(0.11 -0.11)">
     <defs>
+     <path id="STIXGeneral-Regular-17" d="M 3027 1069
+L 2368 1069
+L 2368 0
+L 1869 0
+L 1869 1069
+L 77 1069
+L 77 1478
+L 2086 4326
+L 2368 4326
+L 2368 1478
+L 3027 1478
+L 3027 1069
+z
+M 1869 1478
+L 1869 3674
+L 333 1478
+L 1869 1478
+z
+" transform="scale(0.015625)"/>
      <path id="STIXGeneral-Regular-14" d="M 2522 0
 L 755 0
 L 755 96
@@ -968,46 +1165,6 @@ Q 2170 96 2522 96
 L 2522 0
 z
 " transform="scale(0.015625)"/>
-     <path id="STIXGeneral-Regular-1b" d="M 2848 992
-Q 2848 499 2505 204
-Q 2163 -90 1587 -90
-Q 1050 -90 704 204
-Q 358 499 358 954
-Q 358 1293 524 1533
-Q 691 1773 1190 2125
-Q 710 2522 553 2765
-Q 397 3008 397 3328
-Q 397 3782 745 4054
-Q 1094 4326 1638 4326
-Q 2106 4326 2410 4060
-Q 2714 3795 2714 3411
-Q 2714 3059 2531 2848
-Q 2349 2637 1856 2374
-Q 2432 1990 2640 1689
-Q 2848 1389 2848 992
-z
-M 2272 3411
-Q 2272 3744 2086 3945
-Q 1901 4147 1574 4147
-Q 1248 4147 1059 3977
-Q 870 3808 870 3513
-Q 870 3219 1059 2979
-Q 1248 2739 1670 2490
-Q 1997 2682 2134 2896
-Q 2272 3110 2272 3411
-z
-M 1734 1741
-L 1357 1997
-Q 1075 1766 960 1545
-Q 845 1325 845 1011
-Q 845 576 1065 333
-Q 1286 90 1658 90
-Q 1971 90 2166 285
-Q 2362 480 2362 794
-Q 2362 1082 2214 1299
-Q 2067 1517 1734 1741
-z
-" transform="scale(0.015625)"/>
      <path id="STIXGeneral-Regular-11" d="M 1158 275
 Q 1158 134 1052 32
 Q 947 -70 800 -70
@@ -1017,6 +1174,31 @@ Q 448 429 553 534
 Q 659 640 806 640
 Q 947 640 1052 531
 Q 1158 422 1158 275
+z
+" transform="scale(0.015625)"/>
+     <path id="STIXGeneral-Regular-19" d="M 2854 4378
+L 2867 4275
+Q 2112 4154 1606 3664
+Q 1101 3174 973 2451
+Q 1344 2739 1786 2739
+Q 2349 2739 2672 2380
+Q 2995 2022 2995 1402
+Q 2995 774 2669 378
+Q 2291 -90 1651 -90
+Q 870 -90 518 557
+Q 218 1107 218 1786
+Q 218 2835 915 3552
+Q 1312 3962 1731 4131
+Q 2150 4301 2854 4378
+z
+M 2419 1203
+Q 2419 2445 1555 2445
+Q 1235 2445 1024 2275
+Q 813 2106 813 1702
+Q 813 954 1046 522
+Q 1280 90 1722 90
+Q 2061 90 2240 394
+Q 2419 698 2419 1203
 z
 " transform="scale(0.015625)"/>
      <path id="STIXGeneral-Regular-1a" d="M 2874 4134
@@ -1030,35 +1212,6 @@ L 128 3296
 L 512 4237
 L 2874 4237
 L 2874 4134
-z
-" transform="scale(0.015625)"/>
-     <path id="STIXGeneral-Regular-18" d="M 2803 4358
-L 2573 3814
-Q 2534 3731 2400 3731
-L 1158 3731
-L 902 3187
-Q 1606 3053 1920 2896
-Q 2234 2739 2502 2368
-Q 2726 2061 2726 1555
-Q 2726 1094 2576 780
-Q 2426 467 2099 224
-Q 1664 -90 1011 -90
-Q 646 -90 422 19
-Q 198 128 198 307
-Q 198 550 486 550
-Q 717 550 960 352
-Q 1210 147 1414 147
-Q 1747 147 2012 480
-Q 2278 813 2278 1229
-Q 2278 1843 1850 2189
-Q 1293 2637 486 2637
-Q 410 2637 410 2688
-L 416 2720
-L 1114 4237
-L 2438 4237
-Q 2547 4237 2608 4269
-Q 2669 4301 2746 4403
-L 2803 4358
 z
 " transform="scale(0.015625)"/>
      <path id="STIXGeneral-Regular-8" d="M 4390 1363
@@ -1117,17 +1270,17 @@ Q 2054 3091 2054 3642
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#STIXGeneral-Regular-14"/>
-    <use xlink:href="#STIXGeneral-Regular-1b" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-17"/>
+    <use xlink:href="#STIXGeneral-Regular-14" transform="translate(50 0)"/>
     <use xlink:href="#STIXGeneral-Regular-11" transform="translate(100 0)"/>
-    <use xlink:href="#STIXGeneral-Regular-1a" transform="translate(125 0)"/>
-    <use xlink:href="#STIXGeneral-Regular-18" transform="translate(175 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-19" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1a" transform="translate(175 0)"/>
     <use xlink:href="#STIXGeneral-Regular-8" transform="translate(225 0)"/>
    </g>
   </g>
-  <g id="text_12">
-   <!-- 93.39% -->
-   <g style="fill: #172534" transform="translate(265.032656 58.75) scale(0.11 -0.11)">
+  <g id="text_14">
+   <!-- 90.25% -->
+   <g style="fill: #172534" transform="translate(295.032656 58.75) scale(0.11 -0.11)">
     <defs>
      <path id="STIXGeneral-Regular-1c" d="M 378 -141
 L 358 -13
@@ -1155,6 +1308,138 @@ Q 781 2464 995 2128
 Q 1210 1792 1568 1792
 Q 1824 1792 2070 1917
 Q 2317 2042 2317 2272
+z
+" transform="scale(0.015625)"/>
+     <path id="STIXGeneral-Regular-13" d="M 3046 2112
+Q 3046 1683 2963 1302
+Q 2880 922 2717 602
+Q 2554 282 2266 96
+Q 1978 -90 1600 -90
+Q 1210 -90 915 108
+Q 621 307 461 640
+Q 301 973 227 1350
+Q 154 1728 154 2150
+Q 154 2746 301 3222
+Q 448 3699 790 4012
+Q 1133 4326 1626 4326
+Q 2253 4326 2649 3712
+Q 3046 3098 3046 2112
+z
+M 2432 2080
+Q 2432 3091 2217 3625
+Q 2003 4160 1587 4160
+Q 1190 4160 979 3622
+Q 768 3085 768 2106
+Q 768 1120 979 598
+Q 1190 77 1600 77
+Q 2003 77 2217 598
+Q 2432 1120 2432 2080
+z
+" transform="scale(0.015625)"/>
+     <path id="STIXGeneral-Regular-15" d="M 3034 877
+L 2688 0
+L 186 0
+L 186 77
+L 1325 1286
+Q 1773 1754 1965 2144
+Q 2157 2534 2157 2950
+Q 2157 3379 1920 3616
+Q 1683 3853 1267 3853
+Q 922 3853 720 3673
+Q 518 3494 326 3021
+L 192 3053
+Q 301 3648 630 3987
+Q 960 4326 1523 4326
+Q 2054 4326 2380 4006
+Q 2707 3686 2707 3200
+Q 2707 2477 1888 1613
+L 832 486
+L 2330 486
+Q 2541 486 2665 569
+Q 2790 653 2944 915
+L 3034 877
+z
+" transform="scale(0.015625)"/>
+     <path id="STIXGeneral-Regular-18" d="M 2803 4358
+L 2573 3814
+Q 2534 3731 2400 3731
+L 1158 3731
+L 902 3187
+Q 1606 3053 1920 2896
+Q 2234 2739 2502 2368
+Q 2726 2061 2726 1555
+Q 2726 1094 2576 780
+Q 2426 467 2099 224
+Q 1664 -90 1011 -90
+Q 646 -90 422 19
+Q 198 128 198 307
+Q 198 550 486 550
+Q 717 550 960 352
+Q 1210 147 1414 147
+Q 1747 147 2012 480
+Q 2278 813 2278 1229
+Q 2278 1843 1850 2189
+Q 1293 2637 486 2637
+Q 410 2637 410 2688
+L 416 2720
+L 1114 4237
+L 2438 4237
+Q 2547 4237 2608 4269
+Q 2669 4301 2746 4403
+L 2803 4358
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#STIXGeneral-Regular-1c"/>
+    <use xlink:href="#STIXGeneral-Regular-13" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(100 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-15" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-18" transform="translate(175 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-8" transform="translate(225 0)"/>
+   </g>
+  </g>
+  <g id="text_15">
+   <!-- 2.803 -->
+   <g style="fill: #172534" transform="translate(389.25 58.75) scale(0.11 -0.11)">
+    <defs>
+     <path id="STIXGeneral-Regular-1b" d="M 2848 992
+Q 2848 499 2505 204
+Q 2163 -90 1587 -90
+Q 1050 -90 704 204
+Q 358 499 358 954
+Q 358 1293 524 1533
+Q 691 1773 1190 2125
+Q 710 2522 553 2765
+Q 397 3008 397 3328
+Q 397 3782 745 4054
+Q 1094 4326 1638 4326
+Q 2106 4326 2410 4060
+Q 2714 3795 2714 3411
+Q 2714 3059 2531 2848
+Q 2349 2637 1856 2374
+Q 2432 1990 2640 1689
+Q 2848 1389 2848 992
+z
+M 2272 3411
+Q 2272 3744 2086 3945
+Q 1901 4147 1574 4147
+Q 1248 4147 1059 3977
+Q 870 3808 870 3513
+Q 870 3219 1059 2979
+Q 1248 2739 1670 2490
+Q 1997 2682 2134 2896
+Q 2272 3110 2272 3411
+z
+M 1734 1741
+L 1357 1997
+Q 1075 1766 960 1545
+Q 845 1325 845 1011
+Q 845 576 1065 333
+Q 1286 90 1658 90
+Q 1971 90 2166 285
+Q 2362 480 2362 794
+Q 2362 1082 2214 1299
+Q 2067 1517 1734 1741
 z
 " transform="scale(0.015625)"/>
      <path id="STIXGeneral-Regular-16" d="M 390 3264
@@ -1187,63 +1472,36 @@ Q 768 3942 390 3264
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#STIXGeneral-Regular-1c"/>
-    <use xlink:href="#STIXGeneral-Regular-16" transform="translate(50 0)"/>
-    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(100 0)"/>
-    <use xlink:href="#STIXGeneral-Regular-16" transform="translate(125 0)"/>
-    <use xlink:href="#STIXGeneral-Regular-1c" transform="translate(175 0)"/>
-    <use xlink:href="#STIXGeneral-Regular-8" transform="translate(225 0)"/>
-   </g>
-  </g>
-  <g id="text_13">
-   <!-- 8.332 -->
-   <g style="fill: #172534" transform="translate(374.25 58.75) scale(0.11 -0.11)">
-    <defs>
-     <path id="STIXGeneral-Regular-15" d="M 3034 877
-L 2688 0
-L 186 0
-L 186 77
-L 1325 1286
-Q 1773 1754 1965 2144
-Q 2157 2534 2157 2950
-Q 2157 3379 1920 3616
-Q 1683 3853 1267 3853
-Q 922 3853 720 3673
-Q 518 3494 326 3021
-L 192 3053
-Q 301 3648 630 3987
-Q 960 4326 1523 4326
-Q 2054 4326 2380 4006
-Q 2707 3686 2707 3200
-Q 2707 2477 1888 1613
-L 832 486
-L 2330 486
-Q 2541 486 2665 569
-Q 2790 653 2944 915
-L 3034 877
-z
-" transform="scale(0.015625)"/>
-    </defs>
-    <use xlink:href="#STIXGeneral-Regular-1b"/>
+    <use xlink:href="#STIXGeneral-Regular-15"/>
     <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
-    <use xlink:href="#STIXGeneral-Regular-16" transform="translate(75 0)"/>
-    <use xlink:href="#STIXGeneral-Regular-16" transform="translate(125 0)"/>
-    <use xlink:href="#STIXGeneral-Regular-15" transform="translate(175 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1b" transform="translate(75 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-13" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-16" transform="translate(175 0)"/>
    </g>
   </g>
-  <g id="text_14">
-   <!-- 8.332 -->
+  <g id="text_16">
+   <!-- 2.803 -->
    <g style="fill: #172534" transform="translate(475.25 58.75) scale(0.11 -0.11)">
-    <use xlink:href="#STIXGeneral-Regular-1b"/>
+    <use xlink:href="#STIXGeneral-Regular-15"/>
     <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
-    <use xlink:href="#STIXGeneral-Regular-16" transform="translate(75 0)"/>
-    <use xlink:href="#STIXGeneral-Regular-16" transform="translate(125 0)"/>
-    <use xlink:href="#STIXGeneral-Regular-15" transform="translate(175 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1b" transform="translate(75 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-13" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-16" transform="translate(175 0)"/>
    </g>
   </g>
-  <g id="text_15">
+  <g id="text_17">
+   <!-- 10분 뒤 -->
+   <g style="fill: #172534" transform="translate(20 81.59627) scale(0.11 -0.11)">
+    <use xlink:href="#MalgunGothic-14"/>
+    <use xlink:href="#MalgunGothic-13" transform="translate(55.078125 0)"/>
+    <use xlink:href="#MalgunGothic-657" transform="translate(110.15625 0)"/>
+    <use xlink:href="#MalgunGothic-3" transform="translate(210.15625 0)"/>
+    <use xlink:href="#MalgunGothic-48b" transform="translate(245.3125 0)"/>
+   </g>
+  </g>
+  <g id="text_18">
    <!-- Rolling CP -->
-   <g style="fill: #172534" transform="translate(20 80.75) scale(0.11 -0.11)">
+   <g style="fill: #172534" transform="translate(84 80.75) scale(0.11 -0.11)">
     <defs>
      <path id="STIXGeneral-Regular-35" d="M 4224 0
 L 3187 0
@@ -1405,106 +1663,61 @@ z
     <use xlink:href="#STIXGeneral-Regular-33" transform="translate(389.390625 0)"/>
    </g>
   </g>
-  <g id="text_16">
-   <!-- 26.56% -->
-   <g style="fill: #172534" transform="translate(165.032656 80.75) scale(0.11 -0.11)">
-    <defs>
-     <path id="STIXGeneral-Regular-19" d="M 2854 4378
-L 2867 4275
-Q 2112 4154 1606 3664
-Q 1101 3174 973 2451
-Q 1344 2739 1786 2739
-Q 2349 2739 2672 2380
-Q 2995 2022 2995 1402
-Q 2995 774 2669 378
-Q 2291 -90 1651 -90
-Q 870 -90 518 557
-Q 218 1107 218 1786
-Q 218 2835 915 3552
-Q 1312 3962 1731 4131
-Q 2150 4301 2854 4378
-z
-M 2419 1203
-Q 2419 2445 1555 2445
-Q 1235 2445 1024 2275
-Q 813 2106 813 1702
-Q 813 954 1046 522
-Q 1280 90 1722 90
-Q 2061 90 2240 394
-Q 2419 698 2419 1203
-z
-" transform="scale(0.015625)"/>
-    </defs>
-    <use xlink:href="#STIXGeneral-Regular-15"/>
-    <use xlink:href="#STIXGeneral-Regular-19" transform="translate(50 0)"/>
-    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(100 0)"/>
-    <use xlink:href="#STIXGeneral-Regular-18" transform="translate(125 0)"/>
-    <use xlink:href="#STIXGeneral-Regular-19" transform="translate(175 0)"/>
-    <use xlink:href="#STIXGeneral-Regular-8" transform="translate(225 0)"/>
-   </g>
-  </g>
-  <g id="text_17">
-   <!-- 93.28% -->
-   <g style="fill: #172534" transform="translate(265.032656 80.75) scale(0.11 -0.11)">
-    <use xlink:href="#STIXGeneral-Regular-1c"/>
-    <use xlink:href="#STIXGeneral-Regular-16" transform="translate(50 0)"/>
-    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(100 0)"/>
-    <use xlink:href="#STIXGeneral-Regular-15" transform="translate(125 0)"/>
-    <use xlink:href="#STIXGeneral-Regular-1b" transform="translate(175 0)"/>
-    <use xlink:href="#STIXGeneral-Regular-8" transform="translate(225 0)"/>
-   </g>
-  </g>
-  <g id="text_18">
-   <!-- 7.787 -->
-   <g style="fill: #172534" transform="translate(374.25 80.75) scale(0.11 -0.11)">
-    <use xlink:href="#STIXGeneral-Regular-1a"/>
-    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
-    <use xlink:href="#STIXGeneral-Regular-1a" transform="translate(75 0)"/>
-    <use xlink:href="#STIXGeneral-Regular-1b" transform="translate(125 0)"/>
-    <use xlink:href="#STIXGeneral-Regular-1a" transform="translate(175 0)"/>
-   </g>
-  </g>
   <g id="text_19">
-   <!-- 8.069 -->
-   <g style="fill: #172534" transform="translate(475.25 80.75) scale(0.11 -0.11)">
-    <defs>
-     <path id="STIXGeneral-Regular-13" d="M 3046 2112
-Q 3046 1683 2963 1302
-Q 2880 922 2717 602
-Q 2554 282 2266 96
-Q 1978 -90 1600 -90
-Q 1210 -90 915 108
-Q 621 307 461 640
-Q 301 973 227 1350
-Q 154 1728 154 2150
-Q 154 2746 301 3222
-Q 448 3699 790 4012
-Q 1133 4326 1626 4326
-Q 2253 4326 2649 3712
-Q 3046 3098 3046 2112
-z
-M 2432 2080
-Q 2432 3091 2217 3625
-Q 2003 4160 1587 4160
-Q 1190 4160 979 3622
-Q 768 3085 768 2106
-Q 768 1120 979 598
-Q 1190 77 1600 77
-Q 2003 77 2217 598
-Q 2432 1120 2432 2080
-z
-" transform="scale(0.015625)"/>
-    </defs>
-    <use xlink:href="#STIXGeneral-Regular-1b"/>
-    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
-    <use xlink:href="#STIXGeneral-Regular-13" transform="translate(75 0)"/>
+   <!-- 40.62% -->
+   <g style="fill: #172534" transform="translate(209.032656 80.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-17"/>
+    <use xlink:href="#STIXGeneral-Regular-13" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(100 0)"/>
     <use xlink:href="#STIXGeneral-Regular-19" transform="translate(125 0)"/>
-    <use xlink:href="#STIXGeneral-Regular-1c" transform="translate(175 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-15" transform="translate(175 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-8" transform="translate(225 0)"/>
    </g>
   </g>
   <g id="text_20">
+   <!-- 91.20% -->
+   <g style="fill: #172534" transform="translate(295.032656 80.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-1c"/>
+    <use xlink:href="#STIXGeneral-Regular-14" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(100 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-15" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-13" transform="translate(175 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-8" transform="translate(225 0)"/>
+   </g>
+  </g>
+  <g id="text_21">
+   <!-- 2.747 -->
+   <g style="fill: #172534" transform="translate(389.25 80.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-15"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1a" transform="translate(75 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-17" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1a" transform="translate(175 0)"/>
+   </g>
+  </g>
+  <g id="text_22">
+   <!-- 2.866 -->
+   <g style="fill: #172534" transform="translate(475.25 80.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-15"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1b" transform="translate(75 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-19" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-19" transform="translate(175 0)"/>
+   </g>
+  </g>
+  <g id="text_23">
+   <!-- 10분 뒤 -->
+   <g style="fill: #172534" transform="translate(20 103.59627) scale(0.11 -0.11)">
+    <use xlink:href="#MalgunGothic-14"/>
+    <use xlink:href="#MalgunGothic-13" transform="translate(55.078125 0)"/>
+    <use xlink:href="#MalgunGothic-657" transform="translate(110.15625 0)"/>
+    <use xlink:href="#MalgunGothic-3" transform="translate(210.15625 0)"/>
+    <use xlink:href="#MalgunGothic-48b" transform="translate(245.3125 0)"/>
+   </g>
+  </g>
+  <g id="text_24">
    <!-- ResCP -->
-   <g style="fill: #172534" transform="translate(20 102.75) scale(0.11 -0.11)">
+   <g style="fill: #172534" transform="translate(84 102.75) scale(0.11 -0.11)">
     <defs>
      <path id="STIXGeneral-Regular-48" d="M 2611 1050
 L 2714 1005
@@ -1573,30 +1786,698 @@ z
     <use xlink:href="#STIXGeneral-Regular-33" transform="translate(215.3125 0)"/>
    </g>
   </g>
-  <g id="text_21">
-   <!-- 3.44% -->
-   <g style="fill: #172534" transform="translate(170.532656 102.75) scale(0.11 -0.11)">
+  <g id="text_25">
+   <!-- 37.08% -->
+   <g style="fill: #172534" transform="translate(209.032656 102.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-16"/>
+    <use xlink:href="#STIXGeneral-Regular-1a" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(100 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-13" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1b" transform="translate(175 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-8" transform="translate(225 0)"/>
+   </g>
+  </g>
+  <g id="text_26">
+   <!-- 87.92% -->
+   <g style="fill: #172534" transform="translate(295.032656 102.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-1b"/>
+    <use xlink:href="#STIXGeneral-Regular-1a" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(100 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1c" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-15" transform="translate(175 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-8" transform="translate(225 0)"/>
+   </g>
+  </g>
+  <g id="text_27">
+   <!-- 2.497 -->
+   <g style="fill: #172534" transform="translate(389.25 102.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-15"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-17" transform="translate(75 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1c" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1a" transform="translate(175 0)"/>
+   </g>
+  </g>
+  <g id="text_28">
+   <!-- 1.793 -->
+   <g style="fill: #172534" transform="translate(475.25 102.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-14"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1a" transform="translate(75 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1c" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-16" transform="translate(175 0)"/>
+   </g>
+  </g>
+  <g id="text_29">
+   <!-- 30분 뒤 -->
+   <g style="fill: #172534" transform="translate(20 125.59627) scale(0.11 -0.11)">
     <defs>
-     <path id="STIXGeneral-Regular-17" d="M 3027 1069
-L 2368 1069
-L 2368 0
-L 1869 0
-L 1869 1069
-L 77 1069
-L 77 1478
-L 2086 4326
-L 2368 4326
-L 2368 1478
-L 3027 1478
-L 3027 1069
-z
-M 1869 1478
-L 1869 3674
-L 333 1478
-L 1869 1478
+     <path id="MalgunGothic-16" d="M 416 719
+Q 891 344 1478 344
+Q 1959 344 2254 587
+Q 2550 831 2550 1247
+Q 2550 2169 1253 2169
+L 872 2169
+L 872 2591
+L 1234 2591
+Q 2388 2591 2388 3453
+Q 2388 4250 1509 4250
+Q 1022 4250 594 3916
+L 594 4413
+Q 1031 4675 1634 4675
+Q 2184 4675 2539 4372
+Q 2894 4069 2894 3581
+Q 2894 2678 1972 2409
+L 1972 2400
+Q 2469 2356 2764 2053
+Q 3059 1750 3059 1300
+Q 3059 672 2604 297
+Q 2150 -78 1450 -78
+Q 806 -78 416 169
+L 416 719
 z
 " transform="scale(0.015625)"/>
     </defs>
+    <use xlink:href="#MalgunGothic-16"/>
+    <use xlink:href="#MalgunGothic-13" transform="translate(55.078125 0)"/>
+    <use xlink:href="#MalgunGothic-657" transform="translate(110.15625 0)"/>
+    <use xlink:href="#MalgunGothic-3" transform="translate(210.15625 0)"/>
+    <use xlink:href="#MalgunGothic-48b" transform="translate(245.3125 0)"/>
+   </g>
+  </g>
+  <g id="text_30">
+   <!-- Split CP -->
+   <g style="fill: #172534" transform="translate(84 124.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-36"/>
+    <use xlink:href="#STIXGeneral-Regular-53" transform="translate(55.59375 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-4f" transform="translate(105.59375 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-4c" transform="translate(133.390625 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-57" transform="translate(161.1875 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-3" transform="translate(188.984375 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-26" transform="translate(213.984375 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-33" transform="translate(280.6875 0)"/>
+   </g>
+  </g>
+  <g id="text_31">
+   <!-- 38.54% -->
+   <g style="fill: #172534" transform="translate(209.032656 124.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-16"/>
+    <use xlink:href="#STIXGeneral-Regular-1b" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(100 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-18" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-17" transform="translate(175 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-8" transform="translate(225 0)"/>
+   </g>
+  </g>
+  <g id="text_32">
+   <!-- 90.51% -->
+   <g style="fill: #172534" transform="translate(295.032656 124.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-1c"/>
+    <use xlink:href="#STIXGeneral-Regular-13" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(100 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-18" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-14" transform="translate(175 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-8" transform="translate(225 0)"/>
+   </g>
+  </g>
+  <g id="text_33">
+   <!-- 4.201 -->
+   <g style="fill: #172534" transform="translate(389.25 124.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-17"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-15" transform="translate(75 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-13" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-14" transform="translate(175 0)"/>
+   </g>
+  </g>
+  <g id="text_34">
+   <!-- 4.201 -->
+   <g style="fill: #172534" transform="translate(475.25 124.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-17"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-15" transform="translate(75 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-13" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-14" transform="translate(175 0)"/>
+   </g>
+  </g>
+  <g id="text_35">
+   <!-- 30분 뒤 -->
+   <g style="fill: #172534" transform="translate(20 147.59627) scale(0.11 -0.11)">
+    <use xlink:href="#MalgunGothic-16"/>
+    <use xlink:href="#MalgunGothic-13" transform="translate(55.078125 0)"/>
+    <use xlink:href="#MalgunGothic-657" transform="translate(110.15625 0)"/>
+    <use xlink:href="#MalgunGothic-3" transform="translate(210.15625 0)"/>
+    <use xlink:href="#MalgunGothic-48b" transform="translate(245.3125 0)"/>
+   </g>
+  </g>
+  <g id="text_36">
+   <!-- Rolling CP -->
+   <g style="fill: #172534" transform="translate(84 146.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-35"/>
+    <use xlink:href="#STIXGeneral-Regular-52" transform="translate(64.296875 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-4f" transform="translate(114.296875 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-4f" transform="translate(142.09375 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-4c" transform="translate(169.890625 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-51" transform="translate(197.6875 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-4a" transform="translate(247.6875 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-3" transform="translate(297.6875 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-26" transform="translate(322.6875 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-33" transform="translate(389.390625 0)"/>
+   </g>
+  </g>
+  <g id="text_37">
+   <!-- 40.62% -->
+   <g style="fill: #172534" transform="translate(209.032656 146.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-17"/>
+    <use xlink:href="#STIXGeneral-Regular-13" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(100 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-19" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-15" transform="translate(175 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-8" transform="translate(225 0)"/>
+   </g>
+  </g>
+  <g id="text_38">
+   <!-- 91.23% -->
+   <g style="fill: #172534" transform="translate(295.032656 146.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-1c"/>
+    <use xlink:href="#STIXGeneral-Regular-14" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(100 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-15" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-16" transform="translate(175 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-8" transform="translate(225 0)"/>
+   </g>
+  </g>
+  <g id="text_39">
+   <!-- 4.469 -->
+   <g style="fill: #172534" transform="translate(389.25 146.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-17"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-17" transform="translate(75 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-19" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1c" transform="translate(175 0)"/>
+   </g>
+  </g>
+  <g id="text_40">
+   <!-- 4.473 -->
+   <g style="fill: #172534" transform="translate(475.25 146.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-17"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-17" transform="translate(75 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1a" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-16" transform="translate(175 0)"/>
+   </g>
+  </g>
+  <g id="text_41">
+   <!-- 30분 뒤 -->
+   <g style="fill: #172534" transform="translate(20 169.59627) scale(0.11 -0.11)">
+    <use xlink:href="#MalgunGothic-16"/>
+    <use xlink:href="#MalgunGothic-13" transform="translate(55.078125 0)"/>
+    <use xlink:href="#MalgunGothic-657" transform="translate(110.15625 0)"/>
+    <use xlink:href="#MalgunGothic-3" transform="translate(210.15625 0)"/>
+    <use xlink:href="#MalgunGothic-48b" transform="translate(245.3125 0)"/>
+   </g>
+  </g>
+  <g id="text_42">
+   <!-- ResCP -->
+   <g style="fill: #172534" transform="translate(84 168.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-35"/>
+    <use xlink:href="#STIXGeneral-Regular-48" transform="translate(65.296875 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-56" transform="translate(109.703125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-26" transform="translate(148.609375 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-33" transform="translate(215.3125 0)"/>
+   </g>
+  </g>
+  <g id="text_43">
+   <!-- 39.79% -->
+   <g style="fill: #172534" transform="translate(209.032656 168.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-16"/>
+    <use xlink:href="#STIXGeneral-Regular-1c" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(100 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1a" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1c" transform="translate(175 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-8" transform="translate(225 0)"/>
+   </g>
+  </g>
+  <g id="text_44">
+   <!-- 87.79% -->
+   <g style="fill: #172534" transform="translate(295.032656 168.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-1b"/>
+    <use xlink:href="#STIXGeneral-Regular-1a" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(100 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1a" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1c" transform="translate(175 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-8" transform="translate(225 0)"/>
+   </g>
+  </g>
+  <g id="text_45">
+   <!-- 3.883 -->
+   <g style="fill: #172534" transform="translate(389.25 168.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-16"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1b" transform="translate(75 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1b" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-16" transform="translate(175 0)"/>
+   </g>
+  </g>
+  <g id="text_46">
+   <!-- 2.929 -->
+   <g style="fill: #172534" transform="translate(475.25 168.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-15"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1c" transform="translate(75 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-15" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1c" transform="translate(175 0)"/>
+   </g>
+  </g>
+  <g id="text_47">
+   <!-- 1시간 뒤 -->
+   <g style="fill: #172534" transform="translate(20 191.59627) scale(0.11 -0.11)">
+    <defs>
+     <path id="MalgunGothic-764" d="M 4947 -563
+L 4947 5466
+L 5416 5466
+L 5416 -563
+L 4947 -563
+z
+M 3769 966
+Q 3263 1353 2820 1939
+Q 2378 2525 2259 2950
+Q 2116 2463 1687 1872
+Q 1259 1281 756 891
+L 397 1203
+Q 1141 1703 1581 2479
+Q 2022 3256 2022 4063
+L 2022 5050
+L 2484 5050
+L 2484 4084
+Q 2484 3303 2920 2556
+Q 3356 1809 4097 1331
+L 3769 966
+z
+" transform="scale(0.015625)"/>
+     <path id="MalgunGothic-27e" d="M 5125 3122
+L 5125 1063
+L 4659 1063
+L 4659 5466
+L 5125 5466
+L 5125 3541
+L 6034 3541
+L 6034 3122
+L 5125 3122
+z
+M 3513 5100
+Q 3403 3872 2556 3011
+Q 1709 2150 794 1800
+L 469 2163
+Q 1344 2450 2087 3172
+Q 2831 3894 2963 4678
+L 831 4678
+L 831 5100
+L 3513 5100
+z
+M 1459 -325
+L 1459 1509
+L 1925 1509
+L 1925 97
+L 5294 97
+L 5294 -325
+L 1459 -325
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#MalgunGothic-14"/>
+    <use xlink:href="#MalgunGothic-764" transform="translate(55.078125 0)"/>
+    <use xlink:href="#MalgunGothic-27e" transform="translate(155.078125 0)"/>
+    <use xlink:href="#MalgunGothic-3" transform="translate(255.078125 0)"/>
+    <use xlink:href="#MalgunGothic-48b" transform="translate(290.234375 0)"/>
+   </g>
+  </g>
+  <g id="text_48">
+   <!-- Split CP -->
+   <g style="fill: #172534" transform="translate(84 190.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-36"/>
+    <use xlink:href="#STIXGeneral-Regular-53" transform="translate(55.59375 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-4f" transform="translate(105.59375 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-4c" transform="translate(133.390625 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-57" transform="translate(161.1875 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-3" transform="translate(188.984375 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-26" transform="translate(213.984375 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-33" transform="translate(280.6875 0)"/>
+   </g>
+  </g>
+  <g id="text_49">
+   <!-- 25.89% -->
+   <g style="fill: #172534" transform="translate(209.032656 190.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-15"/>
+    <use xlink:href="#STIXGeneral-Regular-18" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(100 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1b" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1c" transform="translate(175 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-8" transform="translate(225 0)"/>
+   </g>
+  </g>
+  <g id="text_50">
+   <!-- 92.08% -->
+   <g style="fill: #172534" transform="translate(295.032656 190.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-1c"/>
+    <use xlink:href="#STIXGeneral-Regular-15" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(100 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-13" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1b" transform="translate(175 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-8" transform="translate(225 0)"/>
+   </g>
+  </g>
+  <g id="text_51">
+   <!-- 6.297 -->
+   <g style="fill: #172534" transform="translate(389.25 190.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-19"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-15" transform="translate(75 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1c" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1a" transform="translate(175 0)"/>
+   </g>
+  </g>
+  <g id="text_52">
+   <!-- 6.297 -->
+   <g style="fill: #172534" transform="translate(475.25 190.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-19"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-15" transform="translate(75 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1c" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1a" transform="translate(175 0)"/>
+   </g>
+  </g>
+  <g id="text_53">
+   <!-- 1시간 뒤 -->
+   <g style="fill: #172534" transform="translate(20 213.59627) scale(0.11 -0.11)">
+    <use xlink:href="#MalgunGothic-14"/>
+    <use xlink:href="#MalgunGothic-764" transform="translate(55.078125 0)"/>
+    <use xlink:href="#MalgunGothic-27e" transform="translate(155.078125 0)"/>
+    <use xlink:href="#MalgunGothic-3" transform="translate(255.078125 0)"/>
+    <use xlink:href="#MalgunGothic-48b" transform="translate(290.234375 0)"/>
+   </g>
+  </g>
+  <g id="text_54">
+   <!-- Rolling CP -->
+   <g style="fill: #172534" transform="translate(84 212.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-35"/>
+    <use xlink:href="#STIXGeneral-Regular-52" transform="translate(64.296875 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-4f" transform="translate(114.296875 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-4f" transform="translate(142.09375 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-4c" transform="translate(169.890625 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-51" transform="translate(197.6875 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-4a" transform="translate(247.6875 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-3" transform="translate(297.6875 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-26" transform="translate(322.6875 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-33" transform="translate(389.390625 0)"/>
+   </g>
+  </g>
+  <g id="text_55">
+   <!-- 25.00% -->
+   <g style="fill: #172534" transform="translate(209.032656 212.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-15"/>
+    <use xlink:href="#STIXGeneral-Regular-18" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(100 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-13" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-13" transform="translate(175 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-8" transform="translate(225 0)"/>
+   </g>
+  </g>
+  <g id="text_56">
+   <!-- 91.59% -->
+   <g style="fill: #172534" transform="translate(295.032656 212.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-1c"/>
+    <use xlink:href="#STIXGeneral-Regular-14" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(100 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-18" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1c" transform="translate(175 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-8" transform="translate(225 0)"/>
+   </g>
+  </g>
+  <g id="text_57">
+   <!-- 5.969 -->
+   <g style="fill: #172534" transform="translate(389.25 212.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-18"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1c" transform="translate(75 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-19" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1c" transform="translate(175 0)"/>
+   </g>
+  </g>
+  <g id="text_58">
+   <!-- 6.224 -->
+   <g style="fill: #172534" transform="translate(475.25 212.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-19"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-15" transform="translate(75 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-15" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-17" transform="translate(175 0)"/>
+   </g>
+  </g>
+  <g id="text_59">
+   <!-- 1시간 뒤 -->
+   <g style="fill: #172534" transform="translate(20 235.59627) scale(0.11 -0.11)">
+    <use xlink:href="#MalgunGothic-14"/>
+    <use xlink:href="#MalgunGothic-764" transform="translate(55.078125 0)"/>
+    <use xlink:href="#MalgunGothic-27e" transform="translate(155.078125 0)"/>
+    <use xlink:href="#MalgunGothic-3" transform="translate(255.078125 0)"/>
+    <use xlink:href="#MalgunGothic-48b" transform="translate(290.234375 0)"/>
+   </g>
+  </g>
+  <g id="text_60">
+   <!-- ResCP -->
+   <g style="fill: #172534" transform="translate(84 234.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-35"/>
+    <use xlink:href="#STIXGeneral-Regular-48" transform="translate(65.296875 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-56" transform="translate(109.703125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-26" transform="translate(148.609375 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-33" transform="translate(215.3125 0)"/>
+   </g>
+  </g>
+  <g id="text_61">
+   <!-- 19.82% -->
+   <g style="fill: #172534" transform="translate(209.032656 234.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-14"/>
+    <use xlink:href="#STIXGeneral-Regular-1c" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(100 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1b" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-15" transform="translate(175 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-8" transform="translate(225 0)"/>
+   </g>
+  </g>
+  <g id="text_62">
+   <!-- 88.09% -->
+   <g style="fill: #172534" transform="translate(295.032656 234.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-1b"/>
+    <use xlink:href="#STIXGeneral-Regular-1b" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(100 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-13" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1c" transform="translate(175 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-8" transform="translate(225 0)"/>
+   </g>
+  </g>
+  <g id="text_63">
+   <!-- 3.608 -->
+   <g style="fill: #172534" transform="translate(389.25 234.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-16"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-19" transform="translate(75 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-13" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1b" transform="translate(175 0)"/>
+   </g>
+  </g>
+  <g id="text_64">
+   <!-- 4.415 -->
+   <g style="fill: #172534" transform="translate(475.25 234.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-17"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-17" transform="translate(75 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-14" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-18" transform="translate(175 0)"/>
+   </g>
+  </g>
+  <g id="text_65">
+   <!-- 2시간 뒤 -->
+   <g style="fill: #172534" transform="translate(20 257.59627) scale(0.11 -0.11)">
+    <defs>
+     <path id="MalgunGothic-15" d="M 2519 3372
+Q 2519 3784 2275 4018
+Q 2031 4253 1628 4253
+Q 1341 4253 1053 4104
+Q 766 3956 534 3697
+L 534 4234
+Q 981 4675 1691 4675
+Q 2281 4675 2642 4334
+Q 3003 3994 3003 3416
+Q 3003 2919 2772 2545
+Q 2541 2172 1984 1775
+Q 1459 1406 1254 1215
+Q 1050 1025 967 854
+Q 884 684 884 450
+L 3116 450
+L 3116 0
+L 356 0
+L 356 225
+Q 356 603 461 870
+Q 566 1138 811 1392
+Q 1056 1647 1597 2022
+Q 2091 2363 2305 2670
+Q 2519 2978 2519 3372
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#MalgunGothic-15"/>
+    <use xlink:href="#MalgunGothic-764" transform="translate(55.078125 0)"/>
+    <use xlink:href="#MalgunGothic-27e" transform="translate(155.078125 0)"/>
+    <use xlink:href="#MalgunGothic-3" transform="translate(255.078125 0)"/>
+    <use xlink:href="#MalgunGothic-48b" transform="translate(290.234375 0)"/>
+   </g>
+  </g>
+  <g id="text_66">
+   <!-- Split CP -->
+   <g style="fill: #172534" transform="translate(84 256.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-36"/>
+    <use xlink:href="#STIXGeneral-Regular-53" transform="translate(55.59375 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-4f" transform="translate(105.59375 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-4c" transform="translate(133.390625 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-57" transform="translate(161.1875 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-3" transform="translate(188.984375 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-26" transform="translate(213.984375 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-33" transform="translate(280.6875 0)"/>
+   </g>
+  </g>
+  <g id="text_67">
+   <!-- 18.75% -->
+   <g style="fill: #172534" transform="translate(209.032656 256.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-14"/>
+    <use xlink:href="#STIXGeneral-Regular-1b" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(100 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1a" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-18" transform="translate(175 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-8" transform="translate(225 0)"/>
+   </g>
+  </g>
+  <g id="text_68">
+   <!-- 93.39% -->
+   <g style="fill: #172534" transform="translate(295.032656 256.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-1c"/>
+    <use xlink:href="#STIXGeneral-Regular-16" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(100 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-16" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1c" transform="translate(175 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-8" transform="translate(225 0)"/>
+   </g>
+  </g>
+  <g id="text_69">
+   <!-- 8.332 -->
+   <g style="fill: #172534" transform="translate(389.25 256.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-1b"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-16" transform="translate(75 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-16" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-15" transform="translate(175 0)"/>
+   </g>
+  </g>
+  <g id="text_70">
+   <!-- 8.332 -->
+   <g style="fill: #172534" transform="translate(475.25 256.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-1b"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-16" transform="translate(75 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-16" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-15" transform="translate(175 0)"/>
+   </g>
+  </g>
+  <g id="text_71">
+   <!-- 2시간 뒤 -->
+   <g style="fill: #172534" transform="translate(20 279.59627) scale(0.11 -0.11)">
+    <use xlink:href="#MalgunGothic-15"/>
+    <use xlink:href="#MalgunGothic-764" transform="translate(55.078125 0)"/>
+    <use xlink:href="#MalgunGothic-27e" transform="translate(155.078125 0)"/>
+    <use xlink:href="#MalgunGothic-3" transform="translate(255.078125 0)"/>
+    <use xlink:href="#MalgunGothic-48b" transform="translate(290.234375 0)"/>
+   </g>
+  </g>
+  <g id="text_72">
+   <!-- Rolling CP -->
+   <g style="fill: #172534" transform="translate(84 278.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-35"/>
+    <use xlink:href="#STIXGeneral-Regular-52" transform="translate(64.296875 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-4f" transform="translate(114.296875 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-4f" transform="translate(142.09375 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-4c" transform="translate(169.890625 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-51" transform="translate(197.6875 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-4a" transform="translate(247.6875 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-3" transform="translate(297.6875 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-26" transform="translate(322.6875 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-33" transform="translate(389.390625 0)"/>
+   </g>
+  </g>
+  <g id="text_73">
+   <!-- 26.56% -->
+   <g style="fill: #172534" transform="translate(209.032656 278.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-15"/>
+    <use xlink:href="#STIXGeneral-Regular-19" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(100 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-18" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-19" transform="translate(175 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-8" transform="translate(225 0)"/>
+   </g>
+  </g>
+  <g id="text_74">
+   <!-- 93.28% -->
+   <g style="fill: #172534" transform="translate(295.032656 278.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-1c"/>
+    <use xlink:href="#STIXGeneral-Regular-16" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(100 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-15" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1b" transform="translate(175 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-8" transform="translate(225 0)"/>
+   </g>
+  </g>
+  <g id="text_75">
+   <!-- 7.787 -->
+   <g style="fill: #172534" transform="translate(389.25 278.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-1a"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1a" transform="translate(75 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1b" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1a" transform="translate(175 0)"/>
+   </g>
+  </g>
+  <g id="text_76">
+   <!-- 8.069 -->
+   <g style="fill: #172534" transform="translate(475.25 278.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-1b"/>
+    <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-13" transform="translate(75 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-19" transform="translate(125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-1c" transform="translate(175 0)"/>
+   </g>
+  </g>
+  <g id="text_77">
+   <!-- 2시간 뒤 -->
+   <g style="fill: #172534" transform="translate(20 301.59627) scale(0.11 -0.11)">
+    <use xlink:href="#MalgunGothic-15"/>
+    <use xlink:href="#MalgunGothic-764" transform="translate(55.078125 0)"/>
+    <use xlink:href="#MalgunGothic-27e" transform="translate(155.078125 0)"/>
+    <use xlink:href="#MalgunGothic-3" transform="translate(255.078125 0)"/>
+    <use xlink:href="#MalgunGothic-48b" transform="translate(290.234375 0)"/>
+   </g>
+  </g>
+  <g id="text_78">
+   <!-- ResCP -->
+   <g style="fill: #172534" transform="translate(84 300.75) scale(0.11 -0.11)">
+    <use xlink:href="#STIXGeneral-Regular-35"/>
+    <use xlink:href="#STIXGeneral-Regular-48" transform="translate(65.296875 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-56" transform="translate(109.703125 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-26" transform="translate(148.609375 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-33" transform="translate(215.3125 0)"/>
+   </g>
+  </g>
+  <g id="text_79">
+   <!-- 3.44% -->
+   <g style="fill: #172534" transform="translate(214.532656 300.75) scale(0.11 -0.11)">
     <use xlink:href="#STIXGeneral-Regular-16"/>
     <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
     <use xlink:href="#STIXGeneral-Regular-17" transform="translate(75 0)"/>
@@ -1604,9 +2485,9 @@ z
     <use xlink:href="#STIXGeneral-Regular-8" transform="translate(175 0)"/>
    </g>
   </g>
-  <g id="text_22">
+  <g id="text_80">
    <!-- 89.73% -->
-   <g style="fill: #172534" transform="translate(265.032656 102.75) scale(0.11 -0.11)">
+   <g style="fill: #172534" transform="translate(295.032656 300.75) scale(0.11 -0.11)">
     <use xlink:href="#STIXGeneral-Regular-1b"/>
     <use xlink:href="#STIXGeneral-Regular-1c" transform="translate(50 0)"/>
     <use xlink:href="#STIXGeneral-Regular-11" transform="translate(100 0)"/>
@@ -1615,9 +2496,9 @@ z
     <use xlink:href="#STIXGeneral-Regular-8" transform="translate(225 0)"/>
    </g>
   </g>
-  <g id="text_23">
+  <g id="text_81">
    <!-- 4.251 -->
-   <g style="fill: #172534" transform="translate(374.25 102.75) scale(0.11 -0.11)">
+   <g style="fill: #172534" transform="translate(389.25 300.75) scale(0.11 -0.11)">
     <use xlink:href="#STIXGeneral-Regular-17"/>
     <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
     <use xlink:href="#STIXGeneral-Regular-15" transform="translate(75 0)"/>
@@ -1625,9 +2506,9 @@ z
     <use xlink:href="#STIXGeneral-Regular-14" transform="translate(175 0)"/>
    </g>
   </g>
-  <g id="text_24">
+  <g id="text_82">
    <!-- 6.508 -->
-   <g style="fill: #172534" transform="translate(475.25 102.75) scale(0.11 -0.11)">
+   <g style="fill: #172534" transform="translate(475.25 300.75) scale(0.11 -0.11)">
     <use xlink:href="#STIXGeneral-Regular-19"/>
     <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
     <use xlink:href="#STIXGeneral-Regular-18" transform="translate(75 0)"/>

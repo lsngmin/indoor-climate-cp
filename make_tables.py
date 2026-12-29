@@ -38,6 +38,8 @@ def draw(path, grid, widths, right, bold, caption="", ko=False):
     y = 32 if caption else 5
     rules.append((y, 1.05))
     for i, row in enumerate(grid):
+        if path.stem.split(".")[0] == "table09_night" and i > 1 and row[0] != grid[i-1][0]:
+            rules.append((y, .3))
         x, entries, height = 14, [], 0
         for j, (value, w) in enumerate(zip(row, widths, strict=True)):
             content = local(value, ko)
@@ -244,14 +246,17 @@ def comparisons():
           rows, [102, 112, 130, 148], [1, 2, 3], bold)
 
     time = pd.read_csv(RESULTS/"interval_by_time.csv")
-    time = time.query('scope == "all" and horizon == 12').set_index(["method", "period"])
+    time = time.query('scope == "all"').set_index(["horizon", "method", "period"]).sort_index()
     rows = []
-    for m in METHODS:
-        a, b = time.loc[m, "23:00-23:59"], time.loc[m, "other"]
-        rows.append([m, pct(a.picp_pct), pct(b.picp_pct), f"{a.mpiw:.3f}", f"{b.mpiw:.3f}"])
-    table(9, "night", "Two-hour forecasts by time of observation",
-          "Method~방법|Coverage\n23:00–23:59~포함률\n밤 11시대|Coverage\nOther hours~포함률\n그 외 시간|Width (pp)\n23:00–23:59~평균 폭 (%p)\n밤 11시대|Width (pp)\nOther hours~평균 폭 (%p)\n그 외 시간",
-          rows, [90, 100, 100, 101, 101], [1, 2, 3, 4], csv=True)
+    for h, label in zip(HORIZONS, ["10 min~10분 뒤", "30 min~30분 뒤", "1 h~1시간 뒤", "2 h~2시간 뒤"]):
+        for m in METHODS:
+            a, b = time.loc[(h, m, "23:00-23:59")], time.loc[(h, m, "other")]
+            assert a.target_count + b.target_count == 1104
+            rows.append([label, m, pct(a.picp_pct), pct(b.picp_pct), f"{a.mpiw:.3f}", f"{b.mpiw:.3f}"])
+    table(9, "night", "Coverage and mean interval width by forecast horizon and observation time",
+          "Horizon~예측 시간|Method~기법|Coverage\n23:00–23:59~포함률\n밤 11시대|Coverage\nOther hours~포함률\n그 외 시간|"
+          "Width (pp)\n23:00–23:59~평균 폭 (%p)\n밤 11시대|Width (pp)\nOther hours~평균 폭 (%p)\n그 외 시간",
+          rows, [64, 84, 86, 86, 86, 86], [2, 3, 4, 5], csv=True)
 
     by_method = "|Split CP|Rolling CP|ResCP"
     change = read("direction").set_index(["change", "method"])

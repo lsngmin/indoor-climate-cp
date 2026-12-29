@@ -342,6 +342,12 @@ Rolling CP와 ResCP는 과거의 예측 오차를 활용하여 예측구간을 �
 
 **Fig. 8. 입력 길이와 예측 시간에 따른 등각예측 기법별 성능 비교** &nbsp; <a href="figures/fig08_grid.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 8 PDF"></a> <a href="results/interval_grid.csv"><img align="middle" src="assets/csv.svg" alt="그림 8 수치 CSV"></a>
 
+**Table 8. 보정 기법별 전체 평균 성능** &nbsp; <a href="tables/table08_performance.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 8 PDF"></a> <a href="results/interval_summary.csv"><img align="middle" src="assets/csv.svg" alt="Table 8 CSV"></a>
+
+![보정 기법별 전체 평균 성능](tables/table08_performance.ko.svg)
+
+<a href="results/interval_conditions.csv"><img align="middle" src="assets/csv.svg" alt="192개 조건별 결과 CSV"></a> 192개 조건별 결과
+
 그림 8은 SVR에 입력한 과거 상대습도 기록의 길이에 따라 세 기법의 성능을 비교한 결과입니다. 각 그래프의 가로축은 몇 분 또는 몇 시간 뒤의 상대습도를 예측했는지 나타냅니다. 각 점은 네 재배 주기의 평균이며, 포함률 그래프의 회색 점선은 목표 포함률 90%를 나타냅니다.
 
 **포함률**은 입력 길이와 예측 시간에 따른 16개 조합에서 Split CP가 88.68–90.85%, Rolling CP가 89.49–90.67%였습니다. ResCP는 85.62–86.99%로 16개 조합 모두 목표 포함률에 미치지 못했습니다. 다만 재배 주기별로 나누어 보면 64개 조건 중 9개에서 90% 이상을 기록했습니다.
@@ -360,52 +366,49 @@ ResCP는 16개 조합 모두에서 예측구간이 가장 좁았습니다. 예�
 >
 > 그림 6에서 예측 시간이 길어질수록 가장 최근에 확인한 절대오차와 이번 예측의 절대오차 사이의 자기상관이 낮아졌습니다. 오차를 늦게 확인하는 것이 각 기법의 성능에 얼마나 영향을 미쳤는지 알아보려면 예측값을 그대로 두고 오차를 반영하는 시점만 바꿔 비교할 필요가 있습니다.
 
-### 밤 11시대의 예측구간 이탈 방향
+### 예측 오차 집중 시간대의 포함률 및 구간 이탈 분석
 
-![밤 11시대의 포함률과 실제 습도가 예측구간을 벗어난 방향](figures/fig09_night.svg)
+그림 7에서 밤 10시부터 자정 사이에 큰 오차가 집중되는 경향을 확인했습니다. 네 재배 주기를 합산했을 때 네 가지 예측 시간 모두 밤 11시대에 MAE가 가장 높아, 이 시간대에 실제 상대습도가 예측구간을 얼마나 자주 벗어났는지 살펴봤습니다.
 
-**Fig. 9. 밤 11시대의 포함률과 실제 습도가 예측구간을 벗어난 방향** &nbsp; <a href="figures/fig09_night.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 9 PDF"></a> <a href="results/interval_by_time.csv"><img align="middle" src="assets/csv.svg" alt="그림 9 수치 CSV"></a>
+![밤 11시대의 입력 길이와 예측 시간별 포함률 및 이탈 방향](figures/fig09_night.svg)
 
-왼쪽은 네 가지 예측 시간에서 **같은 측정 시점 24개**만 골라 비교했습니다. 오른쪽은 2시간 뒤 예측에서 사용할 수 있는 **48개 시점 전체**를 보여줍니다. 그래서 2시간 뒤 ResCP의 포함률은 왼쪽에서 1.46%, 오른쪽에서 3.44%입니다. 입력 길이와 초기화를 바꿔도 실제 측정 시점 수는 같습니다.
+**Fig. 9. 밤 11시대의 입력 길이와 예측 시간별 포함률 및 이탈 방향** &nbsp; <a href="figures/fig09_night.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 9 PDF"></a> <a href="results/interval_night_grid.csv"><img align="middle" src="assets/csv.svg" alt="그림 9 수치 CSV"></a>
 
-오른쪽 막대에서 보라색은 실제 습도가 하한보다 낮았던 비율, 연녹색은 구간 안에 들어온 비율, 붉은색은 상한보다 높았던 비율입니다.
+**Table 9. 예측 시간별 밤 11시대와 그 외 시간대의 포함률 및 평균 구간 폭** &nbsp; <a href="tables/table09_night.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 9 PDF"></a> <a href="tables/table09_night.csv"><img align="middle" src="assets/csv.svg" alt="Table 9 CSV"></a>
 
-**실제 습도가 하한보다 낮았던 경우는 세 방법 모두 56.25%로, 해당 시점과 입력 길이까지 같았습니다.** 반면 실제 습도가 상한을 넘은 비율은 Rolling CP 17.19%, Split CP 25.00%, ResCP 40.31%였습니다. 이 시간대에 세 방법의 포함률 차이는 모두 상한 쪽에서 발생했습니다.
-
-밤 11시대는 평가 자료에서 SVR의 오차를 살펴본 뒤 선택했습니다. 재배 주기마다 이틀씩 관찰한 결과입니다.
-
-### 상대습도 하락과 반등 전후의 예측구간
-
-![네 재배 주기의 첫 평가일 밤에 관측한 습도와 2시간 전 예측구간](figures/fig10_examples.svg)
-
-**Fig. 10. 네 재배 주기의 첫 평가일 밤에 관측한 습도와 2시간 전 예측구간** &nbsp; <a href="figures/fig10_examples.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 10 PDF"></a>
-
-네 주기 모두 최근 1시간의 습도를 입력한 경우입니다. 가로축은 실제 측정 시각이고 각 행은 첫 평가일 밤 9시부터 다음 날 새벽 1시까지입니다. 짙은 선은 실제 습도, 색을 채운 띠는 예측구간입니다. 붉은 점은 구간을 벗어난 측정값이고, 옅은 노란색 배경은 밤 11시대입니다. ResCP는 다섯 번의 실행 중 첫 번째인 시드 0의 결과를 그렸습니다.
-
-T2의 4월 20일 밤 11시에는 실제 습도가 44.64%로 세 방법의 하한보다 낮았습니다. 30분 뒤에는 61.93%까지 회복했습니다. 이때 Split CP와 Rolling CP는 실제값을 포함했지만 ResCP의 상한은 61.34%였습니다.
-
-> 습도가 급격히 하락할 때는 세 방법이 함께 놓쳤는데, 다시 오르는 구간에서는 차이가 났습니다. ResCP가 이때 구간을 좁게 잡은 이유를 살펴보려면 하락 직전과 회복 시점을 나눠 각각 2시간 전에 어떤 과거 오차에 높은 가중치를 줬는지 비교해 볼 수 있습니다.
-
-<details>
-<summary>전체 평균과 밤 11시대의 상세 결과</summary>
-
-**Table 8. 보정 기법별 전체 평균 성능** &nbsp; <a href="tables/table08_performance.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 8 PDF"></a> <a href="results/interval_summary.csv"><img align="middle" src="assets/csv.svg" alt="Table 8 CSV"></a>
-
-![보정 기법별 전체 평균 성능](tables/table08_performance.ko.svg)
-
-<a href="results/interval_conditions.csv"><img align="middle" src="assets/csv.svg" alt="192개 조건별 결과 CSV"></a> 192개 조건별 결과
-
-**Table 9. 밤 11시대와 나머지 시간대의 2시간 뒤 예측 결과** &nbsp; <a href="tables/table09_night.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 9 PDF"></a> <a href="tables/table09_night.csv"><img align="middle" src="assets/csv.svg" alt="Table 9 CSV"></a>
-
-![밤 11시대와 나머지 시간대의 2시간 뒤 예측 결과](tables/table09_night.ko.svg)
+![예측 시간별 밤 11시대와 그 외 시간대의 포함률 및 평균 구간 폭](tables/table09_night.ko.svg)
 
 <a href="results/interval_by_time.csv"><img align="middle" src="assets/csv.svg" alt="시간대별 비교 CSV"></a> 시간대별 결과
 
-실제 측정 시각 기준으로 밤 11시대는 48개 시점, 나머지 시간은 1,056개 시점입니다. 입력 길이 네 가지와 ResCP의 초기화 다섯 번을 반복해도 실제 측정 시점 수는 같습니다. 이 시간대는 같은 평가 자료에서 SVR의 오차를 살펴본 뒤 선택했습니다.
+그림 9는 입력 길이와 예측 시간에 따른 16개 조합에서 세 기법의 하한 이탈률, 포함률, 상한 이탈률을 위에서부터 차례로 보여줍니다. 각 그림의 세로축은 입력 길이, 가로축은 예측 시간입니다. 색이 진할수록 해당 비율이 높습니다. 같은 기법에서 같은 위치에 있는 세 칸을 더하면 반올림에 따른 차이를 제외하고 100%가 됩니다.
 
-ResCP의 밤 11시대 포함률은 T1에서 0%, T2에서 1.25%, T3에서 9.17%, T4에서 3.33%였습니다.
+가로축 아래의 n은 네 재배 주기에서 밤 11시대의 실제 관측값과 예측구간을 비교한 시점의 수입니다. 평가 마지막 날에는 밤 10시까지만 예측했으므로 10분과 30분 뒤 예측은 첫날 밤의 24개 시점만 비교했습니다. 1시간 뒤 예측은 마지막 날 밤 11시 정각까지, 2시간 뒤 예측은 밤 11시대 전체를 비교할 수 있어 각각 28개와 48개 시점을 사용했습니다.
 
-</details>
+**밤 11시대에는 16개 조합 모두에서 세 기법의 포함률이 목표인 90%에 미치지 못했습니다.** 가장 높은 포함률은 2시간의 데이터를 입력해 10분 뒤를 예측한 Split CP의 58.33%였습니다. 예측 시간에 따라 비교한 시점이 달라 네 가지 예측 시간에 공통으로 포함된 24개 시점만 따로 살펴봤습니다. 이 경우에도 세 기법의 포함률은 모두 58.33% 이하였습니다.
+
+2시간 뒤 예측에서는 입력 길이에 관계없이 세 기법 모두 48개 시점 중 같은 27개 시점에서 실제 상대습도가 하한보다 낮았습니다. 반면 상한 이탈률은 1시간의 데이터를 입력한 경우 Rolling CP가 16.67%, Split CP가 25.00%, ResCP가 41.25%였습니다. 이때 포함률은 각각 27.08%, 18.75%, 2.50%였습니다.
+
+ResCP의 포함률 2.50%는 같은 48개 시점에 대해 5회 실행한 결과를 평균한 값입니다. 총 240개의 예측구간 중 6개가 실제 관측값을 포함했습니다.
+
+표 9는 네 가지 입력 길이의 결과를 평균해 밤 11시대와 그 외 시간대를 비교한 결과입니다. **네 가지 예측 시간 모두 세 기법의 포함률이 밤 11시대에 더 낮았습니다.** Split CP의 평균 구간 폭은 두 시간대에서 같았고, Rolling CP는 밤 11시대에 더 좁았습니다. ResCP는 10분과 30분 뒤 예측에서는 밤 11시대에 구간이 더 넓었으나, 1시간과 2시간 뒤 예측에서는 더 좁았습니다.
+
+> 그림 8에서 1시간의 데이터로 2시간 뒤를 예측했을 때 Split CP와 Rolling CP의 전체 포함률은 90.49%로 같았습니다. 그러나 밤 11시대의 48개 시점 중 실제 관측값을 포함한 시점은 Split CP가 9개, Rolling CP가 13개였습니다.
+>
+> **두 기법의 차이는 실제 상대습도가 상한을 벗어난 횟수에서 나타났습니다.** 하한을 벗어난 시점은 같았지만 상한을 벗어난 시점은 Split CP가 12개, Rolling CP가 8개였습니다.
+
+### 상대습도 하락과 반등 전후의 예측구간
+
+앞서 SVR의 예측 결과를 비교했을 때 **30분의 데이터를 입력하여 10분 뒤의 상대습도를 예측한 경우** 네 재배 주기의 평균 MAE와 RMSE가 각각 0.456%p와 1.174%p로 가장 낮았습니다. 이 조건에서도 밤 11시대의 포함률은 Split CP가 25.0%, Rolling CP가 29.2%, ResCP가 36.7%였습니다. 실제 관측값이 어느 시점에 예측구간을 벗어났는지 확인하기 위해 해당 조건의 예측구간과 관측값을 함께 표시했습니다.
+
+![30분의 상대습도 기록으로 예측한 10분 뒤의 예측구간과 실제 관측값](figures/fig10_examples.svg)
+
+**Fig. 10. 30분 입력을 사용한 10분 뒤 예측구간과 상대습도 관측값** &nbsp; <a href="figures/fig10_examples.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 10 PDF"></a> <a href="results/interval_examples.csv"><img align="middle" src="assets/csv.svg" alt="그림 10 수치 CSV"></a>
+
+그림 10은 각 재배 주기의 첫 평가일 밤 9시부터 다음 날 새벽 1시까지의 실제 상대습도와 각 측정 시각보다 10분 앞서 산출한 예측구간을 보여줍니다. 짙은 선은 실제 관측값, 색을 채운 띠는 예측구간입니다. 붉은 점은 구간을 벗어난 관측값이며, 옅은 노란색 배경은 밤 11시대입니다. 그림 9에서는 ResCP의 다섯 차례 실행 결과를 평균했으며, 그림 10에서는 첫 번째 실행인 시드 0의 예측구간을 표시했습니다.
+
+T2의 4월 20일 밤 11시에는 상대습도가 44.64%까지 떨어졌습니다. 이때 실제 관측값은 Split CP와 Rolling CP의 하한보다 낮았으며 ResCP의 구간에만 포함됐습니다. 밤 11시 20분에는 상대습도가 66.05%까지 올라 Split CP와 ResCP의 상한을 넘어섰고, Rolling CP의 구간에만 포함됐습니다.
+
+> 전체 평가 기간에 SVR의 평균 예측 오차가 가장 작았던 조건에서도 밤 11시대에는 세 기법 모두 실제 관측값의 절반 이상을 놓쳤습니다. T2의 사례에서는 상대습도가 하락할 때와 반등할 때 실제 관측값을 포함한 기법도 달랐습니다.
 
 ## 세 방법이 함께 놓친 순간과 차이가 난 순간
 

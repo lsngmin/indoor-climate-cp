@@ -1,6 +1,7 @@
 """Stage 9. Run after run_intervals.py. All time labels refer to the observation."""
 from make_figures import (np, pd, plt, INK, TEAL, BLUE, ORANGE, MUTED, STEPS,
                           LABELS, export, table)
+from matplotlib.colors import LinearSegmentedColormap, Normalize
 from matplotlib.patches import Patch
 from matplotlib.lines import Line2D
 
@@ -120,35 +121,68 @@ def night(df):
     np.testing.assert_allclose(b,check.query("scope=='all' and horizon==12").set_index("method")
                                .loc[METHODS,fields],atol=1e-6)
     table(full.groupby(["run","method"])[METRICS+fields[::2]].mean().reset_index(), "interval_night_trials")
-    fig, (left,right) = plt.subplots(1,2,figsize=(12,4),gridspec_kw={"width_ratios":[1,1.2]})
-    for i,(method,color) in enumerate(zip(METHODS,COLORS)):
-        bars = left.bar(np.arange(4)+.25*(i-1), a[method], width=.225,color=color,label=method)
-        left.bar_label(bars, fmt="%.1f", fontsize=8.5, padding=3, color=INK, rotation=90)
-    left.set_xticks(range(4), LABELS)
-    left.set(ylim=(0,50),ylabel="Coverage (%)", xlabel="Forecast horizon",
-             title="23:00–23:59  /  24 matched times")
-    left.grid(axis="y")
-    left.legend(loc="upper center",bbox_to_anchor=(.5,-.27),ncols=3,frameon=False,
-                handlelength=1,columnspacing=1,fontsize=11)
-    pos = np.zeros(3)
-    for key,color,name in zip(fields,["#4c547e","#bde4cf","#aa415b"],["Below","Inside","Above"]):
-        widths = b[key].to_numpy()
-        right.barh(range(3),widths,left=pos,color=color,height=.52,label=name)
-        for i,w in enumerate(widths):
-            small = w<10
-            right.text(pos[i]+w/2, i-.38 if small else i,f"{w:.2f}",ha="center",va="center",
-                       color=INK if key=="picp_pct" else "white",fontsize=11,weight="bold")
-        pos += widths
-    right.set_yticks(range(3), METHODS)
-    right.set(xlim=(0,100),ylim=(2.55,-.55),xlabel="Share of forecasts (%)",
-              title="2 h ahead  /  48 times at 23:00–23:59")
-    right.legend(loc="upper center",bbox_to_anchor=(.5,-.27),ncols=3,frameon=False)
-    fig.subplots_adjust(wspace=.36)
+    keys = ["lookback", "horizon", "method"]
+    summaries = []
+    for scope, subset in [("all", d), ("shared", common)]:
+        # Each target time has equal weight, including the five ResCP replicates.
+        per_time = subset.groupby(keys + ["run", "target_time"])[fields].mean()
+        group = per_time.groupby(level=keys)
+        stats = group.mean()
+        stats.insert(0, "target_count", group.size())
+        assert len(stats) == 48
+        np.testing.assert_allclose(stats[fields].sum(axis=1), 100)
+        expected = check[check.scope == scope].set_index(["horizon", "method"]).sort_index()
+        np.testing.assert_allclose(stats.groupby(level=["horizon", "method"]).mean()[fields],
+                                   expected[fields], atol=1e-6)
+        summaries.append(stats.reset_index().assign(scope=scope))
+    grid = pd.concat(summaries, ignore_index=True)
+    table(grid, "interval_night_grid")
+    all_times = grid[grid.scope == "all"]
+    counts = all_times.groupby("horizon").target_count.first().loc[STEPS]
+    ticks = [f"{label}\nn = {n}" for label, n in zip(LABELS, counts)]
+    titles = ["Below lower limit", "Inside interval", "Above upper limit"]
+    fig, axes = plt.subplots(3, 3, figsize=(13.5, 8.6), sharex=True, sharey=True)
+    fig.subplots_adjust(top=.892, left=.123, right=.99, bottom=.146, hspace=.162, wspace=.062)
+    cmap = LinearSegmentedColormap.from_list(
+        "sea", ["#f5f9fc", "#d5edea", "#88cdc5", "#398b99", "#155274", "#102d4a"])
+    norm = Normalize(0, 70)
+    assert all_times[fields].max().max() <= norm.vmax
+    for i, key in enumerate(fields):
+        for j, method in enumerate(METHODS):
+            ax = axes[i, j]
+            values = all_times[all_times.method == method].pivot(
+                index="lookback", columns="horizon", values=key).loc[STEPS, STEPS].to_numpy()
+            mesh = ax.pcolormesh(values, cmap=cmap, norm=norm, edgecolors="white", linewidth=1.5)
+            for (r, c), value in np.ndenumerate(values):
+                ax.text(c+.5, r+.5, f"{value:.2f}", ha="center", va="center", fontsize=12.5,
+                        color="white" if value >= 43 else "#0a2439")
+            ax.set_xticks(np.arange(4)+.5, ticks, fontsize=11)
+            ax.set_yticks(np.arange(4)+.5, LABELS, fontsize=12)
+            ax.tick_params(pad=6)
+            ax.set(ylim=(4, 0))
+            ax.spines["bottom"].set_visible(False)
+            if i == 0:
+                ax.set_title(method, color=COLORS[j], fontsize=15, pad=10)
+            if j == 0:
+                ax.set_ylabel(titles[i], fontsize=13, color=INK, weight="bold", labelpad=12)
+    fig.text(.093, .926, "Lookback", ha="center", weight="bold", fontsize=12, color=MUTED)
+    cb = fig.colorbar(mesh, cax=fig.add_axes([.349, .983, .407, .015]),
+                      orientation="horizontal", ticks=np.arange(0, 71, 10))
+    cb.outline.set_visible(False)
+    cb.ax.tick_params(labelsize=10)
+    fig.text(.335, .99, "Share (%)", ha="right", va="center", fontsize=11, color=MUTED)
+    fig.text(.54, .024, "Forecast horizon     /     n = observation times across four crop cycles",
+             ha="center", color=MUTED, fontsize=12)
     export(fig,"fig09_night")
 
 
 def examples(df):
-    selected = df[(df.lookback==6)&(df.horizon==12)&(df.seed<=0)]
+    selected = df[(df.lookback==3)&(df.horizon==1)&(df.seed<=0)]
+    table(selected.loc[selected.groupby("run").target_time.transform("min").dt.normalize()
+                       .add(pd.Timedelta(days=1)).sub(selected.target_time).dt.total_seconds()
+                       .between(-3600, 10800),
+                       ["run", "method", "seed", "origin", "target_time", "observed",
+                        "prediction", "lower", "upper", "picp_pct"]], "interval_examples")
     fig, axes = plt.subplots(4,3,figsize=(12,8.3),sharex=True,sharey=True)
     for i,run in enumerate(["T1","T2","T3","T4"]):
         one = selected[selected.run==run]
