@@ -57,6 +57,21 @@ def main():
     scores["rmse"] = np.sqrt(scores.pop("mse"))
     Path("results").mkdir(exist_ok=True)
     scores.to_csv("results/svr_metrics.csv", float_format="%.6f")
+    # Descriptive evaluation only. Never use these thresholds to calibrate intervals.
+    diagnostics = []
+    for horizon, group in metrics[metrics.split == "test"].groupby("horizon"):
+        err = group.residual
+        absolute = group.abs_error
+        cutoff = absolute.quantile(0.90)
+        large = err[absolute >= cutoff]
+        diagnostics.append(dict(
+            horizon_minutes=horizon*10, n=len(err), mean_residual=err.mean(),
+            median_abs_error=absolute.median(), p90_abs_error=cutoff,
+            overprediction_pct=100*err.lt(0).mean(), large_n=len(large),
+            large_overprediction_n=large.lt(0).sum(),
+            large_overprediction_pct=100*large.lt(0).mean(),
+        ))
+    pd.DataFrame(diagnostics).to_csv("results/error_direction.csv", index=False, float_format="%.6f")
     print(len(rows), "predictions")
     print(metrics.groupby(["split", "horizon"]).agg(
         mae=("abs_error", "mean"), rmse=("squared_error", lambda v: np.sqrt(v.mean()))
