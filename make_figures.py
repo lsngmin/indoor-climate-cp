@@ -34,7 +34,7 @@ CAPTIONS = {
     4: "Test errors by lookback window and forecast horizon",
     5: "Residual and absolute error distributions by lookback window and forecast horizon",
     6: "Forecast error autocorrelation by lookback window and forecast horizon",
-    7: "Mean absolute error by hour of observation",
+    7: "Hourly mean absolute error by crop cycle and forecast horizon",
     8: "Coverage, mean interval width and Winkler score by forecast horizon",
     9: "Calibration performance by lookback window and forecast horizon",
     10: "Coverage and direction of interval misses from 23:00 to 23:59",
@@ -337,21 +337,35 @@ def hourly_errors(test):
         target_count=("mae", "size"), mae=("mae", "mean"),
         all_four_large=("all_four_large", "sum")).reset_index()
     table(hourly, "hourly_errors")
-    pooled = events.groupby(["horizon", "hour"]).mae.mean()
-    fig, axes = plt.subplots(2, 2, figsize=(11, 5.8), sharex=True, sharey=True)
-    fig.subplots_adjust(hspace=.39, wspace=.11)
-    for ax, h, label in zip(axes.flat, STEPS, LABELS):
-        values = pooled.loc[h]
-        peak = values.idxmax()
-        ax.bar(values.index, values, width=.8,
-               color=[ORANGE if i == peak else BLUE for i in values.index])
-        ax.text(peak, values.max()+.2, f"{values.max():.2f}", ha="center",
-                color=ORANGE, weight="bold", fontsize=11)
-        ax.set(xticks=[0, 4, 8, 12, 16, 20, 23], yticks=range(0,9,2),
-               ylim=(0,9.4), xlim=(-.8,24.3), title=label+" ahead")
-        ax.grid(axis="y")
-    fig.text(.04,.5,"Mean absolute error (pp)", rotation=90, va="center",color=MUTED)
-    fig.text(.51,.01,"Hour of observation (logger time)",ha="center",color=MUTED)
+    from matplotlib.patches import Patch
+
+    fig, axes = plt.subplots(4, 4, figsize=(12.5, 8.6), sharex=True, sharey=True)
+    fig.subplots_adjust(left=.108, right=.988, top=.865, bottom=.105, hspace=.18, wspace=.09)
+    by_hour = hourly.set_index(["run", "horizon", "hour"]).mae.sort_index()
+    for i, run in enumerate(["T1", "T2", "T3", "T4"]):
+        for j, h in enumerate(STEPS):
+            ax = axes[i, j]
+            values = by_hour.loc[run, h]
+            assert list(values.index) == list(range(24))
+            peak = values.idxmax()
+            ax.bar(values.index, values, width=.79,
+                   color=[ORANGE if hour == peak else BLUE for hour in values.index])
+            ax.set(ylim=(0, 11), xlim=(-.75, 23.75), xticks=[0, 6, 12, 18, 23], yticks=[0, 5, 10])
+            ax.grid(axis="y", lw=.7)
+            ax.text(.5, .87, f"{peak:02d}:00    {values.max():.2f}", transform=ax.transAxes,
+                    ha="center", va="center", fontsize=13, weight="bold", color=ORANGE,
+                    bbox=dict(facecolor="white", edgecolor="none", pad=1))
+            if i == 0:
+                ax.set_title(LABELS[j]+" ahead", fontsize=15, pad=13)
+            if j == 0:
+                ax.text(-.235, .5, run, transform=ax.transAxes, weight="bold",
+                        ha="center", va="center", fontsize=16)
+    fig.text(.013, .48, "Mean absolute error (pp)", ha="center", va="center",
+             rotation=90, color=MUTED, fontsize=13)
+    fig.text(.55, .026, "Hour of observation (logger time)", ha="center", color=MUTED, fontsize=13)
+    fig.legend(handles=[Patch(color=BLUE, label="Hourly MAE across four lookback windows"),
+                        Patch(color=ORANGE, label="Peak hour and MAE (pp)")],
+               loc="upper center", frameon=False, ncol=2, fontsize=13)
     export(fig, "fig07_hourly")
 
 
