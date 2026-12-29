@@ -2,7 +2,7 @@
 
 ![Zenodo DOI 발급 전](assets/doi.svg) [![인용 정보 CFF](assets/cite.svg)](CITATION.cff)
 
-**SeungMin Lee** &nbsp; [![ORCID 0009-0004-3054-4196](assets/orcid.svg)](https://orcid.org/0009-0004-3054-4196)<br>
+**SeungMin Lee** &nbsp; <a href="https://orcid.org/0009-0004-3054-4196"><img align="middle" src="assets/orcid.svg" alt="ORCID 0009-0004-3054-4196"></a><br>
 Department of Smart City, Catholic Kwandong University, Republic of Korea<br>
 *Project work in food technology and smart farming*
 
