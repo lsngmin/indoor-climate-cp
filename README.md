@@ -336,79 +336,79 @@ SVR tended to overpredict relative humidity when forecast errors were large. As 
 
 We examined how these error patterns affected the prediction intervals produced by the three conformal prediction methods. In particular, we assessed at which forecast horizon differences in performance first emerged and whether each method maintained the target coverage during hours when large errors clustered and during abrupt changes in relative humidity.
 
-### 입력 길이와 예측 시간에 따른 보정 기법의 성능
+### Calibration Performance by Lookback Window and Forecast Horizon
 
-![입력 길이와 예측 시간에 따른 포함률, 평균 구간 폭과 Winkler 점수](figures/fig08_grid.svg)
+![Coverage, mean interval width and Winkler score by lookback window and forecast horizon](figures/fig08_grid.svg)
 
-**Fig. 8. 입력 길이와 예측 시간에 따른 등각예측 기법별 성능 비교** &nbsp; <a href="figures/fig08_grid.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 8 PDF"></a> <a href="results/interval_grid.csv"><img align="middle" src="assets/csv.svg" alt="그림 8 수치 CSV"></a>
+**Fig. 8. Calibration performance by lookback window and forecast horizon** &nbsp; <a href="figures/fig08_grid.pdf"><img align="middle" src="assets/pdf.svg" alt="Figure 8 PDF"></a> <a href="results/interval_grid.csv"><img align="middle" src="assets/csv.svg" alt="Figure 8 data CSV"></a>
 
-**Table 8. 보정 기법별 전체 평균 성능** &nbsp; <a href="tables/table08_performance.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 8 PDF"></a> <a href="results/interval_summary.csv"><img align="middle" src="assets/csv.svg" alt="Table 8 CSV"></a>
+**Table 8. Overall performance of the three calibration methods** &nbsp; <a href="tables/table08_performance.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 8 PDF"></a> <a href="results/interval_summary.csv"><img align="middle" src="assets/csv.svg" alt="Table 8 CSV"></a>
 
-![보정 기법별 전체 평균 성능](tables/table08_performance.svg)
+![Overall performance of the three calibration methods](tables/table08_performance.svg)
 
-<a href="results/interval_conditions.csv"><img align="middle" src="assets/csv.svg" alt="192개 조건별 결과 CSV"></a> 192개 조건별 결과
+<a href="results/interval_conditions.csv"><img align="middle" src="assets/csv.svg" alt="Results for all 192 conditions CSV"></a> Results for all 192 conditions
 
-그림 8은 SVR에 입력한 과거 상대습도 기록의 길이에 따라 세 기법의 성능을 비교한 결과입니다. 각 그래프의 가로축은 몇 분 또는 몇 시간 뒤의 상대습도를 예측했는지 나타냅니다. 각 점은 네 재배 주기의 평균이며, 포함률 그래프의 회색 점선은 목표 포함률 90%를 나타냅니다.
+Figure 8 compares the three calibration methods across four lookback windows, each specifying how much past relative humidity data SVR used. The horizontal axis shows how far ahead SVR forecast relative humidity. Each point represents the mean across four crop cycles. The dashed gray line marks the 90% coverage target.
 
-**포함률**은 입력 길이와 예측 시간에 따른 16개 조합에서 Split CP가 88.68–90.85%, Rolling CP가 89.49–90.67%였습니다. ResCP는 85.62–86.99%로 16개 조합 모두 목표 포함률에 미치지 못했습니다. 다만 재배 주기별로 나누어 보면 64개 조건 중 9개에서 90% 이상을 기록했습니다.
+**Coverage** ranged from 88.68% to 90.85% for Split CP and from 89.49% to 90.67% for Rolling CP across the 16 combinations of lookback window and forecast horizon. ResCP coverage ranged from 85.62% to 86.99%, falling short of the target in all 16 combinations. When we examined individual crop cycles, ResCP achieved at least 90% coverage in 9 of the 64 conditions.
 
-일부 그래프에서는 두 기법의 값이 비슷해 점이 겹쳐 보입니다. 이 중 Split CP와 Rolling CP의 포함률이 실제로 같은 경우는 두 가지였습니다. 10분의 데이터를 입력해 1시간 뒤를 예측했을 때는 두 기법 모두 89.86%, 1시간의 데이터를 입력해 2시간 뒤를 예측했을 때는 모두 90.49%였습니다.
+Some markers overlap because the estimates are close. Split CP and Rolling CP had exactly the same coverage in two cases. Both achieved 89.86% coverage for one-hour forecasts with a 10-minute lookback and 90.49% for two-hour forecasts with a one-hour lookback.
 
-> **포함률이 같아도 실제 관측값을 놓친 시점은 달랐습니다.** 10분의 데이터로 1시간 뒤를 예측한 경우 두 기법 모두 1,104개 시점 중 992개에서 실제 관측값을 포함했습니다. 이 중 984개 시점에서는 두 기법 모두 관측값을 포함했고, Split CP만 포함한 시점과 Rolling CP만 포함한 시점이 각각 8개였습니다. 1시간의 데이터로 2시간 뒤를 예측한 경우에도 [한 기법만 관측값을 포함한 시점](results/paired_coverage.csv)이 각각 10개였습니다.
+> **Even when coverage was identical, the two methods missed different observations.** For one-hour forecasts with a 10-minute lookback, each method covered 992 of the 1,104 observations. Both covered the same 984 observations. Split CP alone covered 8 additional observations, and Rolling CP alone covered 8 others. For two-hour forecasts with a one-hour lookback, [each method covered 10 observations that the other missed](results/paired_coverage.csv).
 
-**평균 예측구간 폭**은 세 기법 모두 예측 시간이 길어질수록 넓어졌습니다. Split CP는 각 조건의 보정 기간에 정한 폭을 평가 기간 동안 유지합니다. 입력 길이나 예측 시간이 달라지면 보정에 사용하는 SVR의 예측 오차도 달라지므로 조건에 따라 구간 폭이 달라집니다.
+**Mean interval width** increased with the forecast horizon for all three methods. Within each condition, Split CP retains the interval width set during calibration throughout the test period. This width varies across conditions because changing the lookback window or forecast horizon changes the SVR errors used for calibration.
 
-ResCP는 16개 조합 모두에서 예측구간이 가장 좁았습니다. 예를 들어 1시간의 데이터로 2시간 뒤를 예측했을 때 평균 구간 폭은 Split CP가 8.60%p, Rolling CP가 8.14%p, ResCP가 6.33%p였습니다. 같은 조건에서 포함률은 Split CP와 Rolling CP가 90.49%, ResCP가 85.62%였습니다.
+ResCP produced the narrowest intervals in all 16 combinations. For example, for two-hour forecasts with a one-hour lookback, mean interval widths were 8.60 percentage points for Split CP, 8.14 for Rolling CP and 6.33 for ResCP. Coverage was 90.49% for both Split CP and Rolling CP and 85.62% for ResCP.
 
-**Winkler 점수**는 10분과 30분 뒤 예측에서 입력 길이에 관계없이 ResCP가 가장 낮았습니다. 1시간 뒤 예측에서는 2시간의 데이터를 입력한 경우에만 ResCP가 가장 낮았으며, 나머지 세 경우에는 Split CP가 가장 낮았습니다. 2시간 뒤 예측에서는 네 가지 입력 길이 모두 Split CP가 가장 낮았습니다.
+**Winkler scores** were lowest for ResCP at the 10-minute and 30-minute horizons across all four lookback windows. For one-hour forecasts, ResCP had the lowest score only with a two-hour lookback. Split CP had the lowest score for the other three lookback windows and for all four lookback windows at the two-hour horizon.
 
-> ResCP는 목표 포함률에 미치지 못했는데도 10분과 30분 뒤 예측에서 Winkler 점수가 가장 낮았습니다. Winkler 점수에는 구간 폭과 함께 실제 관측값이 구간을 얼마나 멀리 벗어났는지도 반영됩니다. 10분과 30분 뒤 예측에서는 이탈 거리에 따른 벌점을 더해도 구간 폭이 좁은 ResCP가 유리했습니다. 반면 2시간 뒤 예측에서는 ResCP의 구간이 가장 좁았지만 Winkler 점수는 세 기법 중 가장 높았습니다.
+> Despite falling short of the coverage target, ResCP had the lowest Winkler scores for 10-minute and 30-minute forecasts. The score accounts for both interval width and how far observations fall outside the interval. At these two horizons, ResCP’s narrower intervals kept its score lowest even after accounting for the penalties for missed observations. At the two-hour horizon, ResCP produced the narrowest intervals but had the highest Winkler score.
 >
-> 그림 6에서 예측 시간이 길어질수록 가장 최근에 확인한 절대오차와 이번 예측의 절대오차 사이의 자기상관이 낮아졌습니다. 오차를 늦게 확인하는 것이 각 기법의 성능에 얼마나 영향을 미쳤는지 알아보려면 예측값을 그대로 두고 오차를 반영하는 시점만 바꿔 비교할 필요가 있습니다.
+> Figure 6 showed that the correlation between the current absolute error and the most recent available absolute error decreased as the forecast horizon increased. To assess how much the delay in observing errors affected each method, we need to hold the forecasts fixed and vary only when the errors become available for calibration.
 
 ### Coverage and Interval Misses During Periods of High Forecast Error
 
-그림 7에서 밤 10시부터 자정 사이에 큰 오차가 집중되는 경향을 확인했습니다. 네 재배 주기를 합산했을 때 네 가지 예측 시간 모두 밤 11시대에 MAE가 가장 높아, 이 시간대에 실제 상대습도가 예측구간을 얼마나 자주 벗어났는지 살펴봤습니다.
+Figure 7 showed that large errors tended to cluster between 22:00 and midnight. Across the four crop cycles, MAE peaked between 23:00 and 23:59 at all four forecast horizons. We therefore examined how often observed relative humidity fell outside the prediction intervals during that hour.
 
-![밤 11시대의 입력 길이와 예측 시간별 포함률 및 이탈 방향](figures/fig09_night.svg)
+![Coverage and direction of interval misses from 23:00 to 23:59 by lookback window and forecast horizon](figures/fig09_night.svg)
 
-**Fig. 9. 밤 11시대의 입력 길이와 예측 시간별 포함률 및 이탈 방향** &nbsp; <a href="figures/fig09_night.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 9 PDF"></a> <a href="results/interval_night_grid.csv"><img align="middle" src="assets/csv.svg" alt="그림 9 수치 CSV"></a>
+**Fig. 9. Coverage and direction of interval misses from 23:00 to 23:59 by lookback window and forecast horizon** &nbsp; <a href="figures/fig09_night.pdf"><img align="middle" src="assets/pdf.svg" alt="Figure 9 PDF"></a> <a href="results/interval_night_grid.csv"><img align="middle" src="assets/csv.svg" alt="Figure 9 data CSV"></a>
 
-**Table 9. 예측 시간별 밤 11시대와 그 외 시간대의 포함률 및 평균 구간 폭** &nbsp; <a href="tables/table09_night.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 9 PDF"></a> <a href="tables/table09_night.csv"><img align="middle" src="assets/csv.svg" alt="Table 9 CSV"></a>
+**Table 9. Coverage and mean interval width from 23:00 to 23:59 and during other hours by forecast horizon** &nbsp; <a href="tables/table09_night.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 9 PDF"></a> <a href="tables/table09_night.csv"><img align="middle" src="assets/csv.svg" alt="Table 9 CSV"></a>
 
-![예측 시간별 밤 11시대와 그 외 시간대의 포함률 및 평균 구간 폭](tables/table09_night.svg)
+![Coverage and mean interval width by forecast horizon and hour of observation](tables/table09_night.svg)
 
-<a href="results/interval_by_time.csv"><img align="middle" src="assets/csv.svg" alt="시간대별 비교 CSV"></a> 시간대별 결과
+<a href="results/interval_by_time.csv"><img align="middle" src="assets/csv.svg" alt="Results by time of day CSV"></a> Results by time of day
 
-그림 9는 입력 길이와 예측 시간에 따른 16개 조합에서 세 기법의 하한 이탈률, 포함률, 상한 이탈률을 위에서부터 차례로 보여줍니다. 각 그림의 세로축은 입력 길이, 가로축은 예측 시간입니다. 색이 진할수록 해당 비율이 높습니다. 같은 기법에서 같은 위치에 있는 세 칸을 더하면 반올림에 따른 차이를 제외하고 100%가 됩니다.
+Figure 9 shows the percentages of observations that fell below the lower limit, within the interval and above the upper limit, from top to bottom. Each heatmap shows the 16 combinations of lookback window on the vertical axis and forecast horizon on the horizontal axis. Darker colors indicate higher percentages. For each method, the three percentages at the same position in the heatmaps sum to 100%, apart from rounding.
 
-가로축 아래의 n은 네 재배 주기에서 밤 11시대의 실제 관측값과 예측구간을 비교한 시점의 수입니다. 평가 마지막 날에는 밤 10시까지만 예측했으므로 10분과 30분 뒤 예측은 첫날 밤의 24개 시점만 비교했습니다. 1시간 뒤 예측은 마지막 날 밤 11시 정각까지, 2시간 뒤 예측은 밤 11시대 전체를 비교할 수 있어 각각 28개와 48개 시점을 사용했습니다.
+The value of *n* below each forecast horizon counts the observation times between 23:00 and 23:59 for which prediction intervals were available across the four crop cycles. On the final test day, the last forecast was issued at 22:00. For 10-minute and 30-minute forecasts, only the 24 observations from the first test night were available. On the second night, one-hour forecasts were available for 23:00 in each cycle, bringing the total to 28. Two-hour forecasts extended through the full hour on both nights, giving 48 observation times.
 
-**밤 11시대에는 16개 조합 모두에서 세 기법의 포함률이 목표인 90%에 미치지 못했습니다.** 가장 높은 포함률은 2시간의 데이터를 입력해 10분 뒤를 예측한 Split CP의 58.33%였습니다. 예측 시간에 따라 비교한 시점이 달라 네 가지 예측 시간에 공통으로 포함된 24개 시점만 따로 살펴봤습니다. 이 경우에도 세 기법의 포함률은 모두 58.33% 이하였습니다.
+**Between 23:00 and 23:59, all three methods fell short of the 90% coverage target in all 16 combinations.** Split CP achieved the highest coverage of 58.33% for 10-minute forecasts with a two-hour lookback. Because the available observation times varied across horizons, we repeated the comparison using only the 24 observation times common to all four horizons. The highest coverage was again 58.33%.
 
-2시간 뒤 예측에서는 입력 길이에 관계없이 세 기법 모두 48개 시점 중 같은 27개 시점에서 실제 상대습도가 하한보다 낮았습니다. 반면 상한 이탈률은 1시간의 데이터를 입력한 경우 Rolling CP가 16.67%, Split CP가 25.00%, ResCP가 41.25%였습니다. 이때 포함률은 각각 27.08%, 18.75%, 2.50%였습니다.
+For two-hour forecasts, observed relative humidity fell below the lower limit at the same 27 of 48 observation times for all three methods, regardless of the lookback window. With a one-hour lookback, the percentages of observations above the upper limit were 16.67% for Rolling CP, 25.00% for Split CP and 41.25% for ResCP. The corresponding coverage rates were 27.08%, 18.75% and 2.50%.
 
-ResCP의 포함률 2.50%는 같은 48개 시점에 대해 5회 실행한 결과를 평균한 값입니다. 총 240개의 예측구간 중 6개가 실제 관측값을 포함했습니다.
+The 2.50% coverage for ResCP is the average of five runs at the same 48 observation times. Of the 240 prediction intervals across these runs, 6 contained the observed value.
 
-표 9는 네 가지 입력 길이의 결과를 평균해 밤 11시대와 그 외 시간대를 비교한 결과입니다. **네 가지 예측 시간 모두 세 기법의 포함률이 밤 11시대에 더 낮았습니다.** Split CP의 평균 구간 폭은 두 시간대에서 같았고, Rolling CP는 밤 11시대에 더 좁았습니다. ResCP는 10분과 30분 뒤 예측에서는 밤 11시대에 구간이 더 넓었으나, 1시간과 2시간 뒤 예측에서는 더 좁았습니다.
+Table 9 compares 23:00–23:59 with all other hours after averaging over the four lookback windows. **At every forecast horizon, all three methods had lower coverage between 23:00 and 23:59 than during other hours.** Split CP had the same mean interval width in both periods. Rolling CP produced narrower intervals between 23:00 and 23:59. During that hour, ResCP produced wider intervals for 10-minute and 30-minute forecasts and narrower intervals for one-hour and two-hour forecasts.
 
-> 그림 8에서 1시간의 데이터로 2시간 뒤를 예측했을 때 Split CP와 Rolling CP의 전체 포함률은 90.49%로 같았습니다. 그러나 밤 11시대의 48개 시점 중 실제 관측값을 포함한 시점은 Split CP가 9개, Rolling CP가 13개였습니다.
+> In Figure 8, Split CP and Rolling CP both achieved 90.49% overall coverage for two-hour forecasts with a one-hour lookback. Yet between 23:00 and 23:59, Split CP covered 9 of the 48 observations and Rolling CP covered 13.
 >
-> **두 기법의 차이는 실제 상대습도가 상한을 벗어난 횟수에서 나타났습니다.** 하한을 벗어난 시점은 같았지만 상한을 벗어난 시점은 Split CP가 12개, Rolling CP가 8개였습니다.
+> **The difference came from how often observed humidity exceeded the upper limit.** Observations fell below the lower limit at the same times for both methods, but exceeded the upper limit 12 times for Split CP and 8 times for Rolling CP.
 
-### 상대습도 하락과 반등 전후의 예측구간
+### Prediction Intervals During Drops and Rebounds in Relative Humidity
 
-앞서 SVR의 예측 결과를 비교했을 때 **30분의 데이터를 입력하여 10분 뒤의 상대습도를 예측한 경우** 네 재배 주기의 평균 MAE와 RMSE가 각각 0.456%p와 1.174%p로 가장 낮았습니다. 이 조건에서도 밤 11시대의 포함률은 Split CP가 25.0%, Rolling CP가 29.2%, ResCP가 36.7%였습니다. 실제 관측값이 어느 시점에 예측구간을 벗어났는지 확인하기 위해 해당 조건의 예측구간과 관측값을 함께 표시했습니다.
+In the SVR comparison, **10-minute forecasts with a 30-minute lookback** yielded the lowest mean MAE and RMSE across the four crop cycles at 0.456 and 1.174 percentage points, respectively. Even under this condition, coverage between 23:00 and 23:59 was 25.0% for Split CP, 29.2% for Rolling CP and 36.7% for ResCP. We plotted the observations alongside the prediction intervals to identify when the intervals missed the observed values.
 
-![30분의 상대습도 기록으로 예측한 10분 뒤의 예측구간과 실제 관측값](figures/fig10_examples.svg)
+![Observed relative humidity and 10-minute prediction intervals with a 30-minute lookback](figures/fig10_examples.svg)
 
-**Fig. 10. 30분 입력을 사용한 10분 뒤 예측구간과 상대습도 관측값** &nbsp; <a href="figures/fig10_examples.pdf"><img align="middle" src="assets/pdf.svg" alt="그림 10 PDF"></a> <a href="results/interval_examples.csv"><img align="middle" src="assets/csv.svg" alt="그림 10 수치 CSV"></a>
+**Fig. 10. Observed relative humidity and 10-minute prediction intervals with a 30-minute lookback** &nbsp; <a href="figures/fig10_examples.pdf"><img align="middle" src="assets/pdf.svg" alt="Figure 10 PDF"></a> <a href="results/interval_examples.csv"><img align="middle" src="assets/csv.svg" alt="Figure 10 data CSV"></a>
 
-그림 10은 각 재배 주기의 첫 평가일 밤 9시부터 다음 날 새벽 1시까지의 실제 상대습도와 각 측정 시각보다 10분 앞서 산출한 예측구간을 보여줍니다. 짙은 선은 실제 관측값, 색을 채운 띠는 예측구간입니다. 붉은 점은 구간을 벗어난 관측값이며, 옅은 노란색 배경은 밤 11시대입니다. 그림 9에서는 ResCP의 다섯 차례 실행 결과를 평균했으며, 그림 10에서는 첫 번째 실행인 시드 0의 예측구간을 표시했습니다.
+Figure 10 shows relative humidity from 21:00 on the first test day to 01:00 the following morning in each crop cycle. The dark line traces the observations, and the shaded bands show the prediction intervals issued 10 minutes before each observation. Red dots mark observations outside the intervals. The pale yellow background highlights 23:00–23:59. Figure 9 averages the results of five ResCP runs, while Figure 10 shows the intervals from the first run, with seed 0.
 
-T2의 4월 20일 밤 11시에는 상대습도가 44.64%까지 떨어졌습니다. 이때 실제 관측값은 Split CP와 Rolling CP의 하한보다 낮았으며 ResCP의 구간에만 포함됐습니다. 밤 11시 20분에는 상대습도가 66.05%까지 올라 Split CP와 ResCP의 상한을 넘어섰고, Rolling CP의 구간에만 포함됐습니다.
+At 23:00 on April 20 in T2, relative humidity had dropped to 44.64%. This observation fell below the lower limits of Split CP and Rolling CP. Only ResCP covered it. By 23:20, relative humidity had risen to 66.05%, exceeding the upper limits of Split CP and ResCP. Only Rolling CP covered this observation.
 
-> 전체 평가 기간에 SVR의 평균 예측 오차가 가장 작았던 조건에서도 밤 11시대에는 세 기법 모두 실제 관측값의 절반 이상을 놓쳤습니다. T2의 사례에서는 상대습도가 하락할 때와 반등할 때 실제 관측값을 포함한 기법도 달랐습니다.
+> Even in the setting where SVR had the lowest average forecast errors over the full test period, all three methods missed more than half of the observations between 23:00 and 23:59. In T2, different methods covered the observation during the drop and during the rebound.
 
 ## 세 방법이 함께 놓친 순간과 차이가 난 순간
 
