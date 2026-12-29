@@ -30,7 +30,7 @@ The bar heights illustrate the relative weights each calibration method assigns 
 
 All three methods use forecast errors from the same support vector regression (SVR) model. We used a univariate time series of relative humidity to keep the input variable fixed across methods. We calculated each residual by subtracting the SVR forecast from the observed value. Each method then used the available residuals to construct prediction intervals.
 
-**Table 1. Calibration Strategies for Conformal Prediction**
+**Table 1. Calibration Strategies for Conformal Prediction** &nbsp; <a href="tables/table01_calibration.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 1 PDF"></a>
 
 | Method | Calibration strategy |
 |:---|:---|
@@ -62,7 +62,7 @@ We evaluated 192 combinations of four crop cycles, four lookback windows, four f
 
 마지막 2일 동안 세 기법으로 예측구간을 산출했습니다.
 
-**Table 2. 학습, 보정 및 평가 데이터 구성**
+**Table 2. 학습, 보정 및 평가 데이터 구성** &nbsp; <a href="tables/table02_data_split.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 2 PDF"></a> <a href="tables/table02_data_split.csv"><img align="middle" src="assets/csv.svg" alt="Table 2 CSV"></a>
 
 | 용도 | 주기당 기간 | 주기당 예측 횟수 | 네 주기 합계 |
 |:---|---:|---:|---:|
@@ -294,7 +294,7 @@ T2의 4월 20일 밤 11시에는 실제 습도가 44.64%로 세 방법의 하한
 <details>
 <summary>전체 평균과 밤 11시대의 상세 결과</summary>
 
-**Table 7. 보정 기법별 전체 평균 성능**
+**Table 7. 보정 기법별 전체 평균 성능** &nbsp; <a href="tables/table07_performance.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 7 PDF"></a> <a href="results/interval_summary.csv"><img align="middle" src="assets/csv.svg" alt="Table 7 CSV"></a>
 
 | 방법 | 포함률 | 평균 구간 폭 | Winkler 점수 |
 |:---|---:|---:|---:|
@@ -653,6 +653,7 @@ python make_figures.py
 python plot_intervals.py
 python plot_diagnostics.py
 python plot_workflow.py
+python make_tables.py
 ```
 
 `figures/`에는 영문 SVG와 PDF가, `results/`에는 세부 수치가 담긴 CSV가 저장됩니다. 그림 아래 PDF 배지를 누르면 해당 그림을 열 수 있습니다. 그림 2의 원본 시계열은 전처리 후 `data/` 폴더의 주기별 10분 평균 파일에서 확인할 수 있습니다.

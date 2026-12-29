@@ -1,0 +1,5 @@
+split,days_per_cycle,samples_per_cycle,samples_all_cycles
+train,4,553,2212
+cal,2,276,1104
+test,2,276,1104
+total,8,1105,4420

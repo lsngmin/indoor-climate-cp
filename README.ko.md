@@ -30,7 +30,7 @@ Rolling CP는 ResCP와 달리 최근에 확인된 예측 오차에 동일한 가
 
 세 보정 기법 모두 SVR 모델의 예측 오차를 사용합니다. 본 연구에서는 입력 변수의 구성에 따른 영향을 최소화하고 보정 기법에 따른 차이를 확인하기 위해 단변량 시계열 예측을 수행했습니다. 실제 관측값과 SVR 예측값의 차이로 잔차를 산정하고, 이를 바탕으로 각 보정 기법에 따라 예측구간을 산출합니다.
 
-**Table 1. 등각예측 기법별 보정 방식**
+**Table 1. 등각예측 기법별 보정 방식** &nbsp; <a href="tables/table01_calibration.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 1 PDF"></a>
 
 | 방법 | 보정 방식 |
 |:---|:---|
@@ -62,7 +62,7 @@ Rolling CP는 ResCP와 달리 최근에 확인된 예측 오차에 동일한 가
 
 마지막 2일 동안 세 기법으로 예측구간을 산출했습니다.
 
-**Table 2. 학습, 보정 및 평가 데이터 구성**
+**Table 2. 학습, 보정 및 평가 데이터 구성** &nbsp; <a href="tables/table02_data_split.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 2 PDF"></a> <a href="tables/table02_data_split.csv"><img align="middle" src="assets/csv.svg" alt="Table 2 CSV"></a>
 
 | 용도 | 주기당 기간 | 주기당 예측 횟수 | 네 주기 합계 |
 |:---|---:|---:|---:|
@@ -294,7 +294,7 @@ T2의 4월 20일 밤 11시에는 실제 습도가 44.64%로 세 방법의 하한
 <details>
 <summary>전체 평균과 밤 11시대의 상세 결과</summary>
 
-**Table 7. 보정 기법별 전체 평균 성능**
+**Table 7. 보정 기법별 전체 평균 성능** &nbsp; <a href="tables/table07_performance.pdf"><img align="middle" src="assets/pdf.svg" alt="Table 7 PDF"></a> <a href="results/interval_summary.csv"><img align="middle" src="assets/csv.svg" alt="Table 7 CSV"></a>
 
 | 방법 | 포함률 | 평균 구간 폭 | Winkler 점수 |
 |:---|---:|---:|---:|
@@ -653,6 +653,7 @@ python make_figures.py
 python plot_intervals.py
 python plot_diagnostics.py
 python plot_workflow.py
+python make_tables.py
 ```
 
 `figures/`에는 영문 SVG와 PDF가, `results/`에는 세부 수치가 담긴 CSV가 저장됩니다. 그림 아래 PDF 배지를 누르면 해당 그림을 열 수 있습니다. 그림 2의 원본 시계열은 전처리 후 `data/` 폴더의 주기별 10분 평균 파일에서 확인할 수 있습니다.
