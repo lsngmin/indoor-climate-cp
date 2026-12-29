@@ -1,0 +1,13 @@
+method,horizon,total,ever,median_minutes_if_widened
+ResCP,1,80,80,0.0000000
+ResCP,3,80,80,0.0000000
+ResCP,6,80,80,0.0000000
+ResCP,12,80,80,5.0000000
+Rolling CP,1,16,5,50.0000000
+Rolling CP,3,16,5,120.0000000
+Rolling CP,6,16,5,10.0000000
+Rolling CP,12,16,4,110.0000000
+Split CP,1,16,0,
+Split CP,3,16,0,
+Split CP,6,16,0,
+Split CP,12,16,0,
