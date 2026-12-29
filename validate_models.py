@@ -9,14 +9,7 @@ from sklearn.linear_model import Ridge
 from sklearn.neighbors import KNeighborsRegressor
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
-from sklearn.svm import SVR
-
-STEPS = (1, 3, 6, 12)
-
-
-def svr_model():
-    return make_pipeline(StandardScaler(), SVR(kernel="rbf", C=10, epsilon=0.1, gamma="scale"))
-
+from predict_svr import STEPS, svr_model
 
 def validate():
     models = {

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="26" role="img" aria-label="Git ResCP Code">
+  <title>Git ResCP Code</title>
+  <rect width="144" height="26" rx="5" fill="#22678a"/>
+  <path d="M5 0H34V26H5Q0 26 0 21V5Q0 0 5 0Z" fill="#293747"/>
+  <g fill="white" font-family="Verdana,Arial,sans-serif" font-size="12" text-anchor="middle">
+    <text x="17.0" y="17">Git</text>
+    <text x="89.0" y="17">ResCP Code</text>
+  </g>
+</svg>
