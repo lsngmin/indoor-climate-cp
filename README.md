@@ -748,7 +748,7 @@ python plot_workflow.py
 python make_tables.py
 ```
 
-Figures and tables are saved in `figures/` and `tables/`. Detailed results are available as CSV files in `results/`. Regenerating the Korean SVG tables requires a Korean font such as Malgun Gothic or Noto Sans KR. The PDF icons below figures and above tables open numbered copies with English captions. After preprocessing, the 10-minute averages for each crop cycle used in Figure 2 are available in `data/`.
+Figures and tables are saved in `figures/` and `tables/`. Detailed results are available as CSV files in `results/`. The PDF icons below figures and above tables open numbered copies with English captions. After preprocessing, the 10-minute averages for each crop cycle used in Figure 2 are available in `data/`.
 
 <details>
 <summary>Guide to result files</summary>
