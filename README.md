@@ -501,7 +501,7 @@ For 30-minute forecasts, ResCP coverage changed little, from 87.36% to 87.41%. M
 
 > Delaying feedback raised the Winkler scores of both Rolling CP and ResCP even for 10-minute forecasts. This experiment isolates the effect of delay on short-horizon forecasts. It cannot establish how much of the error at the two-hour horizon is attributable to delay alone.
 
-#### Interval Width After Detecting a Humidity Drop
+#### Interval Width After Observing a Humidity Drop
 
 We examined how quickly each method widened newly issued intervals after a sharp drop in relative humidity. For each crop cycle, we set time zero at the first reading after 21:00 that was at least 5 percentage points below the reading 30 minutes earlier. We used the first test night because it provided two hours of follow-up.
 
@@ -593,7 +593,7 @@ To examine why ResCP missed so many observations after the rebound, we tested ho
 
 Post-rebound coverage was 7.17% for ResCP and ranged from 6.52% to 7.61% [across seeds](results/diagnostics/component_seed.csv). Removing only similarity weighting raised coverage to 7.83%. Removing only recency weighting raised it to 17.83%.
 
-**Centering each interval on the SVR forecast while preserving its width raised coverage from 7.17% to 27.61%, a gain of 20.44 percentage points.** For the 23:30 example in Table 17, the interval would retain its width of 4.22 percentage points and extend about 2.11 percentage points on either side of the forecast. It would then cover the observation 0.81 percentage points above the forecast.
+**Centering each interval on the SVR forecast while preserving its width raised coverage from 7.17% to 27.61%, a gain of 20.43 percentage points.** For the 23:30 example in Table 17, the interval would retain its width of 4.22 percentage points and extend about 2.11 percentage points on either side of the forecast. It would then cover the observation 0.81 percentage points above the forecast.
 
 Keeping the original center and adopting the Rolling CP width at each observation time increased mean width from 4.69 to 8.53 percentage points and raised coverage to 38.26%. We tested each change separately against the original intervals, so the two gains cannot be added.
 
@@ -647,7 +647,7 @@ In our study, ResCP assigned an average of 2.73% of the weight to the 30 minutes
 
 ### Timing of Error Feedback and Interval Updates
 
-[Wang and Hyndman](https://arxiv.org/abs/2410.13115) address both the delay in observing multi-step forecast errors and the dependence between errors over time. In Figure 13, ResCP widened newly issued intervals soon after detecting a drop. The interval issued two hours earlier for the drop itself remained unchanged.
+[Wang and Hyndman](https://arxiv.org/abs/2410.13115) address both the delay in observing multi-step forecast errors and the dependence between errors over time. In Figure 13, ResCP widened newly issued intervals soon after a drop was observed. The interval issued two hours earlier for the drop itself remained unchanged.
 
 > A method can respond quickly to new errors and still miss the onset of a drop. Assessing anticipation requires examining the interval issued before the change.
 
@@ -655,7 +655,7 @@ In our study, ResCP assigned an average of 2.73% of the weight to the 30 minutes
 
 [Cuonzo and Deliu](https://arxiv.org/abs/2606.18199) adjust the probabilities of missing below and above the interval separately. [Jin et al.](https://arxiv.org/abs/2608.10553) select similar historical errors, construct asymmetric intervals and calibrate the remaining errors. These approaches motivate examining how error selection and interval placement each contribute to coverage.
 
-After the rebound in Figure 14, 8.70% of observations fell below the lower limit for every method, while upper-limit misses ranged from 35.87% to 84.13%. In Figure 15, recentering ResCP intervals at fixed width improved coverage by 20.44 percentage points. This result concerns our ResCP analysis. We did not evaluate the methods from the two cited studies on this dataset.
+After the rebound in Figure 14, 8.70% of observations fell below the lower limit for every method, while upper-limit misses ranged from 35.87% to 84.13%. In Figure 15, recentering ResCP intervals at fixed width improved coverage by 20.43 percentage points. This result concerns our ResCP analysis. We did not evaluate the methods from the two cited studies on this dataset.
 
 This comparison draws on selected studies of greenhouse microclimates and conformal time series forecasting. The arXiv links refer to public manuscripts. Among the studies reviewed, we found no direct comparison of these three methods during drops and rebounds under the same indoor farm conditions.
 
@@ -669,19 +669,33 @@ This comparison draws on selected studies of greenhouse microclimates and confor
 
 The first two rows summarize [all 192 conditions](results/interval_summary.csv). The last two rows cover only [two-hour forecasts for 23:00–23:59](results/diagnostics/phase.csv). All 25 pre-rebound observations fell below the lower limit, so we also report the mean distance below it. We calculated this distance by dividing the mean miss penalty in the CSV field `penalty` by 20. The post-rebound comparison includes 23 observation times.
 
+### Performance Across Forecast Horizons
+
+ResCP had the lowest mean Winkler score for 10- and 30-minute forecasts. At one hour, Split CP scored slightly lower than ResCP when we compared [forecasts issued at the same times](results/interval_horizons.csv), 13.82 versus 13.83. When we compared [forecasts for the same observation times](results/diagnostics/matched_horizon.csv), ResCP scored lower than Split CP, 12.20 versus 12.42. **At two hours, ResCP had the highest mean Winkler score of the three methods in both comparisons.**
+
 ### Findings by Calibration Method
 
 - **Split CP** kept its calibration width fixed. Before the rebound, it produced the widest intervals and the smallest mean distance below the lower limit. In T4, large errors became more common during testing than during calibration, and coverage reached only 84.26%.
 - **Rolling CP** raised coverage in T4 to 88.00%. In T1, the intervals narrowed and coverage fell from 91.30% to 88.47%. Rolling CP had the highest mean post-rebound coverage, although Split CP led in T2 and the two methods tied in T3.
-- **ResCP** produced the narrowest intervals overall and quickly widened new intervals after detecting a drop. After the rebound, its upper limit averaged just 1.25 percentage points above the forecast. Centering the intervals on the SVR forecast at fixed width raised coverage from 7.17% to 27.61%.
+- **ResCP** produced the narrowest intervals overall and quickly widened new intervals after a drop was observed. After the rebound, its upper limit averaged just 1.25 percentage points above the forecast. Centering the intervals on the SVR forecast at fixed width raised coverage from 7.17% to 27.61%.
 
 > Before the rebound, all three methods had 0% coverage, yet the mean distance below the lower limit differed by as much as 2.56 percentage points across methods. Reporting this distance shows the severity of misses during a drop.
+
+### Factors Affecting Coverage After the Rebound
+
+Across the 23 post-rebound observations between 23:00 and 23:59, two-hour forecasts achieved 55.43% coverage with Rolling CP and 39.13% with Split CP. T4 accounted for 10 of these observations. When we excluded T4 from the [cycle-level results](results/diagnostics/phase_trial.csv) and recalculated coverage over the remaining 13 observations, the ranking reversed. Split CP covered 61.54% and Rolling CP covered 59.62%.
+
+For the same 23 observations, we [removed each weighting component of ResCP separately](results/diagnostics/component.csv). Relative to the original ResCP intervals, coverage increased by 0.65 percentage points without similarity weighting and by 10.65 percentage points without recency weighting. Centering the original intervals on the SVR forecasts while preserving their widths increased coverage by 20.43 percentage points.
+
+> During the observed rebounds, removing recency weighting or shifting the interval center improved coverage more than removing similarity weighting.
 
 ### Additional Evaluation and Limits to Generalization
 
 On four additional nights in T3, all 24 observations between 23:00 and 23:59 again fell below every method’s lower limit. **These nights confirmed the common pattern of misses before the rebound.** Because humidity first rebounded at midnight on all four nights, we could not assess the post-rebound ranking during the preceding hour.
 
 The comparison used four crop cycles at one facility and a common set of SVR forecasts. Several consecutive 10-minute readings can belong to the same drop, so 25 observation times need not represent 25 separate events. Coverage within phases defined from observed humidity provides limited evidence about other facilities or forecasting models.
+
+> At this indoor farm, even methods with overall coverage close to 90% frequently missed sharp drops in relative humidity. To assess interval reliability in smart farming, we recommend reporting overall coverage alongside **how far observations fell below the lower limit during drops and how often they exceeded the upper limit after rebounds as interval width and position varied**.
 
 ## Future Research
 
