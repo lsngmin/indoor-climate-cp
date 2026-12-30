@@ -1,0 +1,34 @@
+{
+  "title": "Multi-Horizon Conformal Prediction for Indoor Farm Relative Humidity Forecasting: A Comparative Empirical Analysis of Temporal Miscalibration, Directional Miscoverage, and Interval Adaptivity under Abrupt Humidity Transitions",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Lee, SeungMin",
+      "orcid": "0009-0004-3054-4196",
+      "affiliation": "Department of Smart City, Catholic Kwandong University, Republic of Korea"
+    }
+  ],
+  "description": "<p>Prediction intervals can achieve near-target coverage over a growing cycle yet miss sharp changes in relative humidity. We examined when these misses occurred in an indoor farm and how residual weighting, interval width, and interval position affected coverage during humidity drops and rebounds.</p>\n<p>We compared Split Conformal Prediction (Split CP), Rolling Conformal Prediction (Rolling CP), and Reservoir Conformal Prediction (ResCP) using the same support vector regression forecasts. Across four crop cycles at one facility, we evaluated 90% prediction intervals for all combinations of four lookback windows and four forecast horizons (10, 30, 60, and 120 minutes). We assessed empirical coverage, mean interval width, and the Winkler score.</p>\n<p>Mean coverage was 89.78% for Split CP, 90.13% for Rolling CP, and 86.47% for ResCP. For two-hour forecasts targeting 23:00–23:59, all 25 observations before the rebound fell below the lower limits of all three methods. These observations included consecutive measurements within the same drop. Across the 23 post-rebound observations, ResCP coverage rose from 7.17% to 7.83% when we removed similarity weighting alone. In a separate analysis, centering the original ResCP intervals on the point forecasts without changing their widths raised coverage to 27.61%.</p>\n<p>At this facility, interval position had a larger effect on post-rebound coverage than similarity weighting. These findings suggest that evaluations of humidity forecasts for indoor farms should report how far observations fall below the lower limit during drops and how often they exceed the upper limit after rebounds, alongside overall coverage.</p>\n<p>The archive includes Python scripts, results in CSV format, figures, tables, and reproduction instructions in English and Korean. The original Python code is licensed under MIT. Original documentation, figures, and analysis results are licensed under CC BY 4.0. The source dataset by Jean Pompeo is available separately from Mendeley Data (DOI 10.17632/rmvgvkg8vn.1).</p>",
+  "keywords": [
+    "Conformal prediction",
+    "Multi-horizon forecasting",
+    "Indoor farming",
+    "Relative humidity",
+    "Prediction intervals",
+    "Uncertainty quantification",
+    "Reservoir computing",
+    "Support vector regression",
+    "Temporal miscalibration",
+    "Directional miscoverage"
+  ],
+  "language": "eng",
+  "license": "mit",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "10.17632/rmvgvkg8vn.1",
+      "relation": "references",
+      "resource_type": "dataset"
+    }
+  ]
+}
