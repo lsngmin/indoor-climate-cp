@@ -1,6 +1,6 @@
 # Multi-Horizon Conformal Prediction for Indoor Farm Relative Humidity Forecasting: A Comparative Empirical Analysis of Temporal Miscalibration, Directional Miscoverage, and Interval Adaptivity under Abrupt Humidity Transitions
 
-![Zenodo DOI pending](assets/doi.svg) [![Citation metadata in CFF format](assets/cite.svg)](CITATION.cff) [![한국어](assets/ko.svg)](README.ko.md)
+[![Zenodo DOI 10.5281/zenodo.25785175](assets/doi.svg)](https://doi.org/10.5281/zenodo.25785175) [![Citation metadata in CFF format](assets/cite.svg)](CITATION.cff) [![한국어](assets/ko.svg)](README.ko.md)
 
 **SeungMin Lee** &nbsp; <a href="https://orcid.org/0009-0004-3054-4196"><img align="middle" src="assets/orcid.svg" alt="ORCID 0009-0004-3054-4196"></a> <a href="https://scholar.google.com/citations?user=TU0-UfQAAAAJ&amp;hl=ko"><img align="middle" src="assets/scholar.svg" alt="Google Scholar"></a> <a href="mailto:lsngmin@naver.com"><img align="middle" src="assets/email.svg" alt="Email SeungMin Lee"></a><br>
 Department of Smart City, Catholic Kwandong University, Republic of Korea<br>

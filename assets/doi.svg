@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="20" viewBox="0 0 96 20" role="img" aria-label="DOI pending">
-  <title>DOI pending</title>
-  <rect width="96" height="20" rx="3" fill="#316c91"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="202" height="20" viewBox="0 0 202 20" role="img" aria-label="DOI 10.5281/zenodo.25785175">
+  <title>DOI 10.5281/zenodo.25785175</title>
+  <rect width="202" height="20" rx="3" fill="#316c91"/>
   <path d="M3 0H36V20H3Q0 20 0 17V3Q0 0 3 0Z" fill="#555"/>
   <g font-family="Verdana,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#fff">
     <text x="18" y="14">DOI</text>
-    <text x="66" y="14">Pending</text>
+    <text x="119" y="14">10.5281/zenodo.25785175</text>
   </g>
 </svg>
